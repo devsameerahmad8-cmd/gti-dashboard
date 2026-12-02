@@ -10,17 +10,20 @@ const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea
  * exactly like the reference system's Company dropdown (+ Add Company).
  */
 export default function EntryForm({ initial, submitLabel, onSubmit }) {
-  const [form, setForm] = useState(initial || {
+  const defaults = {
     name: '', iqama: '', employeeNo: 'NA', company: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
     issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
-  });
+    modelLevel: '', photo: null,
+  };
+  const [form, setForm] = useState(() => ({ ...defaults, ...(initial || {}) }));
   const [companies, setCompanies] = useState([]);
   const [inspectors, setInspectors] = useState([]);
   const [newCompany, setNewCompany] = useState('');
   const [newInspector, setNewInspector] = useState('');
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
+  const [photoMsg, setPhotoMsg] = useState('');
 
   useEffect(() => {
     loadCompanies().then(setCompanies);
@@ -28,6 +31,35 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   }, []);
 
   function set(key, v) { setForm((f) => ({ ...f, [key]: v })); }
+
+  // Operator photo: small files are stored as-is; larger ones are
+  // downscaled in the browser to max 300px wide (JPEG) so the data URL
+  // stays small enough to fit in the Firestore record.
+  function onPhoto(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { setPhotoMsg('Please choose an image file.'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      if (file.size <= 200 * 1024) { set('photo', dataUrl); setPhotoMsg(''); return; }
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 300 / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        set('photo', canvas.toDataURL('image/jpeg', 0.85));
+        setPhotoMsg('Photo resized to fit the card.');
+      };
+      img.onerror = () => setPhotoMsg('Could not read that image.');
+      img.src = dataUrl;
+    };
+    reader.onerror = () => setPhotoMsg('Could not read that image.');
+    reader.readAsDataURL(file);
+  }
 
   function submit(e) {
     e.preventDefault();
@@ -47,6 +79,18 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       </label>
       <label>Operator / Trade (e.g. Bulldozer Operator) *
         <input type="text" required value={form.trade} onChange={(e) => set('trade', e.target.value)} />
+      </label>
+      <label>Model / Level (optional, e.g. CAT 320D / Level 2)
+        <input type="text" value={form.modelLevel || ''} placeholder="e.g. CAT 320D / Level 2" onChange={(e) => set('modelLevel', e.target.value)} />
+      </label>
+      <label className="full">Operator photo (optional)
+        <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          {form.photo && <img src={form.photo} alt="Operator photo preview" style={{ width: 72, height: 90, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1' }} />}
+          <input type="file" accept="image/*" onChange={onPhoto} style={{ border: 0, padding: 0 }} />
+          {form.photo && <button type="button" className="btn ghost" onClick={() => { set('photo', null); setPhotoMsg(''); }}>Remove photo</button>}
+        </span>
+        {photoMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{photoMsg}</span>}
+        {!form.photo && <span style={{ fontWeight: 400, color: '#667085' }}>If no photo is added, the card shows the silhouette placeholder.</span>}
       </label>
       <label>Certificate / IRC No. *
         <input type="text" required value={form.certNo} onChange={(e) => set('certNo', e.target.value)} />

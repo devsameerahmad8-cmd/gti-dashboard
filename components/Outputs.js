@@ -12,33 +12,67 @@ export function Qr({ text, size = 120 }) {
   return <img src={src} alt={'QR code for ' + text} width={size} height={size} />;
 }
 
+function Silhouette() {
+  // Suited-person placeholder, like the reference card: grey face, dark
+  // navy hair and suit, white shirt and tie. No external image.
+  return (
+    <svg viewBox="0 0 200 250" width="100%" height="100%" role="img" aria-label="No photo uploaded" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="250" fill="#dbe9f5" />
+      <ellipse cx="100" cy="96" rx="44" ry="54" fill="#b9c4cf" />
+      <ellipse cx="56" cy="98" rx="8" ry="14" fill="#b9c4cf" />
+      <ellipse cx="144" cy="98" rx="8" ry="14" fill="#b9c4cf" />
+      <path d="M52 92 Q50 34 100 32 Q150 34 148 92 Q146 66 128 58 Q140 78 132 84 Q128 56 100 54 Q72 56 68 84 Q60 78 72 58 Q54 66 52 92 Z" fill="#2b3a4a" />
+      <path d="M100 150 L100 250 L20 250 Q22 196 58 176 Q82 164 100 150 Z" fill="#1f3350" />
+      <path d="M100 150 L100 250 L180 250 Q178 196 142 176 Q118 164 100 150 Z" fill="#1f3350" />
+      <path d="M82 158 L100 250 L118 158 L108 150 L92 150 Z" fill="#ffffff" />
+      <path d="M94 160 L106 160 L110 176 L100 214 L90 176 Z" fill="#16233a" />
+      <rect x="78" y="150" width="44" height="10" fill="#c3d2e0" />
+    </svg>
+  );
+}
+
 export function CardView({ rec }) {
+  const rows = [
+    ['CARD NO:', verificationCode(rec)],
+    ['NAME:', rec.name],
+    ['IQAMA / ID NO:', rec.iqama],
+    ['CERTIFIED:', (rec.trade || '').toUpperCase()],
+    ['MODEL / LEVEL:', rec.modelLevel || '—'],
+    ['ISSUED ON:', fmtDate(rec.issueDate)],
+    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
+  ];
   return (
     <div className="idcard">
       <div className="idcard-head">
-        <div>
-          <div className="idcard-title">Gulf Technical Inspection</div>
-          <div className="idcard-sub">Operator Card</div>
-        </div>
-        <div className="idcard-badge">GTI</div>
+        <div className="idcard-head-mark">GTI</div>
+        <div className="idcard-head-div" />
+        <div className="idcard-head-title">Gulf Technical Inspection</div>
+        <div className="idcard-head-swoosh" />
       </div>
+      <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
       <div className="idcard-body">
-        <div className="idcard-photo">Photo</div>
-        <div className="idcard-fields">
-          <div><span>Name</span><strong>{rec.name}</strong></div>
-          <div><span>Trade</span><strong>{rec.trade}</strong></div>
-          <div><span>ID / Iqama</span><strong>{rec.iqama}</strong></div>
-          <div><span>Company</span><strong>{rec.company}</strong></div>
-          <div><span>Certificate No.</span><strong>{rec.certNo}</strong></div>
-          <div><span>Sticker No.</span><strong>{rec.stickerNo || '—'}</strong></div>
-          <div><span>Reference ID</span><strong>{rec.referenceId || '—'}</strong></div>
-          <div><span>Valid Until</span><strong>{fmtDate(rec.expiryDate)}</strong></div>
+        <div className="idcard-photo">
+          {rec.photo
+            ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
+            : <Silhouette />}
         </div>
-        <Qr text={verificationUrl(rec)} size={96} />
+        <div className="idcard-fields">
+          {rows.map(([label, value]) => (
+            <div className="idcard-row" key={label}>
+              <span className="idcard-label">{label}</span>
+              <span className="idcard-value">{value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="idcard-qr">
+          <Qr text={verificationUrl(rec)} size={104} />
+          <div className="idcard-qr-code">{verificationCode(rec)}</div>
+        </div>
       </div>
       <div className="idcard-foot">
-        <span>{verificationCode(rec)}</span>
-        <span>+966 50 962 4697 · info@gulftechnicalinspection.com</span>
+        <span>Verify this card with Gulf Technical Inspection</span>
+        <span className="idcard-foot-sep" />
+        <span><strong>Gulf Technical Inspection | GTI</strong></span>
       </div>
     </div>
   );
