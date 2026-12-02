@@ -28,6 +28,10 @@ h1 { margin: 0 0 6px; font-size: 28px; }
 .row:last-child { border-bottom: 0; }
 .btn { display: inline-block; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 700; cursor: pointer; text-decoration: none; }
 .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.btn.danger { background: #b42318; }
+.link-btn { background: none; border: 0; padding: 0; color: #b42318; cursor: pointer; font-size: 14px; text-decoration: underline; }
+.inline-add { display: flex; gap: 8px; }
+.inline-add input { flex: 1; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
 table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .list th, .list td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }

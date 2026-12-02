@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { addRecord } from '../../lib/store';
 
-const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,issueDate,expiryDate,examiner,city\nAdil Ahmad Janat Gul,2566366080,NA,Energy Planet Trading Company,Bulldozer Operator,IRC2633456,2026-12-01,2027-11-30,Mehtab Ur Rahman,Dammam';
+const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city\nAdil Ahmad Janat Gul,2566366080,NA,Energy Planet Trading Company,Bulldozer Operator,IRC2633456,STK-2633456,IRC2633456,2026-12-01,2027-11-30,Mehtab Ur Rahman,Dammam';
 
 function parseCsv(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
@@ -45,6 +45,7 @@ export default function ImportPage() {
       addRecord({
         name: row.name, iqama: row.iqama || '', employeeNo: row.employeeNo || 'NA',
         company: row.company || '', trade: row.trade || '', certNo: row.certNo,
+        stickerNo: row.stickerNo || '', referenceId: row.referenceId || row.certNo,
         issueDate: row.issueDate || '', expiryDate: row.expiryDate || '',
         examiner: row.examiner || 'Mehtab Ur Rahman', city: row.city || 'Dammam',
       });
@@ -64,7 +65,7 @@ export default function ImportPage() {
       </div>
       <div className="panel" style={{ maxWidth: 760 }}>
         <h2>CSV format</h2>
-        <p><code>name,iqama,employeeNo,company,trade,certNo,issueDate,expiryDate,examiner,city</code></p>
+        <p><code>name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city</code></p>
         <p>Dates are YYYY-MM-DD. Name and certificate number are required in every row.</p>
         <label>Choose a CSV file
           <input type="file" accept=".csv,text/csv" onChange={onFile} style={{ display: 'block', marginTop: 8 }} />

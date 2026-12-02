@@ -30,6 +30,8 @@ export function CardView({ rec }) {
           <div><span>ID / Iqama</span><strong>{rec.iqama}</strong></div>
           <div><span>Company</span><strong>{rec.company}</strong></div>
           <div><span>Certificate No.</span><strong>{rec.certNo}</strong></div>
+          <div><span>Sticker No.</span><strong>{rec.stickerNo || '—'}</strong></div>
+          <div><span>Reference ID</span><strong>{rec.referenceId || '—'}</strong></div>
           <div><span>Valid Until</span><strong>{fmtDate(rec.expiryDate)}</strong></div>
         </div>
         <Qr text={verificationUrl(rec)} size={96} />
@@ -58,6 +60,8 @@ export function CertificateView({ rec }) {
             <tr><td>Employee No.</td><td>{rec.employeeNo}</td></tr>
             <tr><td>Company</td><td>{rec.company}</td></tr>
             <tr><td>Certificate No.</td><td>{rec.certNo}</td></tr>
+            <tr><td>Sticker No.</td><td>{rec.stickerNo || '—'}</td></tr>
+            <tr><td>Reference ID</td><td>{rec.referenceId || '—'}</td></tr>
             <tr><td>Date of Issue</td><td>{fmtDate(rec.issueDate)}</td></tr>
             <tr><td>Expiry Date</td><td>{fmtDate(rec.expiryDate)}</td></tr>
           </tbody>
