@@ -10,10 +10,12 @@ export default function VerifyPage({ params }) {
   const [code, setCode] = useState('');
   useEffect(() => {
     const wanted = decodeURIComponent(params.code || '').trim().toUpperCase();
-    const found = loadRecords().find((r) =>
-      verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
-    ) || null;
-    setRec(found);
+    loadRecords().then((list) => {
+      const found = list.find((r) =>
+        verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
+      ) || null;
+      setRec(found);
+    });
   }, [params.code]);
 
   if (rec === undefined) return <div><h1>Verifying…</h1><p>Looking up this certificate.</p></div>;

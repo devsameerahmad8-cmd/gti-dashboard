@@ -5,7 +5,7 @@ import { loadRecords, fmtDate } from '../lib/store';
 
 export default function Dashboard() {
   const [records, setRecords] = useState([]);
-  useEffect(() => setRecords(loadRecords()), []);
+  useEffect(() => { loadRecords().then(setRecords); }, []);
   const cards = records.length;
   const certs = records.length;
   const inspectors = new Set(records.map((r) => r.examiner)).size;

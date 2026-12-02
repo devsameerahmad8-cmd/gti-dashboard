@@ -9,11 +9,11 @@ export default function CertificatesPage() {
   const [city, setCity] = useState('');
   const [company, setCompany] = useState('');
   const [examiner, setExaminer] = useState('');
-  useEffect(() => setRecords(loadRecords()), []);
-  function refresh() { setRecords(loadRecords()); }
+  useEffect(() => { loadRecords().then(setRecords); }, []);
+  function refresh() { loadRecords().then(setRecords); }
   function onDelete(r) {
     if (!window.confirm('Delete this certificate — ' + r.name + ' (' + r.certNo + ')?')) return;
-    deleteRecord(r.id); refresh();
+    deleteRecord(r.id).then(refresh);
   }
   const cities = [...new Set(records.map((r) => r.city).filter(Boolean))].sort();
   const companies = [...new Set(records.map((r) => r.company).filter(Boolean))].sort();

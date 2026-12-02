@@ -40,9 +40,9 @@ export default function ImportPage() {
     if (error) { setMessage(error); return; }
     let count = 0;
     let skipped = 0;
-    rows.forEach((row) => {
-      if (!row.name || !row.certNo) { skipped += 1; return; }
-      addRecord({
+    for (const row of rows) {
+      if (!row.name || !row.certNo) { skipped += 1; continue; }
+      await addRecord({
         name: row.name, iqama: row.iqama || '', employeeNo: row.employeeNo || 'NA',
         company: row.company || '', trade: row.trade || '', certNo: row.certNo,
         stickerNo: row.stickerNo || '', referenceId: row.referenceId || row.certNo,
@@ -50,7 +50,7 @@ export default function ImportPage() {
         examiner: row.examiner || 'Mehtab Ur Rahman', city: row.city || 'Dammam',
       });
       count += 1;
-    });
+    }
     setImported(count);
     setMessage('Imported ' + count + ' card' + (count === 1 ? '' : 's') + (skipped ? ' — ' + skipped + ' row' + (skipped === 1 ? '' : 's') + ' skipped (missing name or certificate number).' : '.'));
   }

@@ -6,7 +6,7 @@ import { loadRecords, fmtDate } from '../../lib/store';
 export default function SearchPage() {
   const [records, setRecords] = useState([]);
   const [q, setQ] = useState('');
-  useEffect(() => setRecords(loadRecords()), []);
+  useEffect(() => { loadRecords().then(setRecords); }, []);
   const query = q.trim().toLowerCase();
   const results = query
     ? records.filter((r) => [r.name, r.iqama, r.certNo, r.company, r.trade, r.examiner, r.city].join(' ').toLowerCase().includes(query))

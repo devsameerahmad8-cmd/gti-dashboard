@@ -7,9 +7,10 @@ import EntryForm from '../../../../components/EntryForm';
 
 export default function EditRecord({ params }) {
   const router = useRouter();
-  const [rec, setRec] = useState(null);
-  useEffect(() => { setRec(getRecord(params.id)); }, [params.id]);
-  if (!rec) return <div><h1>Not found</h1><p>No saved record with this ID in this browser.</p><Link href="/cards">Back to Cards</Link></div>;
+  const [rec, setRec] = useState(undefined); // undefined = loading, null = not found
+  useEffect(() => { getRecord(params.id).then(setRec); }, [params.id]);
+  if (rec === undefined) return <div><h1>Loading…</h1><p>Looking up this record.</p></div>;
+  if (!rec) return <div><h1>Not found</h1><p>No saved record with this ID in the system.</p><Link href="/cards">Back to Cards</Link></div>;
   return (
     <div>
       <h1>Edit — {rec.name}</h1>
@@ -18,8 +19,7 @@ export default function EditRecord({ params }) {
         initial={rec}
         submitLabel="Save changes"
         onSubmit={(form) => {
-          updateRecord(rec.id, form);
-          router.push('/records/' + rec.id);
+          updateRecord(rec.id, form).then(() => router.push('/records/' + rec.id));
         }}
       />
       <p style={{ marginTop: 16 }}><Link href={'/records/' + rec.id}>Cancel — back to record</Link></p>

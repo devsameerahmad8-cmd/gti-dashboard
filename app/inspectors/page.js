@@ -8,7 +8,7 @@ export default function InspectorsPage() {
   const [names, setNames] = useState([]);
   const [newName, setNewName] = useState('');
   const [msg, setMsg] = useState('');
-  useEffect(() => { setRecords(loadRecords()); setNames(loadInspectors()); }, []);
+  useEffect(() => { loadRecords().then(setRecords); loadInspectors().then(setNames); }, []);
   const byExaminer = {};
   records.forEach((r) => {
     const k = r.examiner || '—';
@@ -22,7 +22,7 @@ export default function InspectorsPage() {
       <form className="form" style={{ display: 'block', maxWidth: 760, marginBottom: 20 }} onSubmit={(e) => {
         e.preventDefault();
         if (!newName.trim()) return;
-        setNames(addInspector(newName));
+        addInspector(newName).then(setNames);
         setMsg('Inspector added: ' + newName.trim());
         setNewName('');
       }}>

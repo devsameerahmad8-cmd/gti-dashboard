@@ -5,7 +5,7 @@ import { loadRecords, fmtDate } from '../../lib/store';
 
 export default function WelderCardsPage() {
   const [records, setRecords] = useState([]);
-  useEffect(() => setRecords(loadRecords()), []);
+  useEffect(() => { loadRecords().then(setRecords); }, []);
   const welders = records.filter((r) => /welder/i.test(r.trade || ''));
   return (
     <div>

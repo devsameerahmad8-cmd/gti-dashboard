@@ -8,21 +8,21 @@ import { CardView, CertificateView } from '../../../components/Outputs';
 export default function RecordPage({ params }) {
   const search = useSearchParams();
   const router = useRouter();
-  const [rec, setRec] = useState(null);
+  const [rec, setRec] = useState(undefined); // undefined = loading, null = not found
   const [view, setView] = useState('card');
   const [msg, setMsg] = useState('');
   useEffect(() => {
-    setRec(loadRecords().find((r) => r.id === params.id) || null);
+    loadRecords().then((list) => setRec(list.find((r) => r.id === params.id) || null));
     if (search.get('view') === 'certificate') setView('certificate');
   }, [params.id, search]);
-  if (!rec) return <div><h1>Not found</h1><p>No saved record with this ID in this browser.</p><Link href="/cards">Back to Cards</Link></div>;
+  if (rec === undefined) return <div><h1>Loading…</h1><p>Looking up this record.</p></div>;
+  if (!rec) return <div><h1>Not found</h1><p>No saved record with this ID in the system.</p><Link href="/cards">Back to Cards</Link></div>;
 
-  function refresh() { setRec(loadRecords().find((r) => r.id === params.id) || null); }
+  function refresh() { loadRecords().then((list) => setRec(list.find((r) => r.id === params.id) || null)); }
 
   function onDelete() {
     if (!window.confirm('Delete this record — ' + rec.name + ' (' + rec.certNo + ')? The Card and Certificate will be removed too.')) return;
-    deleteRecord(rec.id);
-    router.push('/cards');
+    deleteRecord(rec.id).then(() => router.push('/cards'));
   }
 
   function onPdf(e) {
@@ -32,9 +32,10 @@ export default function RecordPage({ params }) {
     if (file.size > 5 * 1024 * 1024) { setMsg('PDF is too large — please use a file under 5 MB.'); return; }
     const reader = new FileReader();
     reader.onload = () => {
-      updateRecord(rec.id, { certificatePdf: { name: file.name, dataUrl: String(reader.result) } });
-      setMsg('PDF certificate uploaded: ' + file.name);
-      refresh();
+      updateRecord(rec.id, { certificatePdf: { name: file.name, dataUrl: String(reader.result) } }).then(() => {
+        setMsg('PDF certificate uploaded: ' + file.name);
+        refresh();
+      });
     };
     reader.readAsDataURL(file);
   }
@@ -67,7 +68,7 @@ export default function RecordPage({ params }) {
         </p>
         {pdf ? (
           <p>Uploaded PDF: <a href={pdf.dataUrl} download={pdf.name}>{pdf.name}</a>
-            {' '}<button className="btn ghost" type="button" onClick={() => { updateRecord(rec.id, { certificatePdf: null }); setMsg('PDF removed.'); refresh(); }}>Remove PDF</button>
+            {' '}<button className="btn ghost" type="button" onClick={() => { updateRecord(rec.id, { certificatePdf: null }).then(() => { setMsg('PDF removed.'); refresh(); }); }}>Remove PDF</button>
           </p>
         ) : (
           <p>No PDF certificate uploaded yet.</p>

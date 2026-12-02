@@ -8,7 +8,7 @@ export default function CompaniesPage() {
   const [names, setNames] = useState([]);
   const [newName, setNewName] = useState('');
   const [msg, setMsg] = useState('');
-  useEffect(() => { setRecords(loadRecords()); setNames(loadCompanies()); }, []);
+  useEffect(() => { loadRecords().then(setRecords); loadCompanies().then(setNames); }, []);
   const byCompany = {};
   records.forEach((r) => {
     const k = r.company || '—';
@@ -22,7 +22,7 @@ export default function CompaniesPage() {
       <form className="form" style={{ display: 'block', maxWidth: 760, marginBottom: 20 }} onSubmit={(e) => {
         e.preventDefault();
         if (!newName.trim()) return;
-        setNames(addCompany(newName));
+        addCompany(newName).then(setNames);
         setMsg('Company added: ' + newName.trim());
         setNewName('');
       }}>

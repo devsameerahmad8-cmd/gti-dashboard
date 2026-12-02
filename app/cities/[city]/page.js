@@ -18,7 +18,7 @@ export default function CityPage() {
   const slug = String(params.city || '').toLowerCase();
   const city = CITIES[slug] || slug;
   const [records, setRecords] = useState([]);
-  useEffect(() => setRecords(loadRecords()), []);
+  useEffect(() => { loadRecords().then(setRecords); }, []);
   const list = records.filter((r) => (r.city || '').toLowerCase().replace(/\s+/g, '') === slug);
   return (
     <div>

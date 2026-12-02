@@ -13,8 +13,7 @@ export default function NewEntry() {
         initial={{ name: '', iqama: '', employeeNo: 'NA', company: '', trade: '', certNo: '', stickerNo: '', referenceId: '', issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam' }}
         submitLabel="Save — create Card & Certificate"
         onSubmit={(form) => {
-          const rec = addRecord(form);
-          router.push('/records/' + rec.id);
+          addRecord(form).then((rec) => router.push('/records/' + rec.id));
         }}
       />
     </div>

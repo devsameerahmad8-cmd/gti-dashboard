@@ -23,8 +23,8 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const [showInspector, setShowInspector] = useState(false);
 
   useEffect(() => {
-    setCompanies(loadCompanies());
-    setInspectors(loadInspectors());
+    loadCompanies().then(setCompanies);
+    loadInspectors().then(setInspectors);
   }, []);
 
   function set(key, v) { setForm((f) => ({ ...f, [key]: v })); }
@@ -85,8 +85,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
             <input type="text" value={newCompany} placeholder="Company name" onChange={(e) => setNewCompany(e.target.value)} />
             <button type="button" className="btn ghost" onClick={() => {
               if (!newCompany.trim()) return;
-              const list = addCompany(newCompany);
-              setCompanies(list); set('company', newCompany.trim());
+              addCompany(newCompany).then((list) => { setCompanies(list); }); set('company', newCompany.trim());
               setNewCompany(''); setShowCompany(false);
             }}>Add</button>
           </span>
@@ -109,8 +108,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
             <input type="text" value={newInspector} placeholder="Inspector name" onChange={(e) => setNewInspector(e.target.value)} />
             <button type="button" className="btn ghost" onClick={() => {
               if (!newInspector.trim()) return;
-              const list = addInspector(newInspector);
-              setInspectors(list); set('examiner', newInspector.trim());
+              addInspector(newInspector).then((list) => { setInspectors(list); }); set('examiner', newInspector.trim());
               setNewInspector(''); setShowInspector(false);
             }}>Add</button>
           </span>

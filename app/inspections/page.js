@@ -5,7 +5,7 @@ import { loadRecords, fmtDate } from '../../lib/store';
 
 export default function InspectionsPage() {
   const [records, setRecords] = useState([]);
-  useEffect(() => setRecords(loadRecords()), []);
+  useEffect(() => { loadRecords().then(setRecords); }, []);
   const sorted = [...records].sort((a, b) => (b.issueDate || '').localeCompare(a.issueDate || ''));
   return (
     <div>

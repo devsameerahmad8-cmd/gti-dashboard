@@ -17,6 +17,7 @@ const GROUPS = [
       { href: '/inspectors', label: 'Inspectors' },
       { href: '/companies', label: 'Company' },
       { href: '/certificates', label: 'Certificates' },
+      { href: '/todos', label: 'Todo List' },
       { href: '/inspections', label: 'Inspections' },
       { href: '/welder-cards', label: 'WelderCard' },
     ],
