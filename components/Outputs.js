@@ -78,6 +78,80 @@ export function CardView({ rec }) {
   );
 }
 
+function LogoImg({ src, alt, label, className }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span className={'cardback-logo-fallback ' + (className || '')}>{label}</span>;
+  return <img src={src} alt={alt} className={className || ''} onError={() => setFailed(true)} />;
+}
+
+function ContactIcon({ kind }) {
+  const common = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+  if (kind === 'web') return (<svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c3 3.6 3 14.4 0 18" /><path d="M12 3c-3 3.6-3 14.4 0 18" /></svg>);
+  if (kind === 'mail') return (<svg {...common}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 7l10 6L22 7" /></svg>);
+  return (<svg {...common}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z" /></svg>);
+}
+
+/**
+ * Back of the operator card — exactly the approved v11 design:
+ * white GTI shield top left in the navy header, the approved statement
+ * verbatim, contacts + Vision 2030, bottom strip with IADC, IAF, IAS,
+ * LEEA and the enhanced multi-colour star, navy footer
+ * "Compliant with Saudi Regulation". No QR on the back — the QR lives
+ * only on the front. Logos come from /card-logos/; a missing file falls
+ * back to a clean text label, never a broken image.
+ */
+export function CardBackView({ rec }) {
+  return (
+    <div className="idcard idcard-back">
+      <div className="cardback-head">
+        <div className="cardback-shield">
+          <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="cardback-shield-img" />
+          <span className="cardback-shield-text">GULF TECHNICAL<br />INSPECTION</span>
+        </div>
+        <div className="cardback-title">OPERATOR COMPETENCY ID CARD</div>
+        <div className="cardback-head-swoosh" />
+      </div>
+      <div className="cardback-body">
+        <p className="cardback-statement">
+          This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by <strong>Gulf Technical Inspection (GTI)</strong>. This is not a Government Issued license.
+        </p>
+        <div className="cardback-middle">
+          <div className="cardback-contacts">
+            <div><ContactIcon kind="web" /><span>gulftechnicalinspection.com</span></div>
+            <div><ContactIcon kind="mail" /><span>info@gulftechnicalinspection.com</span></div>
+            <div><ContactIcon kind="phone" /><span>+966 50 962 4697</span></div>
+          </div>
+          <div className="cardback-vision">
+            <LogoImg src="/card-logos/vision-2030.svg" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" className="cardback-vision-img" />
+            <span className="cardback-vision-text">KINGDOM OF SAUDI ARABIA</span>
+          </div>
+        </div>
+        <div className="cardback-logos">
+          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iadc.png" alt="IADC" label="IADC" /></div>
+          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iaf.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
+          <div className="cardback-logo-cell"><LogoImg src="/card-logos/ias.png" alt="IAS Accredited" label="IAS" /></div>
+          <div className="cardback-logo-cell"><LogoImg src="/card-logos/leea.png" alt="LEEA" label="LEEA" /></div>
+          <div className="cardback-logo-cell"><LogoImg src="/card-logos/star.png" alt="Star logo" label="★" /></div>
+        </div>
+      </div>
+      <div className="cardback-foot">
+        <span>© 2025 Gulf Technical Inspection&nbsp;&nbsp;•&nbsp;&nbsp;All Rights Reserved</span>
+        <span className="cardback-foot-right">Compliant with Saudi Regulation</span>
+      </div>
+    </div>
+  );
+}
+
+/** Front + back together, for printing the whole card. */
+export function CardPrint({ rec }) {
+  return (
+    <div className="card-print">
+      <CardView rec={rec} />
+      <CardBackView rec={rec} />
+    </div>
+  );
+}
+
 export function CertificateView({ rec }) {
   return (
     <div className="cert">

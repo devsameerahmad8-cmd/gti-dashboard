@@ -116,7 +116,7 @@ export default function Dashboard() {
           <Link className="btn" href="/new">+ New Entry</Link>
           <Link className="btn ghost" href="/cards">View Cards</Link>
           <Link className="btn ghost" href="/certificates">View Certificates</Link>
-          <Link className="btn ghost" href="/todos">Todo List</Link>
+          <Link className="btn ghost todo-btn" href="/todos"><span className="nav-todo-check">✓</span> Todo List {openTodos > 0 && <span className="todo-badge">{openTodos} open</span>}</Link>
         </div>
       </div>
       {loadError && <p className="login-error" style={{ marginBottom: 16 }}>Could not reach the saved data — showing an empty dashboard. Check your connection and refresh.</p>}

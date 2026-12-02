@@ -66,6 +66,7 @@ export default function CardsPage() {
               <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{r.stickerNo || '—'}</td><td>{fmtDate(r.expiryDate)}</td>
               <td>
                 <Link href={'/records/' + r.id}>View card</Link>
+                {' · '}<Link href={'/records/' + r.id + '?print=card'}>Print card</Link>
                 {' · '}<Link href={'/records/' + r.id + '/edit'}>Edit</Link>
                 {' · '}<button type="button" className="link-btn" onClick={() => onDelete(r)}>Delete</button>
               </td>

@@ -73,7 +73,10 @@ export default function RootLayout({ children }) {
                 <div key={i} className="nav-group">
                   {g.label && <div className="nav-group-label">{g.label}</div>}
                   {g.links.map((n) => (
-                    <Link key={n.href} href={n.href} className="nav-link">{n.label}</Link>
+                    <Link key={n.href} href={n.href} className={'nav-link' + (n.href === '/todos' ? ' nav-todo' : '')}>
+                      {n.href === '/todos' && <span className="nav-todo-check">✓</span>}
+                      {n.label}
+                    </Link>
                   ))}
                 </div>
               ))}
