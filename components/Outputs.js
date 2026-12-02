@@ -45,6 +45,8 @@ export function CardView({ rec }) {
     <div className="idcard">
       <div className="idcard-head">
         <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
+        <div className="idcard-head-div" />
+        <span className="idcard-head-title">Gulf Technical Inspection</span>
         <div className="idcard-head-swoosh" />
       </div>
       <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>

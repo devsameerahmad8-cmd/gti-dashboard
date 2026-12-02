@@ -42,7 +42,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .form input, .form select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
 .form .full { grid-column: 1 / -1; }
 .idcard { width: 780px; max-width: 100%; background: linear-gradient(180deg, #eaf6fe 0%, #dff0fc 100%); border: 1px solid #0a2a5e; border-radius: 18px; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.idcard-head { background: linear-gradient(120deg, #081c44 0%, #0a2a5e 62%, #0d3a75 100%); color: #fff; padding: 14px 26px; display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; }
+.idcard-head { background: linear-gradient(120deg, #123a6e 0%, #1d4f96 62%, #2a68b8 100%); color: #fff; padding: 14px 26px; display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; }
 .idcard-head-shield { height: 58px; width: auto; display: block; position: relative; z-index: 1; }
 .idcard-head-mark { font-size: 46px; font-weight: 900; font-style: italic; letter-spacing: .01em; line-height: 1; position: relative; z-index: 1; }
 .idcard-head-div { width: 2px; height: 46px; background: rgba(255, 255, 255, .75); flex-shrink: 0; position: relative; z-index: 1; }
