@@ -42,7 +42,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .form input, .form select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
 .form .full { grid-column: 1 / -1; }
 .idcard { width: 780px; max-width: 100%; margin: 0 auto; background: linear-gradient(180deg, #eaf6fe 0%, #dff0fc 100%); border: 1px solid #0a2a5e; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(8, 28, 68, .28), 0 3px 10px rgba(8, 28, 68, .16); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.idcard-head { background: linear-gradient(120deg, #123a6e 0%, #1d4f96 62%, #2a68b8 100%); color: #fff; padding: 20px 26px 14px; display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; }
+.idcard-head { background: linear-gradient(120deg, #1a4a86 0%, #2a63ad 62%, #3f83cc 100%); color: #fff; padding: 20px 26px 14px; display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; }
 .idcard-head-shield { height: 50px; width: auto; display: block; position: relative; z-index: 1; }
 .idcard-head-mark { font-size: 46px; font-weight: 900; font-style: italic; letter-spacing: .01em; line-height: 1; position: relative; z-index: 1; }
 .idcard-head-div { width: 2px; height: 46px; background: rgba(255, 255, 255, .75); flex-shrink: 0; position: relative; z-index: 1; }
