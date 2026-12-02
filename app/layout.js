@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { headers, cookies } from 'next/headers';
 import './globals.css';
 
 const GROUPS = [
@@ -44,6 +45,16 @@ const GROUPS = [
 export const metadata = { title: 'GTI Dashboard — Gulf Technical Inspection', description: 'Enter data once, get a Card and a Certificate.' };
 
 export default function RootLayout({ children }) {
+  const pathname = headers().get('x-pathname') || '';
+  const bare = pathname === '/login' || pathname.startsWith('/verify');
+  const signedIn = Boolean(cookies().get('gti_session')?.value);
+  if (bare) {
+    return (
+      <html lang="en">
+        <body>{children}</body>
+      </html>
+    );
+  }
   return (
     <html lang="en">
       <body>
@@ -70,6 +81,7 @@ export default function RootLayout({ children }) {
               <div>+966 50 962 4697</div>
               <div>info@gulftechnicalinspection.com</div>
               <div>Dammam · Riyadh · Jeddah · Jubail</div>
+              {signedIn && <div style={{ marginTop: 10 }}><a href="/api/logout" style={{ color: '#d9c48f', fontWeight: 700 }}>Sign out</a></div>}
             </div>
           </aside>
           <main className="main">{children}</main>
