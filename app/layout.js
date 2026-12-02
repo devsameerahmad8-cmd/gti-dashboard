@@ -1,11 +1,44 @@
 import Link from 'next/link';
 import './globals.css';
 
-const NAV = [
-  { href: '/', label: 'Dashboard' },
-  { href: '/cards', label: 'Cards' },
-  { href: '/certificates', label: 'Certificates' },
-  { href: '/new', label: 'New Entry' },
+const GROUPS = [
+  {
+    label: null,
+    links: [
+      { href: '/', label: 'Dashboard' },
+    ],
+  },
+  {
+    label: 'MANAGE',
+    links: [
+      { href: '/cards', label: 'Cards' },
+      { href: '/import', label: 'Import Cards data' },
+      { href: '/inspectors', label: 'Inspectors' },
+      { href: '/companies', label: 'Company' },
+      { href: '/certificates', label: 'Certificates' },
+      { href: '/inspections', label: 'Inspections' },
+      { href: '/welder-cards', label: 'WelderCard' },
+    ],
+  },
+  {
+    label: 'CITIES',
+    links: [
+      { href: '/cities/jeddah', label: 'Jeddah' },
+      { href: '/cities/riyadh', label: 'Riyadh' },
+      { href: '/cities/neom', label: 'Neom' },
+      { href: '/cities/jizan', label: 'Jizan' },
+      { href: '/cities/dammam', label: 'Dammam' },
+      { href: '/cities/redsea', label: 'RedSea' },
+    ],
+  },
+  {
+    label: null,
+    links: [
+      { href: '/expired', label: 'Expired Inspections' },
+      { href: '/search', label: 'Search' },
+      { href: '/new', label: 'New Entry' },
+    ],
+  },
 ];
 
 export const metadata = { title: 'GTI Dashboard — Gulf Technical Inspection', description: 'Enter data once, get a Card and a Certificate.' };
@@ -24,8 +57,13 @@ export default function RootLayout({ children }) {
               </div>
             </div>
             <nav>
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="nav-link">{n.label}</Link>
+              {GROUPS.map((g, i) => (
+                <div key={i} className="nav-group">
+                  {g.label && <div className="nav-group-label">{g.label}</div>}
+                  {g.links.map((n) => (
+                    <Link key={n.href} href={n.href} className="nav-link">{n.label}</Link>
+                  ))}
+                </div>
               ))}
             </nav>
             <div className="sidebar-foot">

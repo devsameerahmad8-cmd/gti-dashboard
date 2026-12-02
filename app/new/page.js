@@ -36,7 +36,7 @@ export default function NewEntry() {
         ))}
         <label>City
           <select value={form.city} onChange={(e) => set('city', e.target.value)}>
-            <option>Dammam</option><option>Riyadh</option><option>Jeddah</option><option>Jubail</option><option>Neom</option><option>Jizan</option>
+            <option>Dammam</option><option>Riyadh</option><option>Jeddah</option><option>Jubail</option><option>Neom</option><option>Jizan</option><option>RedSea</option>
           </select>
         </label>
         <div className="full"><button className="btn" type="submit">Save — create Card &amp; Certificate</button></div>
