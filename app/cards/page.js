@@ -28,12 +28,20 @@ export default function CardsPage() {
     (!query || [r.name, r.iqama, r.certNo, r.stickerNo, r.referenceId, r.company, r.trade, r.examiner].join(' ').toLowerCase().includes(query))
   );
   return (
-    <div>
-      <h1>Cards</h1>
-      <p className="lead">Operator cards — one per saved person. Open a card to print it. The signature is not on the card.</p>
-      <div className="btn-row"><Link className="btn" href="/new">+ New Entry</Link></div>
-      <div className="panel" style={{ marginBottom: 16 }}>
-        <div className="form" style={{ border: 0, padding: 0, maxWidth: 'none' }}>
+    <div className="cards-page">
+      <header className="page-head">
+        <div>
+          <h1>Cards</h1>
+          <p className="lead">Operator cards — one per saved person. Open a card to print it. The signature is not on the card.</p>
+        </div>
+        <div className="page-head-side">
+          <span className="count-pill">{records.length} {records.length === 1 ? 'card' : 'cards'}</span>
+          <Link className="btn" href="/new">+ New Entry</Link>
+        </div>
+      </header>
+
+      <section className="panel filters-panel" aria-label="Filter cards">
+        <div className="filters-grid">
           <label>Search
             <input type="search" value={q} placeholder="Name, ID, certificate, sticker…" onChange={(e) => setQ(e.target.value)} />
           </label>
@@ -56,25 +64,35 @@ export default function CardsPage() {
             </select>
           </label>
         </div>
-        <p style={{ marginTop: 10 }}>{filtered.length} of {records.length} cards shown.</p>
+        <p className="filter-count">{filtered.length} of {records.length} cards shown.</p>
+      </section>
+
+      <div className="table-card">
+        <table className="list cards-table">
+          <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Sticker</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
+          <tbody>
+            {filtered.map((r) => (
+              <tr key={r.id}>
+                <td className="cell-name">{r.name}</td>
+                <td>{r.trade}</td>
+                <td>{r.company}</td>
+                <td className="cell-code">{r.certNo}</td>
+                <td className="cell-code">{r.stickerNo || '—'}</td>
+                <td>{fmtDate(r.expiryDate)}</td>
+                <td>
+                  <div className="row-actions">
+                    <Link className="btn-action btn-action-view" href={'/records/' + r.id}>View card</Link>
+                    <Link className="btn-action btn-action-print" href={'/records/' + r.id + '?print=card'}>Print card</Link>
+                    <Link className="btn-action btn-action-edit" href={'/records/' + r.id + '/edit'}>Edit</Link>
+                    <button type="button" className="btn-action btn-action-delete" onClick={() => onDelete(r)}>Delete</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {filtered.length === 0 && <p className="empty-state">No cards match. {records.length === 0 ? 'No cards yet.' : ''}</p>}
       </div>
-      <table className="list">
-        <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Sticker</th><th>Expiry</th><th></th></tr></thead>
-        <tbody>
-          {filtered.map((r) => (
-            <tr key={r.id}>
-              <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{r.stickerNo || '—'}</td><td>{fmtDate(r.expiryDate)}</td>
-              <td>
-                <Link href={'/records/' + r.id}>View card</Link>
-                {' · '}<Link href={'/records/' + r.id + '?print=card'}>Print card</Link>
-                {' · '}<Link href={'/records/' + r.id + '/edit'}>Edit</Link>
-                {' · '}<button type="button" className="link-btn" onClick={() => onDelete(r)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {filtered.length === 0 && <p>No cards match. {records.length === 0 ? 'No cards yet.' : ''}</p>}
     </div>
   );
 }
