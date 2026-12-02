@@ -44,9 +44,7 @@ export function CardView({ rec }) {
   return (
     <div className="idcard">
       <div className="idcard-head">
-        <div className="idcard-head-mark">GTI</div>
-        <div className="idcard-head-div" />
-        <div className="idcard-head-title">Gulf Technical Inspection</div>
+        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
         <div className="idcard-head-swoosh" />
       </div>
       <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
@@ -106,7 +104,6 @@ export function CardBackView({ rec }) {
       <div className="cardback-head">
         <div className="cardback-shield">
           <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="cardback-shield-img" />
-          <span className="cardback-shield-text">GULF TECHNICAL<br />INSPECTION</span>
         </div>
         <div className="cardback-title">OPERATOR COMPETENCY ID CARD</div>
         <div className="cardback-head-swoosh" />
