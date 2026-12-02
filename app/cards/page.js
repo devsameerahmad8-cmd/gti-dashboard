@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { loadRecords, deleteRecord, fmtDate } from '../../lib/store';
+import { loadRecords, deleteRecord, fmtDate, isExpired } from '../../lib/store';
 
 export default function CardsPage() {
   const router = useRouter();
@@ -31,7 +31,10 @@ export default function CardsPage() {
     <div className="cards-page">
       <header className="page-head">
         <div>
-          <h1>Cards</h1>
+          <div className="page-title">
+            <img src="/card-logos/gti-shield.png" alt="GTI shield" className="page-shield" width="44" height="44" />
+            <h1>Cards</h1>
+          </div>
           <p className="lead">Operator cards — one per saved person. Open a card to print it. The signature is not on the card.</p>
         </div>
         <div className="page-head-side">
@@ -69,26 +72,38 @@ export default function CardsPage() {
 
       <div className="table-card">
         <table className="list cards-table">
-          <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Sticker</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
+          <thead><tr><th className="name-col">Name</th><th className="company-col">Company</th><th>Certificate No.</th><th>Sticker</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
           <tbody>
-            {filtered.map((r) => (
+            {filtered.map((r) => {
+              const initials = r.name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+              const expired = isExpired(r);
+              return (
               <tr key={r.id}>
-                <td className="cell-name">{r.name}</td>
-                <td>{r.trade}</td>
-                <td>{r.company}</td>
+                <td className="cell-person">
+                  <div className="person-cell">
+                  <span className="person-avatar" aria-hidden="true">{initials || '—'}</span>
+                  <span className="person-text">
+                    <strong className="person-name">{r.name}</strong>
+                    <span className="person-sub">ID {r.iqama || '—'}</span>
+                    <span className="trade-pill">{r.trade}</span>
+                  </span>
+                  </div>
+                </td>
+                <td className="cell-company"><span className="company-name">{r.company}</span></td>
                 <td className="cell-code">{r.certNo}</td>
                 <td className="cell-code">{r.stickerNo || '—'}</td>
-                <td>{fmtDate(r.expiryDate)}</td>
-                <td>
+                <td className="cell-expiry"><span className="expiry-date">{fmtDate(r.expiryDate)}</span><span className={expired ? 'pill pill-expired' : 'pill pill-valid'}>{expired ? 'Expired' : 'Valid'}</span></td>
+                <td className="actions-cell">
                   <div className="row-actions">
-                    <Link className="btn-action btn-action-view" href={'/records/' + r.id}>View card</Link>
-                    <Link className="btn-action btn-action-print" href={'/records/' + r.id + '?print=card'}>Print card</Link>
-                    <Link className="btn-action btn-action-edit" href={'/records/' + r.id + '/edit'}>Edit</Link>
-                    <button type="button" className="btn-action btn-action-delete" onClick={() => onDelete(r)}>Delete</button>
+                    <Link className="btn-icon btn-icon-view" href={'/records/' + r.id} title="View card" aria-label="View card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg></Link>
+                    <Link className="btn-icon btn-icon-print" href={'/records/' + r.id + '?print=card'} title="Print card" aria-label="Print card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg></Link>
+                    <Link className="btn-icon btn-icon-edit" href={'/records/' + r.id + '/edit'} title="Edit" aria-label="Edit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg></Link>
+                    <button type="button" className="btn-icon btn-icon-delete" onClick={() => onDelete(r)} title="Delete" aria-label="Delete"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button>
                   </div>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
         {filtered.length === 0 && <p className="empty-state">No cards match. {records.length === 0 ? 'No cards yet.' : ''}</p>}
