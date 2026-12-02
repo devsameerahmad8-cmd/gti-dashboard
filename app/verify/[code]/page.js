@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { loadRecords, fmtDate, verificationCode, isExpired } from '../../../lib/store';
+import { loadRecords, fmtDate, verificationCode, verificationUrl, isExpired } from '../../../lib/store';
 import { Qr } from '../../../components/Outputs';
 
 export default function VerifyPage({ params }) {
@@ -64,13 +64,17 @@ export default function VerifyPage({ params }) {
                   <tr><td>Verification Code</td><td>{verificationCode(rec)}</td></tr>
                 </tbody>
               </table>
-              {rec.certificatePdf && (
-                <p style={{ marginTop: 16 }}>Uploaded certificate PDF: <a href={rec.certificatePdf.dataUrl} download={rec.certificatePdf.name}>{rec.certificatePdf.name}</a></p>
+              {rec.certificatePdf && rec.certificatePdf.dataUrl ? (
+                <p style={{ marginTop: 16 }}><a className="btn" href={rec.certificatePdf.dataUrl} download={rec.certificatePdf.name}>Operator Certificate — View / Download PDF</a></p>
+              ) : (
+                <p style={{ marginTop: 16 }}><a className="btn" href={'/records/' + rec.id + '?view=certificate'}>Operator Certificate</a>{' '}
+                  <span style={{ fontSize: 13, color: '#667085' }}>Opens the certificate view for this record.</span></p>
               )}
             </div>
             <div style={{ textAlign: 'center' }}>
-              <Qr text={typeof window !== 'undefined' ? window.location.href : ''} size={140} />
+              <Qr text={verificationUrl(rec)} size={140} />
               <div style={{ fontSize: 12, fontWeight: 700, marginTop: 6 }}>{verificationCode(rec)}</div>
+              <div style={{ fontSize: 12, color: '#667085', marginTop: 6 }}>This QR opens verification on<br />gulftechnicalinspection.com</div>
             </div>
           </div>
         </div>

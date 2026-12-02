@@ -63,7 +63,7 @@ export default function RecordPage({ params }) {
 
       <div className="panel no-print" style={{ marginBottom: 20 }}>
         <h2>Certificate PDF &amp; verification</h2>
-        <p>Verification link: <a href={'/verify/' + verificationCode(rec)}>{verificationUrl(rec)}</a>
+        <p>Verification link: <a href={verificationUrl(rec)} target="_blank" rel="noreferrer">{verificationUrl(rec)}</a>
           {' '}<button className="btn ghost" type="button" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(verificationUrl(rec)); setMsg('Verification link copied.'); }}>Copy link</button>
         </p>
         {pdf ? (
