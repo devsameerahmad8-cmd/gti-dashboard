@@ -131,7 +131,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .pill-expiring { background: #fef6e7; color: #935705; }
 .pill-expired { background: #fef3f2; color: #b42318; }
 @media (max-width: 800px) { .shell { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } .stats, .grid2, .form { grid-template-columns: 1fr; } .main { padding: 20px; } }
-@media print { .sidebar, .btn-row, .no-print { display: none !important; } .main { padding: 0; max-width: none; } body { background: #fff; } }
+@media print { .sidebar, .btn-row, .no-print { display: none !important; } .main { padding: 0; max-width: none; } .shell { min-height: 0; } body { background: #fff; } }
 
 /* --- Card back (approved v11 design) --- */
 .idcard-back { background: linear-gradient(180deg, #dceffc 0%, #d3e9fb 100%); margin-top: 0; }
@@ -162,22 +162,39 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 
 /* --- Print: front + back, screen view hidden --- */
 .print-only { display: none; }
-.card-print .idcard-back { page-break-before: auto; break-before: auto; margin-top: 10px; }
+.card-print .idcard-back { page-break-before: auto; break-before: auto; margin-top: 6px; }
 @page { size: Letter; margin: 10mm; }
 @media print {
   .print-only { display: block !important; }
   .screen-view { display: none !important; }
   .idcard, .idcard-back, .cardback-head, .cardback-foot, .idcard * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .card-print .idcard { width: 100%; }
-  /* Fit front + back on one printed page */
-  .card-print .idcard-head { padding: 12px 26px 10px; }
-  .card-print .idcard-body { padding: 12px 24px 14px; }
-  .card-print .idcard-photo { height: 190px; }
-  .card-print .cardback-body { padding: 14px 28px 12px; }
-  .card-print .cardback-statement { margin: 2px 8px 14px; font-size: 17px; }
-  .card-print .cardback-middle { margin-bottom: 14px; }
-  .card-print .cardback-logo-cell { min-height: 60px; }
-  .card-print .cardback-logo-cell img { max-height: 56px; }
+  /* Front: narrower labels + 1.35 line-height so NAME / CERTIFIED fit on
+     one line (Tailwind's 1.5 preflight inflated every row and wrapped them). */
+  .card-print .idcard-head { padding: 8px 26px 6px; }
+  .card-print .idcard-head-shield { height: 44px; }
+  .card-print .idcard-head-title { font-size: 22px; }
+  .card-print .idcard-banner { padding: 8px 40px; font-size: 19px; }
+  .card-print .idcard-body { padding: 10px 24px 12px; }
+  .card-print .idcard-photo { height: 160px; }
+  .card-print .idcard-fields { gap: 5px; }
+  .card-print .idcard-label { width: 150px; padding: 7px 12px; font-size: 13px; line-height: 1.35; }
+  .card-print .idcard-value { padding: 7px 12px; font-size: 14px; line-height: 1.35; }
+  .card-print .idcard-foot { padding: 9px 24px; font-size: 13px; line-height: 1.35; }
+  /* Back: same approved v11 design, just tighter in print. */
+  .card-print .cardback-head { padding: 10px 24px; }
+  .card-print .cardback-shield-img { height: 52px; }
+  .card-print .cardback-title { font-size: 24px; }
+  .card-print .cardback-body { padding: 10px 28px; }
+  .card-print .cardback-statement { margin: 2px 8px 8px; font-size: 15px; line-height: 1.5; }
+  .card-print .cardback-middle { margin-bottom: 8px; }
+  .card-print .cardback-contacts { gap: 8px; }
+  .card-print .cardback-contacts div { font-size: 16px; line-height: 1.35; }
+  .card-print .cardback-vision-img { width: 120px; }
+  .card-print .cardback-logos { padding: 6px 4px; break-inside: avoid; }
+  .card-print .cardback-logo-cell { min-height: 48px; padding: 2px 12px; }
+  .card-print .cardback-logo-cell img { max-height: 44px; }
+  .card-print .cardback-foot { padding: 9px 24px; font-size: 13px; line-height: 1.35; break-inside: avoid; }
 }
 
 /* --- New-entry success panel --- */
