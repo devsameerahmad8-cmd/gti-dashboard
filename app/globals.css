@@ -164,41 +164,61 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .cardback-foot-right { font-weight: 800; }
 @media (max-width: 700px) { .cardback-title { font-size: 19px; } .cardback-statement { font-size: 15px; } .cardback-contacts div { font-size: 14px; } .cardback-middle { flex-direction: column; } .cardback-logo-cell img { max-height: 44px; } }
 
-/* --- Print: front + back, screen view hidden --- */
-.print-only { display: none; }
-.card-print .idcard-back { page-break-before: auto; break-before: auto; margin-top: 6px; }
+/* --- Print: card-sized pages (CR80 85.6 x 54mm) — front on page 1, back
+   on page 2. Replaces the earlier Letter one-page fix. Named @page "card"
+   keeps the certificate print on the default Letter page; only .card-print
+   uses the card page. --- */
+@page card { size: 85.6mm 54mm; margin: 0; }
 @page { size: Letter; margin: 10mm; }
+.print-only { display: none; }
+.card-print { page: card; margin: 0; padding: 0; }
+.card-print .idcard:not(.idcard-back) { page-break-after: always; break-after: page; }
+.card-print .idcard-back { page-break-before: always; break-before: page; page-break-after: auto; break-after: auto; margin-top: 0; }
 @media print {
+  html, body { margin: 0 !important; padding: 0 !important; }
   .print-only { display: block !important; }
   .screen-view { display: none !important; }
+  .main { padding: 0 !important; max-width: none !important; }
+  .shell { min-height: 0 !important; }
   .idcard, .idcard-back, .cardback-head, .cardback-foot, .idcard * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .card-print .idcard { width: 100%; }
-  /* Front: narrower labels + 1.35 line-height so NAME / CERTIFIED fit on
-     one line (Tailwind's 1.5 preflight inflated every row and wrapped them). */
-  .card-print .idcard-head { padding: 8px 26px 6px; }
-  .card-print .idcard-head-shield { height: 44px; }
-  .card-print .idcard-head-title { font-size: 22px; }
-  .card-print .idcard-banner { padding: 8px 40px; font-size: 19px; }
-  .card-print .idcard-body { padding: 10px 24px 12px; }
-  .card-print .idcard-photo { height: 160px; }
-  .card-print .idcard-fields { gap: 5px; }
-  .card-print .idcard-label { width: 150px; padding: 7px 12px; font-size: 13px; line-height: 1.35; }
-  .card-print .idcard-value { padding: 7px 12px; font-size: 14px; line-height: 1.35; }
-  .card-print .idcard-foot { padding: 9px 24px; font-size: 13px; line-height: 1.35; }
-  /* Back: same approved v11 design, just tighter in print. */
-  .card-print .cardback-head { padding: 10px 24px; }
-  .card-print .cardback-shield-img { height: 52px; }
-  .card-print .cardback-title { font-size: 24px; }
-  .card-print .cardback-body { padding: 10px 28px; }
-  .card-print .cardback-statement { margin: 2px 8px 8px; font-size: 15px; line-height: 1.5; }
-  .card-print .cardback-middle { margin-bottom: 8px; }
-  .card-print .cardback-contacts { gap: 8px; }
-  .card-print .cardback-contacts div { font-size: 16px; line-height: 1.35; }
-  .card-print .cardback-vision-img { width: 120px; }
-  .card-print .cardback-logos { padding: 6px 4px; break-inside: avoid; }
-  .card-print .cardback-logo-cell { min-height: 48px; padding: 2px 12px; }
-  .card-print .cardback-logo-cell img { max-height: 44px; }
-  .card-print .cardback-foot { padding: 9px 24px; font-size: 13px; line-height: 1.35; break-inside: avoid; }
+  /* Each card fills exactly one card-sized page, no space in between. */
+  .card-print .idcard { width: 85.6mm; height: 54mm; margin: 0; border-radius: 0; border-width: 0.25mm; box-shadow: none; overflow: hidden; display: flex; flex-direction: column; page-break-inside: avoid; break-inside: avoid; }
+  .card-print .idcard-head-swoosh, .card-print .cardback-head-swoosh { display: none !important; }
+  /* Front */
+  .card-print .idcard-head { padding: 1.4mm 2.5mm 1.2mm; gap: 2mm; }
+  .card-print .idcard-head-shield { height: 6.5mm; background: #fff; border-radius: 1mm; padding: 0.4mm; }
+  .card-print .idcard-head-div { height: 5.5mm; }
+  .card-print .idcard-head-title { font-size: 7.5pt; line-height: 1.15; }
+  .card-print .idcard-banner { padding: 1.2mm 3mm; font-size: 6.5pt; letter-spacing: .04em; }
+  .card-print .idcard-banner::before, .card-print .idcard-banner::after { top: 1mm; bottom: 1mm; width: 2mm; }
+  .card-print .idcard-banner::before { left: 3mm; }
+  .card-print .idcard-banner::after { right: 3mm; }
+  .card-print .idcard-body { flex: 1; display: flex; flex-direction: row; gap: 2mm; padding: 2mm 2.5mm; align-items: stretch; }
+  .card-print .idcard-photo { width: 17mm; height: 21.25mm; flex: 0 0 17mm; border-width: 0.3mm; border-radius: 1mm; }
+  .card-print .idcard-fields { gap: 0.8mm; flex: 1; min-width: 0; align-content: start; }
+  .card-print .idcard-row { border-radius: 1mm; border-width: 0.2mm; }
+  .card-print .idcard-label { width: 18mm; flex: 0 0 18mm; padding: 1mm 1.2mm; font-size: 4.8pt; line-height: 1.25; white-space: nowrap; }
+  .card-print .idcard-value { padding: 1mm 1.2mm; font-size: 5.5pt; line-height: 1.25; }
+  .card-print .idcard-qr { align-self: flex-end; padding: 1mm 1mm 0.6mm; border-radius: 1mm; border-width: 0.2mm; }
+  .card-print .idcard-qr img { width: 11mm !important; height: 11mm !important; }
+  .card-print .idcard-qr-code { font-size: 4pt; margin-top: 0.5mm; }
+  .card-print .idcard-foot { padding: 1.6mm 2.5mm; font-size: 5pt; line-height: 1.3; gap: 2mm; margin-top: auto; }
+  /* Back — same approved v11 design, rescaled to card size. */
+  .card-print .cardback-head { padding: 1.5mm 2.5mm; gap: 2mm; }
+  .card-print .cardback-shield-img { height: 7mm; background: #fff; border-radius: 1mm; padding: 0.4mm; }
+  .card-print .cardback-title { font-size: 7pt; line-height: 1.15; }
+  .card-print .cardback-body { flex: 1; padding: 2mm 2.5mm; }
+  .card-print .cardback-statement { margin: 1mm 1mm 2mm; font-size: 5.5pt; line-height: 1.45; }
+  .card-print .cardback-middle { flex-direction: row; margin-bottom: 2mm; gap: 2mm; }
+  .card-print .cardback-contacts { gap: 1.5mm; }
+  .card-print .cardback-contacts div { font-size: 5.5pt; line-height: 1.3; gap: 1.5mm; }
+  .card-print .cardback-contacts svg { width: 3mm; height: 3mm; }
+  .card-print .cardback-vision-img { width: 14mm; }
+  .card-print .cardback-vision-text { font-size: 3.5pt; }
+  .card-print .cardback-logos { padding: 1mm 1mm; break-inside: avoid; }
+  .card-print .cardback-logo-cell { min-height: 9mm; padding: 0.5mm 1.5mm; }
+  .card-print .cardback-logo-cell img { max-height: 7mm; }
+  .card-print .cardback-foot { padding: 1.6mm 2.5mm; font-size: 5pt; line-height: 1.3; break-inside: avoid; margin-top: auto; }
 }
 
 /* --- New-entry success panel --- */
@@ -263,13 +283,15 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 @media (max-width: 560px) { .filters-grid { grid-template-columns: 1fr; } }
 
 /* --- Welder card: wider labels for the longer field names, and tighter
-   print rows so the taller 10-row front still fits with the back on one
-   Letter page (same print behaviour as the operator card). --- */
+   print rows so the taller 10-row front still fits on its own single
+   card-sized page (front page 1, back page 2 — same as the operator card). --- */
 .idcard-welder .idcard-label { width: 200px; }
 @media print {
-  .card-print .idcard-welder .idcard-label, .card-print .idcard-welder .idcard-value { padding: 5px 10px; font-size: 13px; }
-  .card-print .idcard-welder .idcard-body { padding: 8px 24px 10px; gap: 14px; }
-  .card-print .idcard-welder .idcard-photo { height: 170px; }
-  .card-print .idcard-welder .idcard-banner { padding: 8px 40px; font-size: 19px; }
-  .card-print .idcard-welder .idcard-head { padding: 10px 26px 8px; }
+  .card-print .idcard-welder .idcard-label { width: 23mm; flex-basis: 23mm; padding: 0.5mm 1.2mm; font-size: 4.5pt; line-height: 1.2; white-space: nowrap; }
+  .card-print .idcard-welder .idcard-value { padding: 0.5mm 1.2mm; font-size: 5pt; line-height: 1.2; }
+  .card-print .idcard-welder .idcard-fields { gap: 0.4mm; }
+  .card-print .idcard-welder .idcard-body { padding: 1.5mm 2.5mm; gap: 1.5mm; }
+  .card-print .idcard-welder .idcard-photo { width: 15mm; height: 18.75mm; flex-basis: 15mm; }
+  .card-print .idcard-welder .idcard-banner { padding: 1mm 3mm; font-size: 6pt; }
+  .card-print .idcard-welder .idcard-head { padding: 1.2mm 2.5mm 1mm; }
 }
