@@ -162,12 +162,22 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 
 /* --- Print: front + back, screen view hidden --- */
 .print-only { display: none; }
-.card-print .idcard-back { page-break-before: always; break-before: page; }
+.card-print .idcard-back { page-break-before: auto; break-before: auto; margin-top: 10px; }
+@page { size: Letter; margin: 10mm; }
 @media print {
   .print-only { display: block !important; }
   .screen-view { display: none !important; }
   .idcard, .idcard-back, .cardback-head, .cardback-foot, .idcard * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .card-print .idcard { width: 100%; }
+  /* Fit front + back on one printed page */
+  .card-print .idcard-head { padding: 12px 26px 10px; }
+  .card-print .idcard-body { padding: 12px 24px 14px; }
+  .card-print .idcard-photo { height: 190px; }
+  .card-print .cardback-body { padding: 14px 28px 12px; }
+  .card-print .cardback-statement { margin: 2px 8px 14px; font-size: 17px; }
+  .card-print .cardback-middle { margin-bottom: 14px; }
+  .card-print .cardback-logo-cell { min-height: 60px; }
+  .card-print .cardback-logo-cell img { max-height: 56px; }
 }
 
 /* --- New-entry success panel --- */

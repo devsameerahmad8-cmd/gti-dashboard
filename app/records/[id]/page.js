@@ -49,10 +49,21 @@ export default function RecordPage({ params }) {
   // on-screen view is hidden while printing.
   function doPrint(which) {
     setPrintTarget(which);
-    setTimeout(() => {
-      window.print();
-      setTimeout(() => setPrintTarget(null), 2000);
-    }, 200);
+    // Wait until the print-only card images (logos, photo, QR) have
+    // finished loading before opening the print dialog, so nothing
+    // prints blank. Falls back to printing after 4s at most.
+    const started = Date.now();
+    const tick = () => {
+      const imgs = Array.from(document.querySelectorAll('.print-only img'));
+      const ready = imgs.every((img) => img.complete);
+      if (ready || Date.now() - started > 4000) {
+        window.print();
+        setTimeout(() => setPrintTarget(null), 2000);
+      } else {
+        setTimeout(tick, 100);
+      }
+    };
+    setTimeout(tick, 200);
   }
 
   function copyLink() {
