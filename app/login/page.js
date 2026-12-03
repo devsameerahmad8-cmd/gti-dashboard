@@ -36,7 +36,7 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <div className="login-card">
-        <div className="login-logo"><img src="/gti-logo-horizontal.png" alt="Gulf Technical Inspection" /></div>
+        <div className="login-logo"><img src="/card-logos/gti-shield.png" alt="GTI shield" className="login-logo-shield" /></div>
         <h1 className="login-title">Gulf Technical Inspection</h1>
         <p className="login-sub">Dashboard sign in</p>
         <p className="login-note">Only the GTI team can sign in. There is no sign-up — accounts are created inside the dashboard.</p>

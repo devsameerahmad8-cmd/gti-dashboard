@@ -64,7 +64,7 @@ export default function RootLayout({ children }) {
           <aside className="sidebar">
             <div className="brand">
               <div className="brand-logo-panel">
-                <img src="/gti-logo-horizontal.png" alt="Gulf Technical Inspection" className="brand-logo" />
+                <img src="/card-logos/gti-shield.png" alt="GTI shield" className="brand-logo brand-logo-shield" />
               </div>
             </div>
             <nav>
