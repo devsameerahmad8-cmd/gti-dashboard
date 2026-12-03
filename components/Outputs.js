@@ -37,7 +37,6 @@ export function CardView({ rec }) {
     ['NAME:', rec.name],
     ['IQAMA / ID NO:', rec.iqama],
     ['CERTIFIED:', (rec.trade || '').toUpperCase()],
-    ['MODEL / LEVEL:', rec.modelLevel || '—'],
     ['ISSUED ON:', fmtDate(rec.issueDate)],
     ['VALID UNTIL:', fmtDate(rec.expiryDate)],
   ];
