@@ -80,9 +80,6 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       <label>Operator / Trade (e.g. Bulldozer Operator) *
         <input type="text" required value={form.trade} onChange={(e) => set('trade', e.target.value)} />
       </label>
-      <label>Model / Level (optional, e.g. CAT 320D / Level 2)
-        <input type="text" value={form.modelLevel || ''} placeholder="e.g. CAT 320D / Level 2" onChange={(e) => set('modelLevel', e.target.value)} />
-      </label>
       <label className="full">Operator photo (optional)
         <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           {form.photo && <img src={form.photo} alt="Operator photo preview" style={{ width: 72, height: 90, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1' }} />}
