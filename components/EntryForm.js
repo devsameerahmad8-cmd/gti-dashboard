@@ -4,6 +4,30 @@ import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/
 
 const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea'];
 
+// Trade / operator options researched from the reference system's
+// Neom employee records (40 distinct types) plus its training headings.
+// 'Welding' is included because Sameer asked to change Bulldozer to Welding.
+const TRADES = [
+  'Asphalt Paver Operator', 'Backhoe Loader Operator', 'Boom Truck Operator',
+  'Bulldozer Operator', 'Confined Space Attendant', 'Confined Space Blaster',
+  'Confined Space Fire Watcher', 'Confined Space Gas Tester',
+  'Confined Space Rescue and SCBA', 'Cutting Machine Operator',
+  'Defensive Driving', 'Drilling Rig Machine Operator', 'Dump Truck Operator',
+  'Excavator Operator', 'Fire Watcher', 'First Aider', 'Flagman',
+  'Grader Operator', 'GRC Spray Applicator', 'Health & Safety Courses',
+  'Lifting Training', 'Liquid Spraying Operator', 'Manlift Operator',
+  'MEWP Operator', 'Mixer Operator', 'Mobile Crane Operator',
+  'NDT Training', 'Operator Training & Certification', 'Personal Certifications',
+  'Pneumatic Tyre Roller Operator', 'QHSE Training', 'Rigger Level III',
+  'Rigging Training', 'Roller Compactor Operator',
+  'Scaffolding Erector and Dismantler', 'Scaffolding Supervisor',
+  'Ship Crane and Mobile Crane Operator', 'Skid Loader Operator',
+  'Thread Machine Operator', 'Trailer Driver', 'Train the Trainer',
+  'Truck Operator', 'Water Tanker Operator', 'Welder', 'Welding',
+  'Welding Qualifications', 'Wheel Loader Operator', 'Work at Height',
+  'Work Permit Coordinator', 'Work Permit Receiver',
+];
+
 /**
  * Shared entry form for New Entry and Edit.
  * Company and Examiner are dropdowns with an inline "add new" option,
@@ -24,6 +48,12 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
+  // A trade that is not in the list (e.g. typed before the dropdown
+  // existed) opens with the custom-trade box shown, so it is never lost.
+  const [showTrade, setShowTrade] = useState(() => {
+    const t = (initial || {}).trade || '';
+    return t !== '' && !TRADES.includes(t);
+  });
 
   useEffect(() => {
     loadCompanies().then(setCompanies);
@@ -77,9 +107,22 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       <label>Employee No.
         <input type="text" value={form.employeeNo} onChange={(e) => set('employeeNo', e.target.value)} />
       </label>
-      <label>Operator / Trade (e.g. Bulldozer Operator) *
-        <input type="text" required value={form.trade} onChange={(e) => set('trade', e.target.value)} />
+      <label>Operator / Trade *
+        <select required value={TRADES.includes(form.trade) ? form.trade : (form.trade ? '__custom__' : '')} onChange={(e) => {
+          if (e.target.value === '__add__' || e.target.value === '__custom__') { setShowTrade(true); return; }
+          setShowTrade(false); set('trade', e.target.value);
+        }}>
+          <option value="">— Select trade —</option>
+          {TRADES.map((t) => <option key={t} value={t}>{t}</option>)}
+          <option value="__custom__">Other (typed below)…</option>
+          <option value="__add__">+ Add new trade…</option>
+        </select>
       </label>
+      {(showTrade || (form.trade !== '' && !TRADES.includes(form.trade))) && (
+        <label>Trade (custom)
+          <input type="text" required value={form.trade} placeholder="Type trade, e.g. Welding" onChange={(e) => set('trade', e.target.value)} />
+        </label>
+      )}
       <label className="full">Operator photo (optional)
         <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           {form.photo && <img src={form.photo} alt="Operator photo preview" style={{ width: 72, height: 90, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1' }} />}
