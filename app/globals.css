@@ -240,3 +240,15 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .empty-state { padding: 22px; color: var(--muted); margin: 0; text-align: center; }
 @media (max-width: 900px) { .filters-grid { grid-template-columns: 1fr 1fr; } .table-card { overflow-x: auto; } .cards-table { min-width: 760px; } }
 @media (max-width: 560px) { .filters-grid { grid-template-columns: 1fr; } }
+
+/* --- Welder card: wider labels for the longer field names, and tighter
+   print rows so the taller 10-row front still fits with the back on one
+   Letter page (same print behaviour as the operator card). --- */
+.idcard-welder .idcard-label { width: 200px; }
+@media print {
+  .card-print .idcard-welder .idcard-label, .card-print .idcard-welder .idcard-value { padding: 5px 10px; font-size: 13px; }
+  .card-print .idcard-welder .idcard-body { padding: 8px 24px 10px; gap: 14px; }
+  .card-print .idcard-welder .idcard-photo { height: 170px; }
+  .card-print .idcard-welder .idcard-banner { padding: 8px 40px; font-size: 19px; }
+  .card-print .idcard-welder .idcard-head { padding: 10px 26px 8px; }
+}

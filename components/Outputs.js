@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { fmtDate, verificationCode, verificationUrl } from '../lib/store';
+import { fmtDate, verificationCode, verificationUrl, isWelder } from '../lib/store';
 
 export function Qr({ text, size = 120 }) {
   const [src, setSrc] = useState('');
@@ -49,6 +49,65 @@ export function CardView({ rec }) {
         <div className="idcard-head-swoosh" />
       </div>
       <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
+      <div className="idcard-body">
+        <div className="idcard-photo">
+          {rec.photo
+            ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
+            : <Silhouette />}
+        </div>
+        <div className="idcard-fields">
+          {rows.map(([label, value]) => (
+            <div className="idcard-row" key={label}>
+              <span className="idcard-label">{label}</span>
+              <span className="idcard-value">{value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="idcard-qr">
+          <Qr text={verificationUrl(rec)} size={104} />
+          <div className="idcard-qr-code">{verificationCode(rec)}</div>
+        </div>
+      </div>
+      <div className="idcard-foot">
+        <span>Verify this card with Gulf Technical Inspection</span>
+        <span className="idcard-foot-sep" />
+        <span><strong>Gulf Technical Inspection | GTI</strong></span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Front of the welder card — same GTI card shell as the operator card,
+ * with the welder's qualification fields instead of the operator ones.
+ * The card is small, so it shows the 10 fields that identify the welder
+ * and the qualification; the remaining welder fields (Company, AWS
+ * Standard, Testing W.O No, P. No, Dia & Thickness, Range Qualified,
+ * F. No, Joint Type, Test Method, Place of Issue, Status) are on the
+ * Certificate and on the record page, not on the card front.
+ */
+export function WelderCardView({ rec }) {
+  const rows = [
+    ['CARD NO:', verificationCode(rec)],
+    ['NAME:', rec.name],
+    ['IQAMA / ID NO:', rec.iqama],
+    ['WELDING PROCESS:', rec.weldingProcess],
+    ['TEST POSITION:', rec.testPosition],
+    ['POSITIONS QUALIFIED:', rec.positionsQualified],
+    ['WPS NO:', rec.wpsNo],
+    ['ELECTRODE CLASS:', rec.electrodeClass],
+    ['ISSUED ON:', fmtDate(rec.issueDate)],
+    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
+  ];
+  return (
+    <div className="idcard idcard-welder">
+      <div className="idcard-head">
+        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
+        <div className="idcard-head-div" />
+        <span className="idcard-head-title">Gulf Technical Inspection</span>
+        <div className="idcard-head-swoosh" />
+      </div>
+      <div className="idcard-banner">WELDER COMPETENCY ID CARD</div>
       <div className="idcard-body">
         <div className="idcard-photo">
           {rec.photo
@@ -144,7 +203,7 @@ export function CardBackView({ rec }) {
 export function CardPrint({ rec }) {
   return (
     <div className="card-print">
-      <CardView rec={rec} />
+      {isWelder(rec) ? <WelderCardView rec={rec} /> : <CardView rec={rec} />}
       <CardBackView rec={rec} />
     </div>
   );
@@ -170,6 +229,70 @@ export function CertificateView({ rec }) {
             <tr><td>Reference ID</td><td>{rec.referenceId || '—'}</td></tr>
             <tr><td>Date of Issue</td><td>{fmtDate(rec.issueDate)}</td></tr>
             <tr><td>Expiry Date</td><td>{fmtDate(rec.expiryDate)}</td></tr>
+          </tbody>
+        </table>
+        <div className="cert-bottom">
+          <div className="cert-sign">
+            <div className="cert-signature">Mehtab Ur Rahman</div>
+            <div className="cert-sign-label">Examiner — {rec.examiner}</div>
+            <div className="cert-sign-note">Signature (permanent)</div>
+          </div>
+          <div className="cert-qr">
+            <Qr text={verificationUrl(rec)} size={110} />
+            <div>{verificationCode(rec)}</div>
+            <div className="cert-verify">Verify at gulftechnicalinspection.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Welder certificate — same certificate shell, but the table lists every
+ * welder field from the welder form, so nothing entered there is lost.
+ */
+export function WelderCertificateView({ rec }) {
+  const rows = [
+    ['Card No.', verificationCode(rec)],
+    ['Symbol / I.D No.', rec.symbolId],
+    ['Iqama / ID No.', rec.iqama],
+    ['Company', rec.company],
+    ['AWS Standard', rec.awsStandard],
+    ['Testing W.O No.', rec.testingWoNo],
+    ['Welding Process', rec.weldingProcess],
+    ['Type', rec.welderType],
+    ['WPS No.', rec.wpsNo],
+    ['P. No.', rec.pNo],
+    ['Dia & Thickness', rec.diaThickness],
+    ['Range Qualified', rec.rangeQualified],
+    ['Test Position', rec.testPosition],
+    ['Positions Qualified', rec.positionsQualified],
+    ['Electrode Class', rec.electrodeClass],
+    ['F. No.', rec.fNo],
+    ['Joint Type', rec.jointType],
+    ['Test Method', rec.testMethod],
+    ['Place of Issue', rec.placeOfIssue],
+    ['Sticker No.', rec.stickerNo || '—'],
+    ['Reference ID', rec.referenceId || '—'],
+    ['Date of Issue', fmtDate(rec.issueDate)],
+    ['Expiry Date', fmtDate(rec.expiryDate)],
+    ['Status', rec.status || 'Enabled'],
+  ];
+  return (
+    <div className="cert">
+      <div className="cert-inner">
+        <div className="cert-kicker">Gulf Technical Inspection</div>
+        <h2>Welder Qualification Certificate</h2>
+        <p className="cert-line">This is to certify that</p>
+        <p className="cert-name">{rec.name}</p>
+        <p className="cert-line">has been assessed and found competent as a</p>
+        <p className="cert-trade">Welder — {rec.weldingProcess || '—'}</p>
+        <table className="cert-table">
+          <tbody>
+            {rows.map(([label, value]) => (
+              <tr key={label}><td>{label}</td><td>{value || '—'}</td></tr>
+            ))}
           </tbody>
         </table>
         <div className="cert-bottom">
