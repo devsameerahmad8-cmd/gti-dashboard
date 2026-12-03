@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { loadRecords, fmtDate, verificationCode, verificationUrl, isExpired } from '../../../lib/store';
-import { Qr } from '../../../components/Outputs';
+import { loadRecords, fmtDate, verificationCode, isExpired } from '../../../lib/store';
+import { VerificationCertificate } from '../../../components/VerificationCertificate';
 
 export default function VerifyPage({ params }) {
   const router = useRouter();
@@ -40,43 +40,9 @@ export default function VerifyPage({ params }) {
 
       {rec && (
         <div>
-          <div className="panel" style={{ borderLeft: '4px solid #067647', marginBottom: 20 }}>
-            <h2>✓ Verified — card verified successfully</h2>
-            <p>This certificate is genuine and was issued by Gulf Technical Inspection.</p>
-            {isExpired(rec) && <p><strong>Note: this certificate has expired</strong> (expiry {fmtDate(rec.expiryDate)}).</p>}
-          </div>
-          <div className="panel" style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: 260 }}>
-              <table className="cert-table" style={{ margin: 0 }}>
-                <tbody>
-                  <tr><td>Name</td><td><strong>{rec.name}</strong></td></tr>
-                  <tr><td>Trade</td><td>{rec.trade}</td></tr>
-                  <tr><td>Company</td><td>{rec.company}</td></tr>
-                  <tr><td>ID / Iqama No.</td><td>{rec.iqama}</td></tr>
-                  <tr><td>Employee No.</td><td>{rec.employeeNo}</td></tr>
-                  <tr><td>Certificate No.</td><td>{rec.certNo}</td></tr>
-                  <tr><td>Sticker No.</td><td>{rec.stickerNo || '—'}</td></tr>
-                  <tr><td>Reference ID</td><td>{rec.referenceId || '—'}</td></tr>
-                  <tr><td>Date of Issue</td><td>{fmtDate(rec.issueDate)}</td></tr>
-                  <tr><td>Expiry Date</td><td>{fmtDate(rec.expiryDate)}</td></tr>
-                  <tr><td>Examiner</td><td>{rec.examiner}</td></tr>
-                  <tr><td>City</td><td>{rec.city}</td></tr>
-                  <tr><td>Verification Code</td><td>{verificationCode(rec)}</td></tr>
-                </tbody>
-              </table>
-              {rec.certificatePdf && rec.certificatePdf.dataUrl ? (
-                <p style={{ marginTop: 16 }}><a className="btn" href={rec.certificatePdf.dataUrl} download={rec.certificatePdf.name}>Operator Certificate — View / Download PDF</a></p>
-              ) : (
-                <p style={{ marginTop: 16 }}><a className="btn" href={'/records/' + rec.id + '?view=certificate'}>Operator Certificate</a>{' '}
-                  <span style={{ fontSize: 13, color: '#667085' }}>Opens the certificate view for this record.</span></p>
-              )}
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <Qr text={verificationUrl(rec)} size={140} />
-              <div style={{ fontSize: 12, fontWeight: 700, marginTop: 6 }}>{verificationCode(rec)}</div>
-              <div style={{ fontSize: 12, color: '#667085', marginTop: 6 }}>This QR opens verification on<br />gulftechnicalinspection.com</div>
-            </div>
-          </div>
+          {isExpired(rec) && <p><strong>Note: this certificate has expired</strong> (expiry {fmtDate(rec.expiryDate)}).</p>}
+          <VerificationCertificate record={rec} />
+          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => window.print()}>Print</button></p>
         </div>
       )}
     </div>
