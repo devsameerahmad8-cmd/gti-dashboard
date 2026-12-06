@@ -224,12 +224,13 @@ function StatementTab({ uid = 'a' }) {
   // the wave comment above).
   // Cut measured from the back photo 2026-12-06: top 25.0mm wide, bottom
   // 21.25mm, 3.0mm tall; left cut 1.75mm, right cut 2.0mm (both slant
-  // inward going down, ~30-34 deg from vertical). "Statement" 9pt
-  // (cap 2.24mm), letter-spaced to 19.1mm wide, centred.
+  // inward going down, ~30-34 deg from vertical). "Statement" measured
+  // from the back photo 2026-12-07: word 13.1mm wide, cap ~1.3-1.7mm,
+  // centred; SVG fontSize 24 (2.4mm em), letterSpacing 3 -> ~13.7mm wide.
   return (<svg className="ihb-statement-tab" viewBox="0 0 250 30" aria-hidden="true">
           <defs><linearGradient id={'ihbTabGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
           <polygon points="0,0 250,0 230,30 17.5,30" fill={'url(#ihbTabGrad-' + uid + ')'} />
-          <text x="125" y="21" textAnchor="middle" fill="#ffffff" fontSize="20" fontWeight="900" letterSpacing="8" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
+          <text x="125" y="24" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="900" letterSpacing="3" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
         </svg>
   );
 }

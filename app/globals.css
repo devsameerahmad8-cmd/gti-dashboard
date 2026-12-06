@@ -422,11 +422,11 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Statement box: 14.1mm tall, 1.1mm side margins, corner radius 2mm.
    NO border at all (2026-12-07): the pale blue fill IS the box and
    covers the whole area, edge to edge, like the reference photo.
-   Text 5.2pt/1.25,
-   pill 49.8x3.0mm. */
-.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(130% 110% at 50% 45%, #f6faff 0%, #eaf4fd 55%, #d2e8f7 100%); border: none; position: relative; border-radius: 2mm; padding: 2.4mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
-.ihb-statement-box p { margin: 0; font-size: 5.7pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 500; }
-.ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.5mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
+   Text 5.5pt/1.15 bold (measured: line width 71.0mm, pitch 2.31mm; 5.7pt bold wrapped one word late, 5.5pt restores the reference line breaks),
+   pill 49.8x3.0mm, 6.4pt bold; box fill #d8eaf8 (measured from photo). */
+.ihb-statement-box { flex: 0 0 14.1mm; margin: 0 1.1mm; background: radial-gradient(130% 110% at 50% 45%, #dcecf9 0%, #d7e9f8 55%, #cfe4f6 100%); border: none; position: relative; border-radius: 2mm; padding: 2mm 4.8mm 0.7mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.8mm; min-height: 0; }
+.ihb-statement-box p { margin: 0; font-size: 5.5pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 700; }
+.ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.6mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
 /* Print: front page 1, back page 2, each exactly one card-sized page. */
 .card-print .idcard-haris { page-break-after: always; break-after: page; }
