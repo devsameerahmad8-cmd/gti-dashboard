@@ -334,7 +334,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 0 3mm; min-height: 0; }
-.ih-watermark { position: absolute; left: 55.8mm; top: 50%; width: 12.2mm; height: auto; transform: translate(-50%, -50%); opacity: .2; z-index: 0; pointer-events: none; }
+.ih-watermark { position: absolute; left: 54.9mm; top: 10.2mm; width: 12.5mm; height: 13.25mm; transform: translate(-50%, -50%); opacity: .28; z-index: 0; pointer-events: none; }
 .ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.4mm solid #0f5ce8; padding: 2.5mm 0 2.2mm 1.5mm; display: flex; flex-direction: column; justify-content: space-between; }
 .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
 .ih-label { font-size: 6.1pt; font-weight: 800; color: #0d2460; white-space: nowrap; flex-shrink: 0; }
@@ -403,10 +403,11 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ihb-contact:nth-child(3) { flex: 1.21; }
 .ihb-contact span { overflow-wrap: anywhere; }
 /* Statement tab: inline SVG (see StatementTab in Outputs.js). The tab is
-   25.2mm wide at the top, 21.3mm at the bottom (angled sides), 3.2mm
-   tall, gradient bright cyan #02b7f8 -> deep #0154ca; it sits 0.6mm
-   below the contact bar and overlaps the box top edge by 0.5mm. */
-.ihb-statement-tab { flex-shrink: 0; align-self: center; width: 25.2mm; height: 3.2mm; margin: 0.6mm 0 -0.5mm; z-index: 1; display: block; }
+   25.0mm wide at the top, 21.25mm at the bottom (angled sides: left
+   cut 1.75mm, right cut 2.0mm, ~30-34 deg from vertical), 3.0mm tall,
+   gradient bright cyan #02b7f8 -> deep #0154ca; it sits 1.0mm below
+   the contact bar and overlaps the box top edge by 0.7mm. */
+.ihb-statement-tab { flex-shrink: 0; align-self: center; width: 25mm; height: 3mm; margin: 1mm 0 -0.7mm; z-index: 1; display: block; }
 /* Statement box: 14.1mm tall, 1.1mm side margins, no border — the edge
    is the soft radial fill (near-white centre, deeper pale blue at the
    edges), corner radius 2mm. Text 5.2pt/1.25, pill 49.8x3.0mm. */

@@ -212,10 +212,14 @@ function StatementTab() {
   // tab would render as a rectangle in the PDF. The SVG keeps the angled
   // sides in the browser AND in print. Gradient uses userSpaceOnUse (see
   // the wave comment above).
-  return (<svg className="ihb-statement-tab" viewBox="0 0 252 32" aria-hidden="true">
-          <defs><linearGradient id="ihbTabGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="252" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
-          <polygon points="0,0 252,0 232,32 20,32" fill="url(#ihbTabGrad)" />
-          <text x="126" y="23" textAnchor="middle" fill="#ffffff" fontSize="21" fontWeight="900" letterSpacing="2.5" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
+  // Cut measured from the back photo 2026-12-06: top 25.0mm wide, bottom
+  // 21.25mm, 3.0mm tall; left cut 1.75mm, right cut 2.0mm (both slant
+  // inward going down, ~30-34 deg from vertical). "Statement" 9pt
+  // (cap 2.24mm), letter-spaced to 19.1mm wide, centred.
+  return (<svg className="ihb-statement-tab" viewBox="0 0 250 30" aria-hidden="true">
+          <defs><linearGradient id="ihbTabGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
+          <polygon points="0,0 250,0 230,30 17.5,30" fill="url(#ihbTabGrad)" />
+          <text x="125" y="26" textAnchor="middle" fill="#ffffff" fontSize="31" fontWeight="900" letterSpacing="5.4" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
         </svg>
   );
 }
