@@ -300,35 +300,45 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* --- GTI card, Haris design (from the photo Sameer sent, 2026-12-06) ---
    Blue/white card, exactly 85.6 x 54 mm (CR80) on screen AND in print,
    so printing looks the same as the website. All values come from the
-   record; nothing is hard-coded to the sample. the scope prefix differs per repo. --- */
-.idcard-haris { position: relative; width: 85.6mm; height: 54mm; margin: 0 auto; background: #ffffff; border: 0.7mm solid #1f6fd6; border-radius: 3.2mm; overflow: hidden; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; color: #0b2a5e; box-shadow: 0 1.5mm 4mm rgba(8, 28, 68, .25); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+   record; nothing is hard-coded to the sample. the scope prefix differs per repo.
+   WAVE (2026-12-06, traced from the original photos): colours sampled
+   with PIL — bright sky #22aafe / #0096f0, royal #0f5ce8, mid #0177d9,
+   deep navy #003a77 / #00378d / #002f65; bottom wave is a double-dip
+   curve (deepest 3.4 mm below the trade banner, 0.5 mm at the right
+   edge), trade banner has bright diagonal-cut wedges at both ends,
+   top-right wave sweeps from 1.2 mm down (68% width) to 5.2 mm at the
+   right edge. Inline SVG, not clip-path, so print matches the browser. --- */
+.idcard-haris { position: relative; width: 85.6mm; height: 54mm; margin: 0 auto; background: #ffffff; border: 0.7mm solid #0f5ce8; border-radius: 3.2mm; overflow: hidden; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; color: #0b2a5e; box-shadow: 0 1.5mm 4mm rgba(8, 28, 68, .25); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .idcard-haris * { box-sizing: border-box; }
 .idcard-haris img { display: block; }
 
-/* Front header: light blue gradient, shield left, divider, title + sub. */
-.ih-head { position: relative; flex: 0 0 10mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.2mm; padding: 1mm 3mm; background: linear-gradient(180deg, #f2f8ff 0%, #dcecfb 55%, #cfe6fa 100%); border-bottom: 0.35mm solid #1f6fd6; overflow: hidden; }
+/* Front header: light blue gradient, shield left, divider, title + sub.
+   Top band (measured y 1.6-2.6% of the photo): bright royal -> sky -> deep navy. */
+.ih-head { position: relative; flex: 0 0 10mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.2mm; padding: 1mm 3mm; background: linear-gradient(180deg, #f2f8ff 0%, #dcecfb 55%, #cfe6fa 100%); border-bottom: 0.35mm solid #0f5ce8; overflow: hidden; }
+.ih-head::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 0.9mm; background: linear-gradient(90deg, #0f5ce8, #0096f0 45%, #00157d); z-index: 2; }
+.idcard-haris-back::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 0.9mm; background: linear-gradient(90deg, #0f5ce8, #0096f0 45%, #00157d); z-index: 2; }
 .ih-shield { height: 8mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; }
 .ih-head-div { width: 0.4mm; height: 7mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; }
 .ih-head-text { position: relative; z-index: 1; min-width: 0; }
 .ih-title { font-size: 9.5pt; font-weight: 900; color: #0b2a5e; letter-spacing: .01em; line-height: 1.15; white-space: nowrap; }
 .ih-sub { font-size: 5.2pt; font-weight: 700; letter-spacing: .3em; color: #0b2a5e; text-align: center; margin-top: 0.7mm; white-space: nowrap; }
-.ih-sub span { color: #1f6fd6; letter-spacing: 0; }
-.ih-swoosh { position: absolute; right: -6mm; top: -5mm; width: 26mm; height: 18mm; background: linear-gradient(135deg, #38bdf8, #2563eb); transform: skewX(-22deg); border-radius: 0 0 0 4mm; opacity: .9; }
+.ih-sub span { color: #0f5ce8; letter-spacing: 0; }
+.ih-topwave { position: absolute; right: 0; top: 0; width: 17.6mm; height: 10mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 1.8mm 3mm 1.2mm; min-height: 0; }
 .ih-watermark { position: absolute; left: 50%; top: 50%; width: 22mm; height: auto; transform: translate(-50%, -50%); opacity: .10; z-index: 0; pointer-events: none; }
-.ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.9mm solid #1f6fd6; padding-left: 2.2mm; display: flex; flex-direction: column; justify-content: space-evenly; }
+.ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.9mm solid #0f5ce8; padding-left: 2.2mm; display: flex; flex-direction: column; justify-content: space-evenly; }
 .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
 .ih-label { font-size: 6.2pt; font-weight: 800; color: #143d7a; white-space: nowrap; flex-shrink: 0; }
 .ih-value { font-size: 6.8pt; font-weight: 800; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ih-value-name { font-size: 7.8pt; }
-.ih-photo { position: relative; z-index: 1; width: 16.5mm; height: 20.5mm; flex-shrink: 0; align-self: center; border: 0.5mm solid #1f6fd6; border-radius: 1.6mm; overflow: hidden; background: #dbe9f5; }
+.ih-photo { position: relative; z-index: 1; width: 16.5mm; height: 20.5mm; flex-shrink: 0; align-self: center; border: 0.5mm solid #0f5ce8; border-radius: 1.6mm; overflow: hidden; background: #dbe9f5; }
 .ih-photo img, .ih-photo svg { width: 100%; height: 100%; object-fit: cover; }
 
 /* Front bottom row: QR left, certificate dates middle, examiner right. */
 .ih-bottom { flex: 0 0 12.5mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm 1.5mm; border-top: 0.3mm solid #bcd8f5; }
-.ih-qr { flex-shrink: 0; border: 0.5mm solid #1f6fd6; border-radius: 1mm; padding: 0.4mm; background: #fff; }
+.ih-qr { flex-shrink: 0; border: 0.5mm solid #0f5ce8; border-radius: 1mm; padding: 0.4mm; background: #fff; }
 .ih-qr-wrap { position: relative; width: 10.5mm; height: 10.5mm; }
 .ih-qr-wrap > img { width: 10.5mm; height: 10.5mm; }
 .ih-qr-missing { display: grid; place-items: center; font-size: 6pt; color: #666; background: #eee; }
@@ -344,15 +354,18 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-examiner-label { font-size: 5.6pt; font-weight: 800; color: #0f2440; line-height: 1.2; white-space: nowrap; }
 .ih-examiner-label::first-line { color: #143d7a; }
 
-/* Front trade banner + bottom light strip. */
-.ih-trade { flex: 0 0 6.6mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #0b5ed7 0%, #0b2a5e 45%, #0b5ed7 100%); color: #fff; font-size: 11pt; font-weight: 900; letter-spacing: .06em; overflow: hidden; }
-.ih-trade::before, .ih-trade::after { content: ''; position: absolute; top: 0; bottom: 0; width: 8mm; background: #38bdf8; transform: skewX(-22deg); opacity: .85; }
-.ih-trade::before { left: 4mm; }
-.ih-trade::after { right: 4mm; }
+/* Front trade banner (measured: 4.2 mm tall in the photo) + bottom wave strip (5.5 mm).
+   Banner: deep navy #003a77 -> #004391 -> #004596 with bright #14a3f9
+   diagonal-cut wedges at both ends (SVG, so the cut angle is exact). */
+.ih-trade { flex: 0 0 4.4mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .06em; overflow: hidden; }
+.ih-trade-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ih-trade-text { position: relative; z-index: 1; }
+.ih-wave { flex: 0 0 5.5mm; flex-shrink: 0; display: block; width: 100%; height: 5.5mm; }
+.ih-wave svg { display: block; width: 100%; height: 100%; }
 
-/* Back: training line, logos, navy contact bar, statement tab + box. */
+/* Back: training line, logos, navy contact bar, statement tab + box, bottom wave. */
 .idcard-haris-back { background: linear-gradient(180deg, #f2f8ff 0%, #e8f2fd 100%); }
-.ihb-top { flex-shrink: 0; margin: 0; padding: 1.7mm 4mm 1.3mm; text-align: center; font-size: 7pt; font-weight: 700; color: #0b2a5e; line-height: 1.35; border-bottom: 0.35mm solid #1f6fd6; }
+.ihb-top { flex-shrink: 0; margin: 0; padding: 1.7mm 4mm 1.3mm; text-align: center; font-size: 7pt; font-weight: 700; color: #0b2a5e; line-height: 1.35; border-bottom: 0.35mm solid #0f5ce8; }
 .ihb-top strong { color: #1450a0; font-weight: 900; }
 .ihb-logos { flex-shrink: 0; display: flex; align-items: center; padding: 1.2mm 3mm; }
 .ihb-logo-cell { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 1.5mm; min-width: 0; }
@@ -360,7 +373,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ihb-logo-cell img { max-height: 7mm; max-width: 100%; width: auto; object-fit: contain; }
 .ihb-logo-vision img { max-height: 8mm; }
 .cardback-logo-fallback { font-weight: 900; font-size: 7pt; color: #0a2a5e; }
-.ihb-contacts { flex-shrink: 0; display: flex; background: linear-gradient(90deg, #0b2a5e, #1450a0); color: #fff; padding: 1.3mm 3mm; }
+.ihb-contacts { flex-shrink: 0; display: flex; background: linear-gradient(90deg, #002f65, #004391); color: #fff; padding: 1.3mm 3mm; }
 .ihb-contact { flex: 1; display: flex; align-items: center; gap: 1.5mm; min-width: 0; font-size: 5.4pt; line-height: 1.25; }
 .ihb-contact + .ihb-contact { border-left: 0.3mm solid rgba(255, 255, 255, .5); padding-left: 2mm; }
 .ihb-contact svg { width: 3.4mm; height: 3.4mm; flex-shrink: 0; stroke: #fff; fill: none; }
@@ -370,10 +383,10 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ihb-contact:nth-child(2) { flex: 0.85; }
 .ihb-contact:nth-child(3) { flex: 1.4; }
 .ihb-contact span { overflow-wrap: anywhere; }
-.ihb-statement-tab { flex-shrink: 0; align-self: center; background: linear-gradient(90deg, #0ea5e9, #1450a0); color: #fff; font-weight: 900; font-size: 7pt; padding: 0.9mm 7mm 0.7mm; margin-top: 1mm; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); z-index: 1; }
-.ihb-statement-box { flex: 1; margin: 0 3mm 1.5mm; background: linear-gradient(180deg, #e3f0fd, #d5e8fb); border-radius: 2.5mm; padding: 1.4mm 3mm; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 1.2mm; min-height: 0; }
+.ihb-statement-tab { flex-shrink: 0; align-self: center; background: linear-gradient(90deg, #0096f0, #004391); color: #fff; font-weight: 900; font-size: 7pt; padding: 0.9mm 7mm 0.7mm; margin-top: 1mm; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); z-index: 1; }
+.ihb-statement-box { flex: 1; margin: 0 3mm 0; background: linear-gradient(180deg, #e3f0fd, #d5e8fb); border-radius: 2.5mm; padding: 1.4mm 3mm; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 1.2mm; min-height: 0; }
 .ihb-statement-box p { margin: 0; font-size: 6.2pt; line-height: 1.4; color: #111111; font-weight: 500; }
-.ihb-notgov { align-self: center; background: #0b2a5e; color: #fff; font-weight: 800; font-size: 6.6pt; padding: 1mm 4mm; border-radius: 3mm; white-space: nowrap; }
+.ihb-notgov { align-self: center; background: #002f65; color: #fff; font-weight: 800; font-size: 6.6pt; padding: 1mm 4mm; border-radius: 3mm; white-space: nowrap; }
 
 /* Print: front page 1, back page 2, each exactly one card-sized page. */
 .card-print .idcard-haris { page-break-after: always; break-after: page; }
