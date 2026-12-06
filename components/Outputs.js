@@ -107,9 +107,9 @@ function TopWave() {
   // it. The old straight diagonal made the wedge look fat and angular.
   return (<svg className="ih-topwave" viewBox="0 0 316 185" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="316" y2="0"><stop offset="0" stopColor="#0096f0" /><stop offset="1" stopColor="#0f5ce8" /></linearGradient></defs>
-          <path d="M35,0 L316,0 L316,71 L250,71 C230,71 210,64 190,58 C170,52 150,47 130,42 C110,37 90,30 70,24 C60,21 54,18 50,17 C45,12 40,6 35,0 Z" fill="url(#ihTopWave)" />
-          <path d="M20,82 C100,76 200,72 316,72 L316,97 C200,99 100,100 20,94 Z" fill="#8ec9f5" opacity=".9" />
-          <polygon points="280,55 316,50 316,105 280,95" fill="#014dbd" opacity=".85" />
+          <path d="M10,0 L316,0 L316,85 L255,85 C235,85 215,78 195,71 C175,64 155,58 135,52 C115,46 95,38 75,30 C60,24 45,16 30,8 C20,4 14,2 10,0 Z" fill="url(#ihTopWave)" />
+          <path d="M0,100 C100,92 200,90 316,90 L316,118 C200,120 100,121 0,114 Z" fill="#8ec9f5" opacity=".9" />
+          <polygon points="250,0 316,0 316,70 285,55" fill="#002f65" opacity=".92" />
         </svg>
   );
 }
