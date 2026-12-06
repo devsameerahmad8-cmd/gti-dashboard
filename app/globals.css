@@ -412,7 +412,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Statement box: 14.1mm tall, 1.1mm side margins, no border — the edge
    is the soft radial fill (near-white centre, deeper pale blue at the
    edges), corner radius 2mm. Text 5.2pt/1.25, pill 49.8x3.0mm. */
-.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
+.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border: 0.5mm solid #9acbf3; border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
 .ihb-statement-box p { margin: 0; font-size: 5.7pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 500; }
 .ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.35mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
