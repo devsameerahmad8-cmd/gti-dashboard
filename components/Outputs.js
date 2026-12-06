@@ -96,24 +96,29 @@ function ExaminerSignature({ rec }) {
    from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
    (not clip-path) so WeasyPrint renders it the same as a browser. --- */
 function TopWave({ uid = 'a' }) {
-  // Header-only exact pass 2026-12-06, round 2: the smooth-curve version
-  // bowed right at the top (edge at 70.9mm where the photo has 67.0mm)
-  // and the swoosh read as a horizontal stripe. The ribbon edge is now
-  // straight segments through the measured points (67.0,0.6), (70.1,1.6),
-  // (77.4,3.0), (79.8,4.4), (82.0,5.7), (83.9,7.1), (85.3,8.5) mm —
-  // at print size the 1.5mm segments read as a smooth curve. Gradient
-  // runs deep #0443ca at the corner to bright #0096f0 at the lower edge
-  // (sampled). The white swoosh is a thin diagonal streak parallel to
-  // the ribbon, fading in from transparent at its (52.5,9.8) tip, not a
-  // horizontal band; the pale block under it is removed.
-  return (<svg className="ih-topwave" viewBox="0 0 356 132" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="356" y1="0" x2="200" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
-          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="280" y1="88" x2="356" y2="132"><stop offset="0" stopColor="#8ec9f5" /><stop offset="1" stopColor="#d3e8f8" /></linearGradient>
-          <linearGradient id={'ihSwoosh-' + uid} gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="356" y2="0"><stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#ffffff" stopOpacity=".95" /></linearGradient></defs>
-          <path d="M170,0 L356,0 L356,85 L339,71 L320,57 L298,44 L274,30 L201,16 L170,0 Z" fill={'url(#ihTopWave-' + uid + ')'} />
-          <path d="M328,0 L356,0 L356,30 C348,20 338,9 328,0 Z" fill="#120697" opacity=".95" />
-          <path d="M25,100 C140,93 260,95 356,101 L356,109 C260,104 140,102 25,108 Z" fill={'url(#ihSwoosh-' + uid + ')'} />
-          <path d="M280,88 C300,95 330,100 356,104 L356,132 L295,132 C305,118 300,100 280,88 Z" fill={'url(#ihBand-' + uid + ')'} />
+  // Header wave, rebuilt 2026-12-07 (round 3) from the reference photo
+  // (image-f9c3910a.png, card 85.6 x 54 mm, scale 14.67 px/mm):
+  // the old ribbon was only a small corner triangle because the wide
+  // pale band below it was a tiny corner wedge and the white swoosh was
+  // a near-invisible horizontal stripe. In the photo the wave is a BIG
+  // layered ribbon: bright ribbon (deep #0443ca at the corner to bright
+  // #0096f0 at its lower edge) whose lower edge runs (67,0.6), (70,1.6),
+  // (74,2.5), (77,3.2), (80,4.5), (82,5.7), (84,7.1), (85.6,8.5) mm;
+  // a WIDE pale band (#9ed4f7 -> #cfe9fb) below it, from the ribbon edge
+  // down to (52.5,9.8) tip, (76,9.7), (80,10.9), (84,12.5), (85.6,12.9);
+  // a thin white swoosh stroke from the tip curving up-right to the
+  // right edge; and a dark navy corner wedge #002f65. viewBox is
+  // 0 0 396 132, positioned left:46mm width:39.6mm, so 1 unit = 0.1mm
+  // and svg x = (card_x - 46) * 10, svg y = card_y * 10. Gradient IDs
+  // stay unique per copy via uid (screen -a, print -p) — the Chrome
+  // print bug from the last fix must NOT come back.
+  return (<svg className="ih-topwave" viewBox="0 0 396 132" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="210" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
+          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="165" y1="98" x2="396" y2="129"><stop offset="0" stopColor="#9ed4f7" /><stop offset="1" stopColor="#cfe9fb" /></linearGradient></defs>
+          <path d="M165,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q175,45 165,98 Z" fill={'url(#ihBand-' + uid + ')'} />
+          <path d="M210,0 L396,0 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Z" fill={'url(#ihTopWave-' + uid + ')'} />
+          <path d="M330,0 L396,0 L396,45 C375,25 355,10 330,0 Z" fill="#002f65" opacity=".95" />
+          <path d="M165,102 C240,92 320,76 396,64" fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" opacity=".9" />
         </svg>
   );
 }
@@ -211,18 +216,6 @@ function ContactIcon({ kind }) {
  * only on the front. Logos come from /card-logos/; a missing file falls
  * back to a clean text label, never a broken image.
  */
-function StatementBoxFrame() {
-  // Border with a GAP at the top where the Statement tab sits — exactly
-  // like the reference crop: a visible #9acbf3 outline on the left,
-  // right and bottom, and on the top edge either side of the tab, but NO
-  // straight line across the top behind/through the tab. The old full
-  // CSS border drew that line and it showed through at the tab's angled
-  // ends. Units are 0.1mm: box 834 x 137, corner radius 20, stroke 5
-  // (0.5mm). Gap 306-528 is the tab's width at the box top edge
-  // (22.2mm, centred), so each top segment ends where the tab's angled
-  // side crosses the top edge.
-  return (<svg className="ihb-statement-frame" viewBox="0 0 834 137" preserveAspectRatio="none" aria-hidden="true"><path d="M306,2.5 L22.5,2.5 A20,20 0 0 0 2.5,22.5 L2.5,114.5 A20,20 0 0 0 22.5,134.5 L811.5,134.5 A20,20 0 0 0 831.5,114.5 L831.5,22.5 A20,20 0 0 0 811.5,2.5 L528,2.5" fill="none" stroke="#9acbf3" strokeWidth="5" /></svg>);
-}
 
 function StatementTab({ uid = 'a' }) {
   // Inline SVG (not clip-path): WeasyPrint 70 ignores clip-path, so a CSS
@@ -269,7 +262,6 @@ export function CardBackView({ rec, uid = 'a' }) {
       </div>
       <StatementTab uid={uid} />
       <div className="ihb-statement-box">
-        <StatementBoxFrame />
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
         <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>

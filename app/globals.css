@@ -327,10 +327,10 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-shield { height: 11.3mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.5mm; margin-right: 1.6mm; }
 .ih-head-div { width: 0.25mm; height: 10.5mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.3mm; margin-right: 0.9mm; }
 .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.0mm; }
-.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.3pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
-.ih-sub { margin-top: 0.1mm; font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .16em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; }
+.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.3pt; font-weight: 900; color: #061d49; letter-spacing: .04em; line-height: 1.15; white-space: nowrap; }
+.ih-sub { margin-top: 0.1mm; font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .19em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; }
 .ih-sub span { color: #0f5ce8; letter-spacing: 0; }
-.ih-topwave { position: absolute; left: 50mm; top: 0; width: 35.6mm; height: 13.15mm; z-index: 0; }
+.ih-topwave { position: absolute; left: 46mm; top: 0; width: 39.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 0 3mm; min-height: 0; }
@@ -410,14 +410,13 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
    the contact bar and overlaps the box top edge by 0.7mm. */
 .ihb-statement-tab { flex-shrink: 0; align-self: center; width: 25mm; height: 3mm; margin: 1mm 0 -0.7mm; z-index: 1; display: block; }
 /* Statement box: 14.1mm tall, 1.1mm side margins, corner radius 2mm.
-   Border is the inline SVG frame (StatementBoxFrame in Outputs.js),
-   0.5mm #9acbf3 with a GAP at the top where the Statement tab sits —
-   no straight line across the top behind the tab. Text 5.2pt/1.25,
+   NO border at all (2026-12-07): the pale blue fill IS the box and
+   covers the whole area, edge to edge, like the reference photo.
+   Text 5.2pt/1.25,
    pill 49.8x3.0mm. */
-.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border: none; position: relative; border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
-.ihb-statement-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(130% 110% at 50% 45%, #f6faff 0%, #eaf4fd 55%, #d2e8f7 100%); border: none; position: relative; border-radius: 2mm; padding: 2.4mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
 .ihb-statement-box p { margin: 0; font-size: 5.7pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 500; }
-.ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.35mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
+.ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.5mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
 /* Print: front page 1, back page 2, each exactly one card-sized page. */
 .card-print .idcard-haris { page-break-after: always; break-after: page; }
