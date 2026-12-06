@@ -323,14 +323,14 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.ih-head { position: relative; flex: 0 0 13.6mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #f2f8ff 0%, #eef5fd 55%, #dcecfb 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
+.ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #f2f8ff 0%, #eef5fd 55%, #dcecfb 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
 .ih-shield { height: 11.3mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.5mm; margin-right: 1.6mm; }
 .ih-head-div { width: 0.25mm; height: 10.5mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.3mm; margin-right: 0.9mm; }
 .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.0mm; }
-.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.5pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
-.ih-sub { margin-top: -0.6mm; font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .1em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; }
+.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.3pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
+.ih-sub { margin-top: 0.1mm; font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .16em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; }
 .ih-sub span { color: #0f5ce8; letter-spacing: 0; }
-.ih-topwave { position: absolute; left: 50mm; top: 0; width: 35.6mm; height: 13.6mm; z-index: 0; }
+.ih-topwave { position: absolute; left: 50mm; top: 0; width: 35.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 0 3mm; min-height: 0; }

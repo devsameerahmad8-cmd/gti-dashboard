@@ -96,22 +96,24 @@ function ExaminerSignature({ rec }) {
    from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
    (not clip-path) so WeasyPrint renders it the same as a browser. --- */
 function TopWave() {
-  // Header-only exact pass 2026-12-06 (Sameer re-sent the header crop):
-  // measured from image-f9c3910a.png with PIL. The old wave was a fat
-  // angular wedge starting at 58mm with a horizontal pale stripe across
-  // the header. The real wave is a thin bright ribbon hugging the
-  // corner: its lower edge passes through (67.0,0.6), (70.1,1.6),
-  // (77.4,3.0), (79.8,4.4), (82.0,5.7), (83.9,7.1), (85.3,8.5) mm,
-  // and below it a white curved swoosh whose left tip is at (52.5,9.8).
-  // viewBox origin is x=50mm, y=0, 10 units/mm, so the ribbon is a
-  // smooth curve, never a straight wedge. Deep navy only as a small
-  // corner tip (#120697, sampled at the very corner).
-  return (<svg className="ih-topwave" viewBox="0 0 356 136" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="356" y2="85"><stop offset="0" stopColor="#0096f0" /><stop offset="1" stopColor="#0f5ce8" /></linearGradient></defs>
-          <path d="M170,0 L356,0 L356,85 C340,72 322,58 302,45 C282,32 252,17 222,9 C202,4 186,0 170,0 Z" fill="url(#ihTopWave)" />
+  // Header-only exact pass 2026-12-06, round 2: the smooth-curve version
+  // bowed right at the top (edge at 70.9mm where the photo has 67.0mm)
+  // and the swoosh read as a horizontal stripe. The ribbon edge is now
+  // straight segments through the measured points (67.0,0.6), (70.1,1.6),
+  // (77.4,3.0), (79.8,4.4), (82.0,5.7), (83.9,7.1), (85.3,8.5) mm —
+  // at print size the 1.5mm segments read as a smooth curve. Gradient
+  // runs deep #0443ca at the corner to bright #0096f0 at the lower edge
+  // (sampled). The white swoosh is a thin diagonal streak parallel to
+  // the ribbon, fading in from transparent at its (52.5,9.8) tip, not a
+  // horizontal band; the pale block under it is removed.
+  return (<svg className="ih-topwave" viewBox="0 0 356 132" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="356" y1="0" x2="200" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
+          <linearGradient id="ihBand" gradientUnits="userSpaceOnUse" x1="280" y1="88" x2="356" y2="132"><stop offset="0" stop-color="#8ec9f5" /><stop offset="1" stop-color="#d3e8f8" /></linearGradient>
+          <linearGradient id="ihSwoosh" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="356" y2="0"><stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#ffffff" stopOpacity=".95" /></linearGradient></defs>
+          <path d="M170,0 L356,0 L356,85 L339,71 L320,57 L298,44 L274,30 L201,16 L170,0 Z" fill="url(#ihTopWave)" />
           <path d="M328,0 L356,0 L356,30 C348,20 338,9 328,0 Z" fill="#120697" opacity=".95" />
-          <path d="M25,98 C130,90 250,94 356,102 L356,114 C250,108 130,104 25,112 Z" fill="#ffffff" opacity=".95" />
-          <path d="M0,114 C150,108 280,112 356,118 L356,136 L0,136 Z" fill="#d3e8f8" opacity=".55" />
+          <path d="M25,100 C140,93 260,95 356,101 L356,109 C260,104 140,102 25,108 Z" fill="url(#ihSwoosh)" />
+          <path d="M280,88 C300,95 330,100 356,104 L356,132 L295,132 C305,118 300,100 280,88 Z" fill="url(#ihBand)" />
         </svg>
   );
 }
