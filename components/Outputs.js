@@ -12,6 +12,24 @@ export function Qr({ text, size = 120 }) {
   return <img src={src} alt={'QR code for ' + text} width={size} height={size} />;
 }
 
+function QrWithLogo({ text, size = 200 }) {
+  // QR with the GTI shield in the centre, like the card in the photo
+  // Sameer sent. The shield sits on a small white patch so the code
+  // stays readable. Encodes the plain verification URL (no code in the
+  // link) — scanning just opens the verification page.
+  const [qrSrc, setQrSrc] = useState('');
+  useEffect(() => {
+    QRCode.toDataURL(text, { width: size, margin: 1 }).then(setQrSrc).catch(() => setQrSrc(''));
+  }, [text, size]);
+  if (!qrSrc) return <div className="ih-qr-wrap ih-qr-missing">QR</div>;
+  return (
+    <div className="ih-qr-wrap">
+      <img src={qrSrc} alt={'QR code for ' + text} />
+      <span className="ih-qr-centre"><img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" /></span>
+    </div>
+  );
+}
+
 function Silhouette() {
   // Suited-person placeholder, like the reference card: grey face, dark
   // navy hair and suit, white shirt and tie. No external image.
@@ -31,109 +49,92 @@ function Silhouette() {
   );
 }
 
-export function CardView({ rec }) {
-  const rows = [
-    ['CARD NO:', verificationCode(rec)],
-    ['NAME:', rec.name],
-    ['IQAMA / ID NO:', rec.iqama],
-    ['CERTIFIED:', (rec.trade || '').toUpperCase()],
-    ['ISSUED ON:', fmtDate(rec.issueDate)],
-    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
-  ];
+// Examiner signature in the bottom row of the card front (Haris design).
+// The name comes from the record's examiner field; the signature comes
+// from the record's examinerSignature field (an uploaded image).
+// Priority: an uploaded signature for this record wins; otherwise Mehtab
+// Ur Rahman gets his saved signature image, and Engr. Ziad gets his
+// (cropped from the card photo Sameer sent, public/card-logos/
+// examiner-signature-ziad.png); any other examiner without an uploaded
+// signature is shown in script text instead.
+function ExaminerSignature({ rec }) {
+  const name = (rec.examiner || '').trim();
+  const uploaded = (rec.examinerSignature || '').trim();
+  const plain = name.toLowerCase().replace(/^engr\.?\s*/, '').trim();
+  const isMehtab = plain === 'mehtab ur rahman';
+  const isZiad = plain === 'ziad';
+  const sigSrc = uploaded
+    || (isMehtab ? '/card-logos/examiner-signature-mehtab.png' : '')
+    || (isZiad ? '/card-logos/examiner-signature-ziad.png' : '');
   return (
-    <div className="idcard">
-      <div className="idcard-head">
-        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
-        <div className="idcard-head-div" />
-        <span className="idcard-head-title">Gulf Technical Inspection</span>
-        <div className="idcard-head-swoosh" />
+    <>
+      {sigSrc
+        ? <img src={sigSrc} alt={'Signature of ' + name} className="ih-examiner-signature" />
+        : <div className="ih-examiner-script">{name || '\u2014'}</div>}
+      <div className="ih-examiner-label">Examiner: {name || '\u2014'}</div>
+    </>
+  );
+}
+
+/**
+ * Front of the GTI card — the design from the photo Sameer sent
+ * (Muhammad Haris, Rigger Level II): blue/white, GTI shield header,
+ * fields on the left with the photo on the right, QR + certificate
+ * dates + examiner signature in the bottom row, trade banner at the
+ * bottom. Every value comes from the record — nothing is hard-coded
+ * to the sample. Card size is exactly 85.6 x 54 mm (CR80), on screen
+ * and in print, so printing looks the same as the website.
+ */
+export function CardView({ rec }) {
+  const trade = (rec.trade || '').toUpperCase();
+  return (
+    <div className="idcard-haris">
+      <div className="ih-head">
+        <img src="/card-logos/gti-shield.png" alt="GTI shield" className="ih-shield" />
+        <div className="ih-head-div" />
+        <div className="ih-head-text">
+          <div className="ih-title">GULF TECHNICAL INSPECTION (GTI)</div>
+          <div className="ih-sub">INSPECTION <span>|</span> TRAINING <span>|</span> CERTIFICATION</div>
+        </div>
+        <div className="ih-swoosh" />
       </div>
-      <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
-      <div className="idcard-body">
-        <div className="idcard-photo">
+      <div className="ih-body">
+        <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" className="ih-watermark" />
+        <div className="ih-fields">
+          <div className="ih-field"><span className="ih-label">Name:</span><span className="ih-value ih-value-name">{rec.name}</span></div>
+          <div className="ih-field"><span className="ih-label">Iqama / Passport / ID No.:</span><span className="ih-value">{rec.iqama}</span></div>
+          <div className="ih-field"><span className="ih-label">Employee No.:</span><span className="ih-value">{rec.employeeNo || 'NA'}</span></div>
+          <div className="ih-field"><span className="ih-label">Co. Name:</span><span className="ih-value">{rec.company}</span></div>
+        </div>
+        <div className="ih-photo">
           {rec.photo
             ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
             : <Silhouette />}
         </div>
-        <div className="idcard-fields">
-          {rows.map(([label, value]) => (
-            <div className="idcard-row" key={label}>
-              <span className="idcard-label">{label}</span>
-              <span className="idcard-value">{value}</span>
-            </div>
-          ))}
-        </div>
-        <div className="idcard-qr">
-          <Qr text={verificationUrl(rec)} size={104} />
-          <div className="idcard-qr-code">{verificationCode(rec)}</div>
-        </div>
       </div>
-      <div className="idcard-foot">
-        <span>Verify this card with Gulf Technical Inspection</span>
-        <span className="idcard-foot-sep" />
-        <span><strong>Gulf Technical Inspection | GTI</strong></span>
+      <div className="ih-bottom">
+        <div className="ih-qr"><QrWithLogo text={verificationUrl(rec)} size={200} /></div>
+        <div className="ih-cert">
+          <div className="ih-field"><span className="ih-label">Certificate No.:</span><span className="ih-value">{rec.certNo}</span></div>
+          <div className="ih-field"><span className="ih-label">Date of Issue:</span><span className="ih-value ih-value-date">{fmtDate(rec.issueDate).replaceAll('/', '-')}</span></div>
+          <div className="ih-field"><span className="ih-label">Expiry Date:</span><span className="ih-value ih-value-date">{fmtDate(rec.expiryDate).replaceAll('/', '-')}</span></div>
+        </div>
+        <div className="ih-examiner"><ExaminerSignature rec={rec} /></div>
       </div>
+      <div className="ih-trade">{trade}</div>
     </div>
   );
 }
 
 /**
- * Front of the welder card — same GTI card shell as the operator card,
- * with the welder's qualification fields instead of the operator ones.
- * The card is small, so it shows the 10 fields that identify the welder
- * and the qualification; the remaining welder fields (Company, AWS
- * Standard, Testing W.O No, P. No, Dia & Thickness, Range Qualified,
- * F. No, Joint Type, Test Method, Place of Issue, Status) are on the
- * Certificate and on the record page, not on the card front.
+ * Front of the welder card — same GTI card shell and same field layout
+ * as the operator card above (one design for every card), with the
+ * welder's own values. The welder qualification fields (Welding
+ * Process, Test Position, WPS No, Electrode Class, AWS Standard, etc.)
+ * are on the Certificate and on the record page, not on the card front.
  */
 export function WelderCardView({ rec }) {
-  const rows = [
-    ['CARD NO:', verificationCode(rec)],
-    ['NAME:', rec.name],
-    ['IQAMA / ID NO:', rec.iqama],
-    ['WELDING PROCESS:', rec.weldingProcess],
-    ['TEST POSITION:', rec.testPosition],
-    ['POSITIONS QUALIFIED:', rec.positionsQualified],
-    ['WPS NO:', rec.wpsNo],
-    ['ELECTRODE CLASS:', rec.electrodeClass],
-    ['ISSUED ON:', fmtDate(rec.issueDate)],
-    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
-  ];
-  return (
-    <div className="idcard idcard-welder">
-      <div className="idcard-head">
-        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
-        <div className="idcard-head-div" />
-        <span className="idcard-head-title">Gulf Technical Inspection</span>
-        <div className="idcard-head-swoosh" />
-      </div>
-      <div className="idcard-banner">WELDER COMPETENCY ID CARD</div>
-      <div className="idcard-body">
-        <div className="idcard-photo">
-          {rec.photo
-            ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
-            : <Silhouette />}
-        </div>
-        <div className="idcard-fields">
-          {rows.map(([label, value]) => (
-            <div className="idcard-row" key={label}>
-              <span className="idcard-label">{label}</span>
-              <span className="idcard-value">{value}</span>
-            </div>
-          ))}
-        </div>
-        <div className="idcard-qr">
-          <Qr text={verificationUrl(rec)} size={104} />
-          <div className="idcard-qr-code">{verificationCode(rec)}</div>
-        </div>
-      </div>
-      <div className="idcard-foot">
-        <span>Verify this card with Gulf Technical Inspection</span>
-        <span className="idcard-foot-sep" />
-        <span><strong>Gulf Technical Inspection | GTI</strong></span>
-      </div>
-    </div>
-  );
+  return <CardView rec={rec} />;
 }
 
 function LogoImg({ src, alt, label, className }) {
@@ -158,42 +159,36 @@ function ContactIcon({ kind }) {
  * only on the front. Logos come from /card-logos/; a missing file falls
  * back to a clean text label, never a broken image.
  */
+/**
+ * Back of the GTI card — the design from the photo Sameer sent:
+ * training line on top, LEEA / IAS / IAF / IADC / Vision 2030 logos,
+ * navy contact bar, "Statement" tab with the statement box and the
+ * "not a Government Issued license" pill. No QR on the back, no
+ * "Inspected by" line, no card number / name, no "Compliant with
+ * Saudi Regulation" footer — this back replaces the old v11 back.
+ * The trade in the top line comes from the record.
+ */
 export function CardBackView({ rec }) {
+  const trade = (rec.trade || '').toUpperCase();
   return (
-    <div className="idcard idcard-back">
-      <div className="cardback-head">
-        <div className="cardback-shield">
-          <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="cardback-shield-img" />
-        </div>
-        <div className="cardback-title">OPERATOR COMPETENCY ID CARD</div>
-        <div className="cardback-head-swoosh" />
+    <div className="idcard-haris idcard-haris-back">
+      <p className="ihb-top">The holder of this card has successfully completed the training session in <strong>{trade}</strong>.</p>
+      <div className="ihb-logos">
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea.png" alt="LEEA" label="LEEA" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias.png" alt="IAS Accredited Training Agency" label="IAS" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc.png" alt="IADC" label="IADC" /></div>
+        <div className="ihb-logo-cell ihb-logo-vision">{/* vision-2030-card.png is cropped from the card photo Sameer sent: the vector vision-2030.svg does not render in print/PDF renderers. */}<LogoImg src="/card-logos/vision-2030-card.png" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
       </div>
-      <div className="cardback-body">
-        <p className="cardback-statement">
-          This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by <strong>Gulf Technical Inspection (GTI)</strong>. This is not a Government Issued license.
-        </p>
-        <div className="cardback-middle">
-          <div className="cardback-contacts">
-            <div><ContactIcon kind="web" /><span>gulftechnicalinspection.com</span></div>
-            <div><ContactIcon kind="mail" /><span>info@gulftechnicalinspection.com</span></div>
-            <div><ContactIcon kind="phone" /><span>+966 50 962 4697</span></div>
-          </div>
-          <div className="cardback-vision">
-            <LogoImg src="/card-logos/vision-2030.svg" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" className="cardback-vision-img" />
-            <span className="cardback-vision-text">KINGDOM OF SAUDI ARABIA</span>
-          </div>
-        </div>
-        <div className="cardback-logos">
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iadc.png" alt="IADC" label="IADC" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iaf.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/ias.png" alt="IAS Accredited" label="IAS" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/leea.png" alt="LEEA" label="LEEA" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/star.png" alt="Star logo" label="★" /></div>
-        </div>
+      <div className="ihb-contacts">
+        <div className="ihb-contact"><ContactIcon kind="web" /><span className="ihb-contact-text"><strong>Website:</strong><span>gulftechnicalinspection.com</span></span></div>
+        <div className="ihb-contact"><ContactIcon kind="phone" /><span className="ihb-contact-text"><strong>Phone:</strong><span>+966 50 962 4697</span></span></div>
+        <div className="ihb-contact"><ContactIcon kind="mail" /><span className="ihb-contact-text"><strong>Email:</strong><span>info@gulftechnicalinspection.com</span></span></div>
       </div>
-      <div className="cardback-foot">
-        <span>© 2025 Gulf Technical Inspection&nbsp;&nbsp;•&nbsp;&nbsp;All Rights Reserved</span>
-        <span className="cardback-foot-right">Compliant with Saudi Regulation</span>
+      <div className="ihb-statement-tab">Statement</div>
+      <div className="ihb-statement-box">
+        <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
+        <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>
     </div>
   );
