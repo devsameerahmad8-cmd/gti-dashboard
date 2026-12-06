@@ -96,20 +96,22 @@ function ExaminerSignature({ rec }) {
    from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
    (not clip-path) so WeasyPrint renders it the same as a browser. --- */
 function TopWave() {
-  // Re-traced 2026-12-06 from a bright-blue mask of image-f9c3910a.png:
-  // layered corner wave, not a straight triangle. Bright wedge: top
-  // edge from x~995px, lower edge a gentle curve through (1010,30),
-  // (1050,43), (1090,55), (1130,65), (1170,73), (1210,84) down to the
-  // right edge at y~84px (5.5mm). Below it a pale gap, then a light-blue
-  // band from (980,95) to the right edge at y~110px, and a deep-navy
-  // sliver at the very corner. viewBox origin is photo (960,13), so the
-  // box spans 64.0-85.6mm — the light band's left tip (66mm) is inside
-  // it. The old straight diagonal made the wedge look fat and angular.
-  return (<svg className="ih-topwave" viewBox="0 0 316 185" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="316" y2="0"><stop offset="0" stopColor="#0096f0" /><stop offset="1" stopColor="#0f5ce8" /></linearGradient></defs>
-          <path d="M10,0 L316,0 L316,85 L255,85 C235,85 215,78 195,71 C175,64 155,58 135,52 C115,46 95,38 75,30 C60,24 45,16 30,8 C20,4 14,2 10,0 Z" fill="url(#ihTopWave)" />
-          <path d="M0,100 C100,92 200,90 316,90 L316,118 C200,120 100,121 0,114 Z" fill="#8ec9f5" opacity=".9" />
-          <polygon points="250,0 316,0 316,70 285,55" fill="#002f65" opacity=".92" />
+  // Header-only exact pass 2026-12-06 (Sameer re-sent the header crop):
+  // measured from image-f9c3910a.png with PIL. The old wave was a fat
+  // angular wedge starting at 58mm with a horizontal pale stripe across
+  // the header. The real wave is a thin bright ribbon hugging the
+  // corner: its lower edge passes through (67.0,0.6), (70.1,1.6),
+  // (77.4,3.0), (79.8,4.4), (82.0,5.7), (83.9,7.1), (85.3,8.5) mm,
+  // and below it a white curved swoosh whose left tip is at (52.5,9.8).
+  // viewBox origin is x=50mm, y=0, 10 units/mm, so the ribbon is a
+  // smooth curve, never a straight wedge. Deep navy only as a small
+  // corner tip (#120697, sampled at the very corner).
+  return (<svg className="ih-topwave" viewBox="0 0 356 136" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="356" y2="85"><stop offset="0" stopColor="#0096f0" /><stop offset="1" stopColor="#0f5ce8" /></linearGradient></defs>
+          <path d="M170,0 L356,0 L356,85 C340,72 322,58 302,45 C282,32 252,17 222,9 C202,4 186,0 170,0 Z" fill="url(#ihTopWave)" />
+          <path d="M328,0 L356,0 L356,30 C348,20 338,9 328,0 Z" fill="#120697" opacity=".95" />
+          <path d="M25,98 C130,90 250,94 356,102 L356,114 C250,108 130,104 25,112 Z" fill="#ffffff" opacity=".95" />
+          <path d="M0,114 C150,108 280,112 356,118 L356,136 L0,136 Z" fill="#d3e8f8" opacity=".55" />
         </svg>
   );
 }
@@ -137,7 +139,7 @@ export function CardView({ rec }) {
   return (
     <div className="idcard-haris">
       <div className="ih-head">
-        <img src="/card-logos/gti-shield.png" alt="GTI shield" className="ih-shield" />
+        <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" className="ih-shield" />
         <div className="ih-head-div" />
         <div className="ih-head-text">
           <div className="ih-title">GULF TECHNICAL INSPECTION (GTI)</div>
@@ -207,6 +209,19 @@ function ContactIcon({ kind }) {
  * only on the front. Logos come from /card-logos/; a missing file falls
  * back to a clean text label, never a broken image.
  */
+function StatementBoxFrame() {
+  // Border with a GAP at the top where the Statement tab sits — exactly
+  // like the reference crop: a visible #9acbf3 outline on the left,
+  // right and bottom, and on the top edge either side of the tab, but NO
+  // straight line across the top behind/through the tab. The old full
+  // CSS border drew that line and it showed through at the tab's angled
+  // ends. Units are 0.1mm: box 834 x 137, corner radius 20, stroke 5
+  // (0.5mm). Gap 306-528 is the tab's width at the box top edge
+  // (22.2mm, centred), so each top segment ends where the tab's angled
+  // side crosses the top edge.
+  return (<svg className="ihb-statement-frame" viewBox="0 0 834 137" preserveAspectRatio="none" aria-hidden="true"><path d="M306,2.5 L22.5,2.5 A20,20 0 0 0 2.5,22.5 L2.5,114.5 A20,20 0 0 0 22.5,134.5 L811.5,134.5 A20,20 0 0 0 831.5,114.5 L831.5,22.5 A20,20 0 0 0 811.5,2.5 L528,2.5" fill="none" stroke="#9acbf3" strokeWidth="5" /></svg>);
+}
+
 function StatementTab() {
   // Inline SVG (not clip-path): WeasyPrint 70 ignores clip-path, so a CSS
   // tab would render as a rectangle in the PDF. The SVG keeps the angled
@@ -252,6 +267,7 @@ export function CardBackView({ rec }) {
       </div>
       <StatementTab />
       <div className="ihb-statement-box">
+        <StatementBoxFrame />
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
         <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>

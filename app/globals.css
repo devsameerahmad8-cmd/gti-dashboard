@@ -316,21 +316,21 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
    14.1mm with radial pale fill, statement text 5.2pt/1.25, pill
    49.8x3.0mm #0b3676. All values come from the record; nothing is
    hard-coded to the sample. the scope prefix differs per repo. --- */
-.idcard-haris { position: relative; width: 85.6mm; height: 54mm; margin: 0 auto; background: #ffffff; border: 0.45mm solid #0062f0; border-radius: 3.2mm; overflow: hidden; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; color: #0b2a5e; box-shadow: 0 1.5mm 4mm rgba(8, 28, 68, .25); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.idcard-haris { position: relative; width: 85.6mm; height: 54mm; margin: 0 auto; background: #ffffff; border: 0.35mm solid #0f5ce8; border-radius: 3.2mm; overflow: hidden; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; color: #0b2a5e; box-shadow: 0 1.5mm 4mm rgba(8, 28, 68, .25); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .idcard-haris * { box-sizing: border-box; }
 .idcard-haris img { display: block; }
 
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.ih-head { position: relative; flex: 0 0 12.1mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #f2f8ff 0%, #eef5fd 55%, #dcecfb 100%); border-bottom: 0.3mm solid #0062f0; overflow: hidden; }
-.ih-shield { height: 11.2mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.5mm; margin-right: 2.6mm; }
-.ih-head-div { width: 0.25mm; height: 7.7mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 3.2mm; margin-right: 1.1mm; }
-.ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.5mm; }
-.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 9.2pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
-.ih-sub { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .1em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; margin-top: 0; line-height: 1.2; white-space: nowrap; }
+.ih-head { position: relative; flex: 0 0 13.6mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #f2f8ff 0%, #eef5fd 55%, #dcecfb 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
+.ih-shield { height: 11.3mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.5mm; margin-right: 1.6mm; }
+.ih-head-div { width: 0.25mm; height: 10.5mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.3mm; margin-right: 0.9mm; }
+.ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.0mm; }
+.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.5pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
+.ih-sub { margin-top: -0.6mm; font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .1em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; }
 .ih-sub span { color: #0f5ce8; letter-spacing: 0; }
-.ih-topwave { position: absolute; left: 58mm; top: 0; width: 27.6mm; height: 12.1mm; z-index: 0; }
+.ih-topwave { position: absolute; left: 50mm; top: 0; width: 35.6mm; height: 13.6mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 0 3mm; min-height: 0; }
@@ -409,10 +409,13 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
    gradient bright cyan #02b7f8 -> deep #0154ca; it sits 1.0mm below
    the contact bar and overlaps the box top edge by 0.7mm. */
 .ihb-statement-tab { flex-shrink: 0; align-self: center; width: 25mm; height: 3mm; margin: 1mm 0 -0.7mm; z-index: 1; display: block; }
-/* Statement box: 14.1mm tall, 1.1mm side margins, no border — the edge
-   is the soft radial fill (near-white centre, deeper pale blue at the
-   edges), corner radius 2mm. Text 5.2pt/1.25, pill 49.8x3.0mm. */
-.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border: 0.5mm solid #9acbf3; border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
+/* Statement box: 14.1mm tall, 1.1mm side margins, corner radius 2mm.
+   Border is the inline SVG frame (StatementBoxFrame in Outputs.js),
+   0.5mm #9acbf3 with a GAP at the top where the Statement tab sits —
+   no straight line across the top behind the tab. Text 5.2pt/1.25,
+   pill 49.8x3.0mm. */
+.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border: none; position: relative; border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
+.ihb-statement-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .ihb-statement-box p { margin: 0; font-size: 5.7pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 500; }
 .ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.35mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
