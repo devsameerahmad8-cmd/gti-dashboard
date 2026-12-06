@@ -263,6 +263,16 @@ export function CardBackView({ rec, uid = 'a' }) {
       </div>
       <StatementTab uid={uid} />
       <div className="ihb-statement-box">
+        {/* Background as an inline SVG rect (not just a CSS gradient):
+            Sameer's print/download showed the box fill missing — a CSS
+            gradient is a *background*, and Chrome/Safari print drops
+            backgrounds unless print-color-adjust is honoured. An SVG
+            <rect> fill is painted as a graphic, like the Statement tab
+            and the wave/banner SVGs, so it survives print even with
+            "background graphics" off. Solid #d8eaf8, measured from the
+            reference photo; the CSS gradient stays on top for the
+            screen look. Text/pill sit above it (z-index 1). */}
+        <svg className="ihb-statement-bg" viewBox="0 0 827 141" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="827" height="141" rx="20" fill="#d8eaf8" /></svg>
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
         <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>
