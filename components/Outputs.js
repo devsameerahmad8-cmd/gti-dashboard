@@ -95,7 +95,7 @@ function ExaminerSignature({ rec }) {
    Catmull-Rom. Top-right wave: lower edge sampled the same way, sweeping
    from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
    (not clip-path) so WeasyPrint renders it the same as a browser. --- */
-function TopWave() {
+function TopWave({ uid = 'a' }) {
   // Header-only exact pass 2026-12-06, round 2: the smooth-curve version
   // bowed right at the top (edge at 70.9mm where the photo has 67.0mm)
   // and the swoosh read as a horizontal stripe. The ribbon edge is now
@@ -107,22 +107,22 @@ function TopWave() {
   // the ribbon, fading in from transparent at its (52.5,9.8) tip, not a
   // horizontal band; the pale block under it is removed.
   return (<svg className="ih-topwave" viewBox="0 0 356 132" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="356" y1="0" x2="200" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
-          <linearGradient id="ihBand" gradientUnits="userSpaceOnUse" x1="280" y1="88" x2="356" y2="132"><stop offset="0" stop-color="#8ec9f5" /><stop offset="1" stop-color="#d3e8f8" /></linearGradient>
-          <linearGradient id="ihSwoosh" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="356" y2="0"><stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#ffffff" stopOpacity=".95" /></linearGradient></defs>
-          <path d="M170,0 L356,0 L356,85 L339,71 L320,57 L298,44 L274,30 L201,16 L170,0 Z" fill="url(#ihTopWave)" />
+          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="356" y1="0" x2="200" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
+          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="280" y1="88" x2="356" y2="132"><stop offset="0" stopColor="#8ec9f5" /><stop offset="1" stopColor="#d3e8f8" /></linearGradient>
+          <linearGradient id={'ihSwoosh-' + uid} gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="356" y2="0"><stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#ffffff" stopOpacity=".95" /></linearGradient></defs>
+          <path d="M170,0 L356,0 L356,85 L339,71 L320,57 L298,44 L274,30 L201,16 L170,0 Z" fill={'url(#ihTopWave-' + uid + ')'} />
           <path d="M328,0 L356,0 L356,30 C348,20 338,9 328,0 Z" fill="#120697" opacity=".95" />
-          <path d="M25,100 C140,93 260,95 356,101 L356,109 C260,104 140,102 25,108 Z" fill="url(#ihSwoosh)" />
-          <path d="M280,88 C300,95 330,100 356,104 L356,132 L295,132 C305,118 300,100 280,88 Z" fill="url(#ihBand)" />
+          <path d="M25,100 C140,93 260,95 356,101 L356,109 C260,104 140,102 25,108 Z" fill={'url(#ihSwoosh-' + uid + ')'} />
+          <path d="M280,88 C300,95 330,100 356,104 L356,132 L295,132 C305,118 300,100 280,88 Z" fill={'url(#ihBand-' + uid + ')'} />
         </svg>
   );
 }
 
-function TradeBannerSvg() {
+function TradeBannerSvg({ uid = 'a' }) {
   return (<svg className="ih-trade-svg" viewBox="0 0 856 42" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="ihBannerGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="856" y2="0"><stop offset="0" stopColor="#00489e" /><stop offset=".5" stopColor="#03417b" /><stop offset="1" stopColor="#0157b4" /></linearGradient></defs>
+          <defs><linearGradient id={'ihBannerGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="856" y2="0"><stop offset="0" stopColor="#00489e" /><stop offset=".5" stopColor="#03417b" /><stop offset="1" stopColor="#0157b4" /></linearGradient></defs>
           <path d="M0,0 L95,0 L55,42 L0,42 Z" fill="#0ea9fb" />
-          <path d="M95,0 L761,0 L818,42 L55,42 Z" fill="url(#ihBannerGrad)" />
+          <path d="M95,0 L761,0 L818,42 L55,42 Z" fill={'url(#ihBannerGrad-' + uid + ')'} />
           <path d="M761,0 L856,0 L856,42 L818,42 Z" fill="#0ea9fb" />
         </svg>
   );
@@ -136,7 +136,7 @@ function BottomWave({ back }) {
   return (<img className={'ih-wave' + (back ? ' ih-wave-back' : '')} src={back ? '/card-logos/wave-back.png' : '/card-logos/wave-front.png'} alt="" aria-hidden="true" />);
 }
 
-export function CardView({ rec }) {
+export function CardView({ rec, uid = 'a' }) {
   const trade = (rec.trade || '').toUpperCase();
   return (
     <div className="idcard-haris">
@@ -147,7 +147,7 @@ export function CardView({ rec }) {
           <div className="ih-title">GULF TECHNICAL INSPECTION (GTI)</div>
           <div className="ih-sub">INSPECTION <span>|</span> TRAINING <span>|</span> CERTIFICATION</div>
         </div>
-        <TopWave />
+        <TopWave uid={uid} />
       </div>
       <div className="ih-body">
         <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" className="ih-watermark" />
@@ -172,7 +172,7 @@ export function CardView({ rec }) {
         </div>
         <div className="ih-examiner"><ExaminerSignature rec={rec} /></div>
       </div>
-      <div className="ih-trade"><TradeBannerSvg /><span className="ih-trade-text">{trade}</span></div>
+      <div className="ih-trade"><TradeBannerSvg uid={uid} /><span className="ih-trade-text">{trade}</span></div>
       <BottomWave />
     </div>
   );
@@ -185,8 +185,8 @@ export function CardView({ rec }) {
  * Process, Test Position, WPS No, Electrode Class, AWS Standard, etc.)
  * are on the Certificate and on the record page, not on the card front.
  */
-export function WelderCardView({ rec }) {
-  return <CardView rec={rec} />;
+export function WelderCardView({ rec, uid = 'a' }) {
+  return <CardView rec={rec} uid={uid} />;
 }
 
 function LogoImg({ src, alt, label, className }) {
@@ -224,7 +224,7 @@ function StatementBoxFrame() {
   return (<svg className="ihb-statement-frame" viewBox="0 0 834 137" preserveAspectRatio="none" aria-hidden="true"><path d="M306,2.5 L22.5,2.5 A20,20 0 0 0 2.5,22.5 L2.5,114.5 A20,20 0 0 0 22.5,134.5 L811.5,134.5 A20,20 0 0 0 831.5,114.5 L831.5,22.5 A20,20 0 0 0 811.5,2.5 L528,2.5" fill="none" stroke="#9acbf3" strokeWidth="5" /></svg>);
 }
 
-function StatementTab() {
+function StatementTab({ uid = 'a' }) {
   // Inline SVG (not clip-path): WeasyPrint 70 ignores clip-path, so a CSS
   // tab would render as a rectangle in the PDF. The SVG keeps the angled
   // sides in the browser AND in print. Gradient uses userSpaceOnUse (see
@@ -234,8 +234,8 @@ function StatementTab() {
   // inward going down, ~30-34 deg from vertical). "Statement" 9pt
   // (cap 2.24mm), letter-spaced to 19.1mm wide, centred.
   return (<svg className="ihb-statement-tab" viewBox="0 0 250 30" aria-hidden="true">
-          <defs><linearGradient id="ihbTabGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
-          <polygon points="0,0 250,0 230,30 17.5,30" fill="url(#ihbTabGrad)" />
+          <defs><linearGradient id={'ihbTabGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
+          <polygon points="0,0 250,0 230,30 17.5,30" fill={'url(#ihbTabGrad-' + uid + ')'} />
           <text x="125" y="21" textAnchor="middle" fill="#ffffff" fontSize="20" fontWeight="900" letterSpacing="8" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
         </svg>
   );
@@ -250,7 +250,7 @@ function StatementTab() {
  * Saudi Regulation" footer — this back replaces the old v11 back.
  * The trade in the top line comes from the record.
  */
-export function CardBackView({ rec }) {
+export function CardBackView({ rec, uid = 'a' }) {
   const trade = (rec.trade || '').toUpperCase();
   return (
     <div className="idcard-haris idcard-haris-back">
@@ -267,7 +267,7 @@ export function CardBackView({ rec }) {
         <div className="ihb-contact"><ContactIcon kind="phone" /><span className="ihb-contact-text"><strong>Phone:</strong><span className="ihb-contact-value-phone">+966 50 962 4697</span></span></div>
         <div className="ihb-contact"><ContactIcon kind="mail" /><span className="ihb-contact-text"><strong>Email:</strong><span>info@gulftechnicalinspection.com</span></span></div>
       </div>
-      <StatementTab />
+      <StatementTab uid={uid} />
       <div className="ihb-statement-box">
         <StatementBoxFrame />
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
@@ -282,8 +282,8 @@ export function CardBackView({ rec }) {
 export function CardPrint({ rec }) {
   return (
     <div className="card-print">
-      {isWelder(rec) ? <WelderCardView rec={rec} /> : <CardView rec={rec} />}
-      <CardBackView rec={rec} />
+      {isWelder(rec) ? <WelderCardView rec={rec} uid="p" /> : <CardView rec={rec} uid="p" />}
+      <CardBackView rec={rec} uid="p" />
     </div>
   );
 }
