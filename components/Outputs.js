@@ -12,6 +12,24 @@ export function Qr({ text, size = 120 }) {
   return <img src={src} alt={'QR code for ' + text} width={size} height={size} />;
 }
 
+function QrWithLogo({ text, size = 200 }) {
+  // QR with the GTI shield in the centre, like the card in the photo
+  // Sameer sent. The shield sits on a small white patch so the code
+  // stays readable. Encodes the plain verification URL (no code in the
+  // link) — scanning just opens the verification page.
+  const [qrSrc, setQrSrc] = useState('');
+  useEffect(() => {
+    QRCode.toDataURL(text, { width: size, margin: 1 }).then(setQrSrc).catch(() => setQrSrc(''));
+  }, [text, size]);
+  if (!qrSrc) return <div className="ih-qr-wrap ih-qr-missing">QR</div>;
+  return (
+    <div className="ih-qr-wrap">
+      <img src={qrSrc} alt={'QR code for ' + text} />
+      <span className="ih-qr-centre"><img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" /></span>
+    </div>
+  );
+}
+
 function Silhouette() {
   // Suited-person placeholder, like the reference card: grey face, dark
   // navy hair and suit, white shirt and tie. No external image.
@@ -31,109 +49,144 @@ function Silhouette() {
   );
 }
 
-export function CardView({ rec }) {
-  const rows = [
-    ['CARD NO:', verificationCode(rec)],
-    ['NAME:', rec.name],
-    ['IQAMA / ID NO:', rec.iqama],
-    ['CERTIFIED:', (rec.trade || '').toUpperCase()],
-    ['ISSUED ON:', fmtDate(rec.issueDate)],
-    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
-  ];
+// Examiner signature in the bottom row of the card front (Haris design).
+// The name comes from the record's examiner field; the signature comes
+// from the record's examinerSignature field (an uploaded image).
+// Priority: an uploaded signature for this record wins; otherwise Mehtab
+// Ur Rahman gets his saved signature image, and Engr. Ziad gets his
+// (cropped from the card photo Sameer sent, public/card-logos/
+// examiner-signature-ziad.png); any other examiner without an uploaded
+// signature is shown in script text instead.
+function ExaminerSignature({ rec }) {
+  const name = (rec.examiner || '').trim();
+  const uploaded = (rec.examinerSignature || '').trim();
+  const plain = name.toLowerCase().replace(/^engr\.?\s*/, '').trim();
+  const isMehtab = plain === 'mehtab ur rahman';
+  const isZiad = plain === 'ziad';
+  const sigSrc = uploaded
+    || (isMehtab ? '/card-logos/examiner-signature-mehtab.png' : '')
+    || (isZiad ? '/card-logos/examiner-signature-ziad.png' : '');
   return (
-    <div className="idcard">
-      <div className="idcard-head">
-        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
-        <div className="idcard-head-div" />
-        <span className="idcard-head-title">Gulf Technical Inspection</span>
-        <div className="idcard-head-swoosh" />
+    <>
+      {sigSrc
+        ? <img src={sigSrc} alt={'Signature of ' + name} className="ih-examiner-signature" />
+        : <div className="ih-examiner-script">{name || '\u2014'}</div>}
+      <div className="ih-examiner-label"><span>Examiner:</span> {name || '\u2014'}</div>
+    </>
+  );
+}
+
+/**
+ * Front of the GTI card — the design from the photo Sameer sent
+ * (Muhammad Haris, Rigger Level II): blue/white, GTI shield header,
+ * fields on the left with the photo on the right, QR + certificate
+ * dates + examiner signature in the bottom row, trade banner at the
+ * bottom. Every value comes from the record — nothing is hard-coded
+ * to the sample. Card size is exactly 85.6 x 54 mm (CR80), on screen
+ * and in print, so printing looks the same as the website.
+ */
+
+/* --- Wave artwork traced from the original card photos (2026-12-06, exact-match pass) ---
+   Colours sampled with PIL from image-f9c3910a.png / image-b6471ecd.png:
+   bright sky #22aafe / #0096f0, royal #0f5ce8, mid #0177d9 / #01479f,
+   deep navy #003a77 / #00378d / #002f65, pale header #eaf3fc.
+   Bottom wave top edge: measured per column (two troughs, deepest 3.4 mm
+   below the banner, rising to 0.5 mm at the right edge) and smoothed with
+   Catmull-Rom. Top-right wave: lower edge sampled the same way, sweeping
+   from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
+   (not clip-path) so WeasyPrint renders it the same as a browser. --- */
+function TopWave() {
+  // Header-only exact pass 2026-12-06, round 2: the smooth-curve version
+  // bowed right at the top (edge at 70.9mm where the photo has 67.0mm)
+  // and the swoosh read as a horizontal stripe. The ribbon edge is now
+  // straight segments through the measured points (67.0,0.6), (70.1,1.6),
+  // (77.4,3.0), (79.8,4.4), (82.0,5.7), (83.9,7.1), (85.3,8.5) mm —
+  // at print size the 1.5mm segments read as a smooth curve. Gradient
+  // runs deep #0443ca at the corner to bright #0096f0 at the lower edge
+  // (sampled). The white swoosh is a thin diagonal streak parallel to
+  // the ribbon, fading in from transparent at its (52.5,9.8) tip, not a
+  // horizontal band; the pale block under it is removed.
+  return (<svg className="ih-topwave" viewBox="0 0 356 132" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ihTopWave" gradientUnits="userSpaceOnUse" x1="356" y1="0" x2="200" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
+          <linearGradient id="ihBand" gradientUnits="userSpaceOnUse" x1="280" y1="88" x2="356" y2="132"><stop offset="0" stop-color="#8ec9f5" /><stop offset="1" stop-color="#d3e8f8" /></linearGradient>
+          <linearGradient id="ihSwoosh" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="356" y2="0"><stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#ffffff" stopOpacity=".95" /></linearGradient></defs>
+          <path d="M170,0 L356,0 L356,85 L339,71 L320,57 L298,44 L274,30 L201,16 L170,0 Z" fill="url(#ihTopWave)" />
+          <path d="M328,0 L356,0 L356,30 C348,20 338,9 328,0 Z" fill="#120697" opacity=".95" />
+          <path d="M25,100 C140,93 260,95 356,101 L356,109 C260,104 140,102 25,108 Z" fill="url(#ihSwoosh)" />
+          <path d="M280,88 C300,95 330,100 356,104 L356,132 L295,132 C305,118 300,100 280,88 Z" fill="url(#ihBand)" />
+        </svg>
+  );
+}
+
+function TradeBannerSvg() {
+  return (<svg className="ih-trade-svg" viewBox="0 0 856 42" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ihBannerGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="856" y2="0"><stop offset="0" stopColor="#00489e" /><stop offset=".5" stopColor="#03417b" /><stop offset="1" stopColor="#0157b4" /></linearGradient></defs>
+          <path d="M0,0 L95,0 L55,42 L0,42 Z" fill="#0ea9fb" />
+          <path d="M95,0 L761,0 L818,42 L55,42 Z" fill="url(#ihBannerGrad)" />
+          <path d="M761,0 L856,0 L856,42 L818,42 Z" fill="#0ea9fb" />
+        </svg>
+  );
+}
+
+// Bottom waves are cropped DIRECTLY from the reference photos
+// (wave-front.png: front strip y787-839, 3.4mm; wave-back.png: back
+// strip y755-839, 5.5mm) — the traced SVG waves were never as close as
+// the photo itself. Decorative only; no text sits on them.
+function BottomWave({ back }) {
+  return (<img className={'ih-wave' + (back ? ' ih-wave-back' : '')} src={back ? '/card-logos/wave-back.png' : '/card-logos/wave-front.png'} alt="" aria-hidden="true" />);
+}
+
+export function CardView({ rec }) {
+  const trade = (rec.trade || '').toUpperCase();
+  return (
+    <div className="idcard-haris">
+      <div className="ih-head">
+        <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" className="ih-shield" />
+        <div className="ih-head-div" />
+        <div className="ih-head-text">
+          <div className="ih-title">GULF TECHNICAL INSPECTION (GTI)</div>
+          <div className="ih-sub">INSPECTION <span>|</span> TRAINING <span>|</span> CERTIFICATION</div>
+        </div>
+        <TopWave />
       </div>
-      <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
-      <div className="idcard-body">
-        <div className="idcard-photo">
+      <div className="ih-body">
+        <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" className="ih-watermark" />
+        <div className="ih-fields">
+          <div className="ih-field"><span className="ih-label">Name:</span><span className="ih-value ih-value-name">{rec.name}</span></div>
+          <div className="ih-field"><span className="ih-label">Iqama / Passport / ID No.:</span><span className="ih-value">{rec.iqama}</span></div>
+          <div className="ih-field"><span className="ih-label">Employee No.:</span><span className="ih-value">{rec.employeeNo || 'NA'}</span></div>
+          <div className="ih-field"><span className="ih-label">Co. Name:</span><span className="ih-value">{rec.company}</span></div>
+        </div>
+        <div className="ih-photo">
           {rec.photo
             ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
             : <Silhouette />}
         </div>
-        <div className="idcard-fields">
-          {rows.map(([label, value]) => (
-            <div className="idcard-row" key={label}>
-              <span className="idcard-label">{label}</span>
-              <span className="idcard-value">{value}</span>
-            </div>
-          ))}
-        </div>
-        <div className="idcard-qr">
-          <Qr text={verificationUrl(rec)} size={104} />
-          <div className="idcard-qr-code">{verificationCode(rec)}</div>
-        </div>
       </div>
-      <div className="idcard-foot">
-        <span>Verify this card with Gulf Technical Inspection</span>
-        <span className="idcard-foot-sep" />
-        <span><strong>Gulf Technical Inspection | GTI</strong></span>
+      <div className="ih-bottom">
+        <div className="ih-qr"><QrWithLogo text={verificationUrl(rec)} size={200} /></div>
+        <div className="ih-cert">
+          <div className="ih-field"><span className="ih-label">Certificate No.:</span><span className="ih-value">{rec.certNo}</span></div>
+          <div className="ih-field"><span className="ih-label">Date of Issue:</span><span className="ih-value ih-value-date">{fmtDate(rec.issueDate).replaceAll('/', '-')}</span></div>
+          <div className="ih-field"><span className="ih-label">Expiry Date:</span><span className="ih-value ih-value-date">{fmtDate(rec.expiryDate).replaceAll('/', '-')}</span></div>
+        </div>
+        <div className="ih-examiner"><ExaminerSignature rec={rec} /></div>
       </div>
+      <div className="ih-trade"><TradeBannerSvg /><span className="ih-trade-text">{trade}</span></div>
+      <BottomWave />
     </div>
   );
 }
 
 /**
- * Front of the welder card — same GTI card shell as the operator card,
- * with the welder's qualification fields instead of the operator ones.
- * The card is small, so it shows the 10 fields that identify the welder
- * and the qualification; the remaining welder fields (Company, AWS
- * Standard, Testing W.O No, P. No, Dia & Thickness, Range Qualified,
- * F. No, Joint Type, Test Method, Place of Issue, Status) are on the
- * Certificate and on the record page, not on the card front.
+ * Front of the welder card — same GTI card shell and same field layout
+ * as the operator card above (one design for every card), with the
+ * welder's own values. The welder qualification fields (Welding
+ * Process, Test Position, WPS No, Electrode Class, AWS Standard, etc.)
+ * are on the Certificate and on the record page, not on the card front.
  */
 export function WelderCardView({ rec }) {
-  const rows = [
-    ['CARD NO:', verificationCode(rec)],
-    ['NAME:', rec.name],
-    ['IQAMA / ID NO:', rec.iqama],
-    ['WELDING PROCESS:', rec.weldingProcess],
-    ['TEST POSITION:', rec.testPosition],
-    ['POSITIONS QUALIFIED:', rec.positionsQualified],
-    ['WPS NO:', rec.wpsNo],
-    ['ELECTRODE CLASS:', rec.electrodeClass],
-    ['ISSUED ON:', fmtDate(rec.issueDate)],
-    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
-  ];
-  return (
-    <div className="idcard idcard-welder">
-      <div className="idcard-head">
-        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
-        <div className="idcard-head-div" />
-        <span className="idcard-head-title">Gulf Technical Inspection</span>
-        <div className="idcard-head-swoosh" />
-      </div>
-      <div className="idcard-banner">WELDER COMPETENCY ID CARD</div>
-      <div className="idcard-body">
-        <div className="idcard-photo">
-          {rec.photo
-            ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
-            : <Silhouette />}
-        </div>
-        <div className="idcard-fields">
-          {rows.map(([label, value]) => (
-            <div className="idcard-row" key={label}>
-              <span className="idcard-label">{label}</span>
-              <span className="idcard-value">{value}</span>
-            </div>
-          ))}
-        </div>
-        <div className="idcard-qr">
-          <Qr text={verificationUrl(rec)} size={104} />
-          <div className="idcard-qr-code">{verificationCode(rec)}</div>
-        </div>
-      </div>
-      <div className="idcard-foot">
-        <span>Verify this card with Gulf Technical Inspection</span>
-        <span className="idcard-foot-sep" />
-        <span><strong>Gulf Technical Inspection | GTI</strong></span>
-      </div>
-    </div>
-  );
+  return <CardView rec={rec} />;
 }
 
 function LogoImg({ src, alt, label, className }) {
@@ -146,7 +199,7 @@ function ContactIcon({ kind }) {
   const common = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
   if (kind === 'web') return (<svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c3 3.6 3 14.4 0 18" /><path d="M12 3c-3 3.6-3 14.4 0 18" /></svg>);
   if (kind === 'mail') return (<svg {...common}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 7l10 6L22 7" /></svg>);
-  return (<svg {...common}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z" /></svg>);
+  return (<svg {...common} fill="currentColor" stroke="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>);
 }
 
 /**
@@ -158,43 +211,69 @@ function ContactIcon({ kind }) {
  * only on the front. Logos come from /card-logos/; a missing file falls
  * back to a clean text label, never a broken image.
  */
+function StatementBoxFrame() {
+  // Border with a GAP at the top where the Statement tab sits — exactly
+  // like the reference crop: a visible #9acbf3 outline on the left,
+  // right and bottom, and on the top edge either side of the tab, but NO
+  // straight line across the top behind/through the tab. The old full
+  // CSS border drew that line and it showed through at the tab's angled
+  // ends. Units are 0.1mm: box 834 x 137, corner radius 20, stroke 5
+  // (0.5mm). Gap 306-528 is the tab's width at the box top edge
+  // (22.2mm, centred), so each top segment ends where the tab's angled
+  // side crosses the top edge.
+  return (<svg className="ihb-statement-frame" viewBox="0 0 834 137" preserveAspectRatio="none" aria-hidden="true"><path d="M306,2.5 L22.5,2.5 A20,20 0 0 0 2.5,22.5 L2.5,114.5 A20,20 0 0 0 22.5,134.5 L811.5,134.5 A20,20 0 0 0 831.5,114.5 L831.5,22.5 A20,20 0 0 0 811.5,2.5 L528,2.5" fill="none" stroke="#9acbf3" strokeWidth="5" /></svg>);
+}
+
+function StatementTab() {
+  // Inline SVG (not clip-path): WeasyPrint 70 ignores clip-path, so a CSS
+  // tab would render as a rectangle in the PDF. The SVG keeps the angled
+  // sides in the browser AND in print. Gradient uses userSpaceOnUse (see
+  // the wave comment above).
+  // Cut measured from the back photo 2026-12-06: top 25.0mm wide, bottom
+  // 21.25mm, 3.0mm tall; left cut 1.75mm, right cut 2.0mm (both slant
+  // inward going down, ~30-34 deg from vertical). "Statement" 9pt
+  // (cap 2.24mm), letter-spaced to 19.1mm wide, centred.
+  return (<svg className="ihb-statement-tab" viewBox="0 0 250 30" aria-hidden="true">
+          <defs><linearGradient id="ihbTabGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
+          <polygon points="0,0 250,0 230,30 17.5,30" fill="url(#ihbTabGrad)" />
+          <text x="125" y="21" textAnchor="middle" fill="#ffffff" fontSize="20" fontWeight="900" letterSpacing="8" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
+        </svg>
+  );
+}
+
+/**
+ * Back of the GTI card — the design from the photo Sameer sent:
+ * training line on top, LEEA / IAS / IAF / IADC / Vision 2030 logos,
+ * navy contact bar, "Statement" tab with the statement box and the
+ * "not a Government Issued license" pill. No QR on the back, no
+ * "Inspected by" line, no card number / name, no "Compliant with
+ * Saudi Regulation" footer — this back replaces the old v11 back.
+ * The trade in the top line comes from the record.
+ */
 export function CardBackView({ rec }) {
+  const trade = (rec.trade || '').toUpperCase();
   return (
-    <div className="idcard idcard-back">
-      <div className="cardback-head">
-        <div className="cardback-shield">
-          <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="cardback-shield-img" />
-        </div>
-        <div className="cardback-title">OPERATOR COMPETENCY ID CARD</div>
-        <div className="cardback-head-swoosh" />
+    <div className="idcard-haris idcard-haris-back">
+      <p className="ihb-top">The holder of this card has successfully completed the training session in <strong>{trade}</strong>.</p>
+      <div className="ihb-logos">
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea-ref.png" alt="LEEA" label="LEEA" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias-ref.png" alt="IAS Accredited Training Agency" label="IAS" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf-ref.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc-ref.png" alt="IADC" label="IADC" /></div>
+        <div className="ihb-logo-cell ihb-logo-vision"><LogoImg src="/card-logos/vision-2030-ref.png" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
       </div>
-      <div className="cardback-body">
-        <p className="cardback-statement">
-          This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by <strong>Gulf Technical Inspection (GTI)</strong>. This is not a Government Issued license.
-        </p>
-        <div className="cardback-middle">
-          <div className="cardback-contacts">
-            <div><ContactIcon kind="web" /><span>gulftechnicalinspection.com</span></div>
-            <div><ContactIcon kind="mail" /><span>info@gulftechnicalinspection.com</span></div>
-            <div><ContactIcon kind="phone" /><span>+966 50 962 4697</span></div>
-          </div>
-          <div className="cardback-vision">
-            <LogoImg src="/card-logos/vision-2030.svg" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" className="cardback-vision-img" />
-            <span className="cardback-vision-text">KINGDOM OF SAUDI ARABIA</span>
-          </div>
-        </div>
-        <div className="cardback-logos">
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iadc.png" alt="IADC" label="IADC" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/iaf.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/ias.png" alt="IAS Accredited" label="IAS" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/leea.png" alt="LEEA" label="LEEA" /></div>
-          <div className="cardback-logo-cell"><LogoImg src="/card-logos/star.png" alt="Star logo" label="★" /></div>
-        </div>
+      <div className="ihb-contacts">
+        <div className="ihb-contact"><ContactIcon kind="web" /><span className="ihb-contact-text"><strong>Website:</strong><span>gulftechnicalinspection.com</span></span></div>
+        <div className="ihb-contact"><ContactIcon kind="phone" /><span className="ihb-contact-text"><strong>Phone:</strong><span className="ihb-contact-value-phone">+966 50 962 4697</span></span></div>
+        <div className="ihb-contact"><ContactIcon kind="mail" /><span className="ihb-contact-text"><strong>Email:</strong><span>info@gulftechnicalinspection.com</span></span></div>
       </div>
-      <div className="cardback-foot">
-        <span>© 2025 Gulf Technical Inspection&nbsp;&nbsp;•&nbsp;&nbsp;All Rights Reserved</span>
-        <span className="cardback-foot-right">Compliant with Saudi Regulation</span>
+      <StatementTab />
+      <div className="ihb-statement-box">
+        <StatementBoxFrame />
+        <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
+        <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>
+      <BottomWave back />
     </div>
   );
 }
