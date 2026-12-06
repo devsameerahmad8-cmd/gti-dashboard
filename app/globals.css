@@ -323,19 +323,19 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.ih-head { position: relative; flex: 0 0 13.2mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #eaf3fc 0%, #e7f4fd 100%); border-bottom: 0.2mm solid #0f5ce8; overflow: hidden; }
+.ih-head { position: relative; flex: 0 0 12.1mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.9mm; background: linear-gradient(180deg, #eaf3fc 0%, #e7f4fd 100%); border-bottom: 0.2mm solid #0f5ce8; overflow: hidden; }
 .ih-shield { height: 11.2mm; width: auto; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.5mm; margin-right: 2.6mm; }
 .ih-head-div { width: 0.25mm; height: 7.7mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 3.2mm; margin-right: 1.1mm; }
-.ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.1mm; }
-.ih-title { font-size: 10pt; font-weight: 900; color: #061d49; letter-spacing: .01em; line-height: 1.15; white-space: nowrap; }
-.ih-sub { font-size: 5.5pt; font-weight: 700; letter-spacing: .1em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; margin-top: 0; line-height: 1.2; white-space: nowrap; }
+.ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.5mm; }
+.ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 9.2pt; font-weight: 900; color: #061d49; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
+.ih-sub { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 6pt; font-weight: 700; letter-spacing: .1em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; margin-top: 0; line-height: 1.2; white-space: nowrap; }
 .ih-sub span { color: #0f5ce8; letter-spacing: 0; }
-.ih-topwave { position: absolute; left: 46.65mm; top: 0; width: 38.6mm; height: 13.2mm; z-index: 0; }
+.ih-topwave { position: absolute; left: 64mm; top: 0; width: 21.6mm; height: 12.1mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
 .ih-body { position: relative; flex: 1; display: flex; gap: 2mm; padding: 0 3mm; min-height: 0; }
-.ih-watermark { position: absolute; left: 54.9mm; top: 10.2mm; width: 12.5mm; height: 13.25mm; transform: translate(-50%, -50%); opacity: .28; z-index: 0; pointer-events: none; }
-.ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.4mm solid #0f5ce8; padding: 2.5mm 0 2.2mm 1.5mm; display: flex; flex-direction: column; justify-content: space-between; }
+.ih-watermark { position: absolute; left: 57.5mm; top: 11.2mm; width: 12.5mm; height: 13.25mm; transform: translate(-50%, -50%); opacity: .28; z-index: 0; pointer-events: none; }
+.ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.4mm solid #0f5ce8; padding: 2mm 0 2.2mm 1.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 2mm; }
 .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
 .ih-label { font-size: 6.1pt; font-weight: 800; color: #0d2460; white-space: nowrap; flex-shrink: 0; }
 .ih-value { font-size: 6.1pt; font-weight: 800; color: #080808; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -344,19 +344,19 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-photo img, .ih-photo svg { width: 100%; height: 100%; object-fit: cover; }
 
 /* Front bottom row: QR left, certificate dates middle, examiner right. */
-.ih-bottom { flex: 0 0 12.6mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; }
+.ih-bottom { flex: 0 0 11.2mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; }
 .ih-qr { flex-shrink: 0; border: 0.3mm solid #0a63d0; border-radius: 1.2mm; background: #fff; overflow: hidden; }
-.ih-qr-wrap { position: relative; width: 14.4mm; height: 12.4mm; }
+.ih-qr-wrap { position: relative; width: 11.3mm; height: 10.6mm; }
 .ih-qr-wrap > img { width: 100%; height: 100%; object-fit: fill; }
 .ih-qr-missing { display: flex; align-items: center; justify-content: center; font-size: 6pt; color: #666; background: #eee; width: 100%; height: 100%; }
-.ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 5.2mm; height: 5.2mm; background: #fff; border-radius: 0.8mm; display: flex; align-items: center; justify-content: center; }
-.ih-qr-centre img { width: 4.4mm; height: auto; }
+.ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.4mm; height: 4.4mm; background: #fff; border-radius: 0.8mm; display: flex; align-items: center; justify-content: center; }
+.ih-qr-centre img { width: 3.8mm; height: auto; }
 .ih-cert { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.85mm; align-self: stretch; padding-top: 1.3mm; }
 .ih-cert .ih-label { font-size: 6pt; }
 .ih-cert .ih-value { font-size: 6.1pt; }
 .ih-value-date { color: #1c46a2; }
 .ih-examiner { flex: 0 0 23mm; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.3mm; padding-top: 2.2mm; }
-.ih-examiner-signature { width: 19mm; height: auto; max-height: 6mm; object-fit: contain; }
+.ih-examiner-signature { width: 17mm; height: auto; max-height: 6mm; object-fit: contain; }
 .ih-examiner-script { font-family: Georgia, serif; font-style: italic; font-size: 7pt; color: #0f2440; line-height: 1.1; }
 .ih-examiner-label { font-size: 6.1pt; font-weight: 800; color: #080808; line-height: 1.2; white-space: nowrap; }
 .ih-examiner-label span { color: #132860; }
@@ -368,24 +368,25 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-trade { flex: 0 0 4.2mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .06em; overflow: hidden; }
 .ih-trade-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ih-trade-text { position: relative; z-index: 1; }
-.ih-wave { flex: 0 0 4.7mm; flex-shrink: 0; display: block; width: 100%; height: 4.7mm; margin-top: auto; }
+.ih-wave { flex: 0 0 3.4mm; flex-shrink: 0; display: block; width: 100%; height: 3.4mm; margin-top: auto; }
+.dash-scope .ih-wave-back, .ih-wave-back { flex-basis: 5.5mm; height: 5.5mm; }
 .ih-wave svg { display: block; width: 100%; height: 100%; }
 
 /* Back: training line, logos, navy contact bar, statement tab + box, bottom wave. */
 .idcard-haris-back { background: linear-gradient(115deg, rgba(190, 215, 240, .45) 0%, rgba(190, 215, 240, 0) 15%), linear-gradient(245deg, rgba(190, 215, 240, .45) 0%, rgba(190, 215, 240, 0) 15%), linear-gradient(180deg, #f2f8ff 0%, #e8f2fb 100%); }
 .ihb-top { flex-shrink: 0; margin: 0; padding: 2.65mm 4mm 0.8mm; text-align: center; font-size: 6.5pt; font-weight: 700; color: #101f55; line-height: 1.15; border-bottom: 0.2mm solid #0f5ce8; }
 .ihb-top strong { color: #0d4896; font-weight: 900; }
-.ihb-logos { flex: 0 0 12.98mm; flex-shrink: 0; display: flex; align-items: center; padding: 0 3mm; }
-.ihb-logo-cell { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 1.5mm; min-width: 0; }
-.ihb-logo-cell:nth-child(1) { flex: 1.12; }
-.ihb-logo-cell:nth-child(2) { flex: 1; }
-.ihb-logo-cell:nth-child(3) { flex: 1.18; }
-.ihb-logo-cell:nth-child(4) { flex: 1.21; }
-.ihb-logo-cell:nth-child(5) { flex: 1.93; }
+.ihb-logos { flex: 0 0 9.6mm; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 4.1mm 0 4.6mm; }
+.ihb-logo-cell { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 1.5mm; min-width: 0; }
+.ihb-logo-cell:nth-child(1) { width: 12.0mm; }
+.ihb-logo-cell:nth-child(2) { width: 11.5mm; }
+.ihb-logo-cell:nth-child(3) { width: 16.2mm; }
+.ihb-logo-cell:nth-child(4) { width: 11.4mm; }
+.ihb-logo-cell:nth-child(5) { width: 18.5mm; }
 .ihb-logo-cell + .ihb-logo-cell { border-left: 0.3mm solid #9db8d6; }
-.ihb-logo-cell img { max-height: 9mm; max-width: 100%; width: auto; object-fit: contain; }
-.ihb-logo-vision { align-self: flex-start; margin-top: 0.35mm; }
-.ihb-logo-vision img { max-height: 10.5mm; }
+.ihb-logo-cell img { max-height: 9.6mm; max-width: 100%; width: auto; object-fit: contain; }
+.ihb-logo-vision { align-self: center; margin-top: 0; }
+.ihb-logo-vision img { max-height: 8.8mm; }
 .ihb-logo-iadc { flex-direction: column; gap: 0.6mm; }
 .ihb-logo-cell .ihb-logo-flower { height: 5.3mm; width: auto; }
 .ihb-logo-iadc-text { font-size: 12pt; font-weight: 900; letter-spacing: .35em; color: #262626; line-height: 1; white-space: nowrap; }
@@ -394,7 +395,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ihb-contacts { flex-shrink: 0; display: flex; background: linear-gradient(180deg, #0b4078 0%, #002f65 55%, #012f69 100%); color: #fff; padding: 0.7mm 3mm 1mm; }
 .ihb-contact { flex: 1; display: flex; align-items: center; gap: 1mm; min-width: 0; font-size: 5.4pt; line-height: 1.05; }
 .ihb-contact + .ihb-contact { border-left: 0.3mm solid rgba(255, 255, 255, .5); padding-left: 0.5mm; }
-.ihb-contact svg { width: 3.4mm; height: 3.4mm; flex-shrink: 0; stroke: #fff; fill: none; }
+.ihb-contact svg { width: 2.6mm; height: 2.6mm; flex-shrink: 0; stroke: #fff; fill: none; }
 .ihb-contact-text { display: flex; flex-direction: column; min-width: 0; }
 .ihb-contact-text span { font-size: 4.4pt; }
 .ihb-contact-text span.ihb-contact-value-phone { font-size: 5.5pt; }
@@ -411,8 +412,8 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Statement box: 14.1mm tall, 1.1mm side margins, no border — the edge
    is the soft radial fill (near-white centre, deeper pale blue at the
    edges), corner radius 2mm. Text 5.2pt/1.25, pill 49.8x3.0mm. */
-.ihb-statement-box { flex: 0 0 14.1mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border-radius: 2mm; padding: 1.9mm 3mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.25mm; min-height: 0; }
-.ihb-statement-box p { margin: 0; font-size: 5.2pt; line-height: 1.25; letter-spacing: .09em; color: #080808; font-weight: 500; }
+.ihb-statement-box { flex: 0 0 13.7mm; margin: 0 1.1mm; background: radial-gradient(125% 100% at 50% 40%, #f6faff 0%, #eaf3fc 55%, #d3e8f8 100%); border-radius: 2mm; padding: 1.5mm 4.8mm 0.9mm; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; gap: 1mm; min-height: 0; }
+.ihb-statement-box p { margin: 0; font-size: 5.7pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 500; }
 .ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.35mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
 /* Print: front page 1, back page 2, each exactly one card-sized page. */
