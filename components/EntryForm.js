@@ -51,6 +51,9 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
+  // Double-click guard: while a save is in flight the button is disabled,
+  // so one entry can never be saved twice (that made a duplicate card).
+  const [saving, setSaving] = useState(false);
   // A trade that is not in the list (e.g. typed before the dropdown
   // existed) opens with the custom-trade box shown, so it is never lost.
   const [showTrade, setShowTrade] = useState(() => {
@@ -96,8 +99,13 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
 
   function submit(e) {
     e.preventDefault();
+    if (saving) return;
+    setSaving(true);
     try { window.localStorage.setItem('gti-created-by', (form.createdBy || '').trim()); } catch { /* ignore */ }
-    onSubmit(form);
+    try {
+      const r = onSubmit(form);
+      if (r && typeof r.then === 'function') r.catch(() => setSaving(false));
+    } catch { setSaving(false); }
   }
 
   return (
@@ -208,7 +216,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
         <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>
       </label>
 
-      <div className="full"><button className="btn" type="submit">{submitLabel || 'Save'}</button></div>
+      <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>
     </form>
   );
 }
