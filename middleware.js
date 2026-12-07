@@ -25,6 +25,45 @@ async function expectedToken() {
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+function b64urlToString(s) {
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  const bin = atob(padded);
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+// Employee session: `v2.<base64url(payload)>.<hmac>` (see lib/auth.js).
+// Verified here so the CEO pages can refuse employees without a
+// database lookup.
+async function verifyEmployeeToken(token) {
+  if (!token.startsWith('v2.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [, body, sigHex] = parts;
+  const secret = process.env.DASHBOARD_PASSWORD || '';
+  if (!secret) return null;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body));
+  const expectHex = Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (sigHex !== expectHex) return null;
+  let payload = null;
+  try {
+    payload = JSON.parse(b64urlToString(body));
+  } catch {
+    return null;
+  }
+  if (!payload || payload.role !== 'employee' || !payload.email || !payload.name) return null;
+  if (typeof payload.exp !== 'number' || payload.exp < Date.now()) return null;
+  return payload;
+}
+
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
   const res = NextResponse.next();
@@ -38,12 +77,24 @@ export async function middleware(req) {
   if (!expected) return res;
 
   const token = req.cookies.get('gti_session')?.value;
-  if (token && token === expected) return res;
-
-  const url = req.nextUrl.clone();
-  url.pathname = '/login';
-  url.search = '';
-  return NextResponse.redirect(url);
+  const isCeo = !!token && token === expected;
+  const employee = !isCeo && token ? await verifyEmployeeToken(token) : null;
+  if (!isCeo && !employee) {
+    const url = req.nextUrl.clone();
+    url.pathname = '/login';
+    url.search = '';
+    return NextResponse.redirect(url);
+  }
+  // The CEO dashboard is CEO-only: an employee who opens its URL goes to
+  // the employee dashboard instead. There is no link to it anywhere in
+  // the employee dashboard.
+  if (pathname.startsWith('/ceo') && !isCeo) {
+    const url = req.nextUrl.clone();
+    url.pathname = '/';
+    url.search = '';
+    return NextResponse.redirect(url);
+  }
+  return res;
 }
 
 export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] };

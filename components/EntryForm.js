@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/store';
+import { getSession } from '../lib/session';
 
 const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea'];
 
@@ -54,6 +55,19 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
+  // An employee is signed in under their own login name: "Created by" is
+  // locked to that name, so their cards always land under them in the CEO
+  // dashboard. The CEO still types the name by hand.
+  const [lockedBy, setLockedBy] = useState(null);
+
+  useEffect(() => {
+    getSession().then((s) => {
+      if (s && s.role === 'employee') {
+        setLockedBy(s.name);
+        setForm((f) => ({ ...f, createdBy: s.name }));
+      }
+    });
+  }, []);
   // A trade that is not in the list (e.g. typed before the dropdown
   // existed) opens with the custom-trade box shown, so it is never lost.
   const [showTrade, setShowTrade] = useState(() => {
@@ -101,9 +115,10 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     e.preventDefault();
     if (saving) return;
     setSaving(true);
-    try { window.localStorage.setItem('gti-created-by', (form.createdBy || '').trim()); } catch { /* ignore */ }
+    const payload = lockedBy ? { ...form, createdBy: lockedBy } : form;
+    try { window.localStorage.setItem('gti-created-by', (payload.createdBy || '').trim()); } catch { /* ignore */ }
     try {
-      const r = onSubmit(form);
+      const r = onSubmit(payload);
       if (r && typeof r.then === 'function') r.catch(() => setSaving(false));
     } catch { setSaving(false); }
   }
@@ -212,8 +227,10 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       )}
 
       <label>Created by (your name)
-        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" onChange={(e) => set('createdBy', e.target.value)} />
-        <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
+        {lockedBy
+          ? <span style={{ fontWeight: 400, color: '#667085' }}>Signed in as {lockedBy} — new cards are saved under your name.</span>
+          : <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>}
       </label>
 
       <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>

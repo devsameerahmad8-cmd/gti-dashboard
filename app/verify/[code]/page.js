@@ -10,7 +10,7 @@ export default function VerifyPage({ params }) {
   const [code, setCode] = useState('');
   useEffect(() => {
     const wanted = decodeURIComponent(params.code || '').trim().toUpperCase();
-    loadRecords().then((list) => {
+    loadRecords({ publicRead: true }).then((list) => {
       const found = list.find((r) =>
         verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
       ) || null;

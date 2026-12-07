@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/store';
+import { getSession } from '../lib/session';
 
 /**
  * Welder-only entry form — separate from the operator EntryForm, modelled
@@ -8,7 +9,7 @@ import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/
  * required and most come prefilled with the standard welding values.
  * The Card No. is read-only and auto — it is GTI-<Symbol / I.D No.>,
  * the same GTI-<certNo> numbering the operator cards already use
- * (verificationCode in lib/dashboard/store). No new numbering scheme.
+ * (verificationCode in lib/store). No new numbering scheme.
  */
 function todayStr() {
   const d = new Date();
@@ -57,6 +58,19 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
+  // An employee is signed in under their own login name: "Created by" is
+  // locked to that name, so their cards always land under them in the CEO
+  // dashboard. The CEO still types the name by hand.
+  const [lockedBy, setLockedBy] = useState(null);
+
+  useEffect(() => {
+    getSession().then((s) => {
+      if (s && s.role === 'employee') {
+        setLockedBy(s.name);
+        setForm((f) => ({ ...f, createdBy: s.name }));
+      }
+    });
+  }, []);
 
   useEffect(() => {
     loadCompanies().then(setCompanies);
@@ -109,6 +123,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     try {
       const r = onSubmit({
         ...form,
+        createdBy: lockedBy || form.createdBy,
         trade: 'Welder',
         recordType: 'welder',
         certNo: symbol,
@@ -255,8 +270,10 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
       </label>
 
       <label>Created by (your name)
-        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" onChange={(e) => set('createdBy', e.target.value)} />
-        <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
+        {lockedBy
+          ? <span style={{ fontWeight: 400, color: '#667085' }}>Signed in as {lockedBy} — new cards are saved under your name.</span>
+          : <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>}
       </label>
 
       <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>

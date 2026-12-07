@@ -43,6 +43,11 @@ const GROUPS = [
   },
 ];
 
+// CEO sidebar — the full manager structure, page by page, in GTI's own
+// words. Every entry is a real GTI page with real GTI data (or a real
+// empty state where GTI keeps no such data, e.g. Quotes / Invoices /
+// Payments). Nothing here links to Inspectify, and nothing in the
+// employee sidebar links here.
 const CEO_GROUPS = [
   {
     label: 'FAVOURITES',
@@ -55,14 +60,18 @@ const CEO_GROUPS = [
   {
     label: 'ORDERS & JOBS',
     links: [
-      { href: '/cards', label: 'Cards' },
+      { href: '/ceo/orders', label: 'Orders & Jobs' },
       { href: '/inspections', label: 'Inspections' },
+      { href: '/cards', label: 'Cards' },
     ],
   },
   {
     label: 'CERTIFICATES',
     links: [
-      { href: '/certificates', label: 'Certificates & cards' },
+      { href: '/ceo/certificates', label: 'Certificates' },
+      { href: '/cards', label: 'Issue cards' },
+      { href: '/certificates', label: 'Certificate review' },
+      { href: '/ceo/stickers', label: 'Sticker stock' },
       { href: '/welder-cards', label: 'Welder cards' },
       { href: '/expired', label: 'Expired inspections' },
       { href: '/import', label: 'Import Cards data' },
@@ -71,15 +80,49 @@ const CEO_GROUPS = [
   {
     label: 'CLIENTS',
     links: [
+      { href: '/ceo/clients', label: 'Clients' },
       { href: '/companies', label: 'Companies' },
       { href: '/inspectors', label: 'Inspectors' },
     ],
   },
   {
+    label: 'BILLING',
+    links: [
+      { href: '/ceo/quotes', label: 'Quotes' },
+      { href: '/ceo/invoices', label: 'Invoices' },
+      { href: '/ceo/payments', label: 'Payments' },
+    ],
+  },
+  {
     label: 'TEAM',
     links: [
-      { href: '/ceo#team', label: 'Team & accounts' },
+      { href: '/ceo/team', label: 'Team & accounts' },
       { href: '/todos', label: 'Todo List' },
+    ],
+  },
+  {
+    label: 'REGISTERS',
+    links: [
+      { href: '/ceo/registers', label: 'Registers' },
+    ],
+  },
+  {
+    label: 'REPORTS',
+    links: [
+      { href: '/ceo/reports', label: 'Reports' },
+      { href: '/ceo#by-employee', label: 'By employee' },
+    ],
+  },
+  {
+    label: 'TOOLS',
+    links: [
+      { href: '/ceo/tools', label: 'Tools' },
+    ],
+  },
+  {
+    label: 'SETTINGS',
+    links: [
+      { href: '/ceo/settings', label: 'Settings' },
     ],
   },
   {
@@ -129,9 +172,14 @@ export default function RootLayout({ children }) {
                   {CEO_GROUPS.map((g, i) => (
                     <div key={i} className="ceo-nav-group">
                       {g.label && <div className="ceo-nav-group-label">{g.label}</div>}
-                      {g.links.map((n) => (
-                        <Link key={n.href} href={n.href} className={'ceo-nav-link' + (n.href === '/ceo' ? ' active' : '')}>{n.label}</Link>
-                      ))}
+                      {g.links.map((n) => {
+                        const active = n.href === '/ceo'
+                          ? pathname === '/ceo'
+                          : pathname === n.href || pathname.startsWith(n.href + '/');
+                        return (
+                          <Link key={n.href + n.label} href={n.href} className={'ceo-nav-link' + (active ? ' active' : '')}>{n.label}</Link>
+                        );
+                      })}
                     </div>
                   ))}
                 </nav>

@@ -25,10 +25,18 @@ function greeting() {
   return 'Good evening';
 }
 
+function dayStartMs(d) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  return x.getTime();
+}
+
 export default function CeoDashboard() {
   const [records, setRecords] = useState(null);
   const [todos, setTodos] = useState([]);
   const [period, setPeriod] = useState('month');
+  const [chartMode, setChartMode] = useState('daily');
+  const [team, setTeam] = useState(null);
   const [ask, setAsk] = useState('');
   const [loadError, setLoadError] = useState(false);
 
@@ -39,6 +47,12 @@ export default function CeoDashboard() {
   }
 
   useEffect(refresh, []);
+  useEffect(() => {
+    fetch('/api/employees', { credentials: 'same-origin' })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, ...j })).catch(() => ({ ok: false })))
+      .then((j) => setTeam(j))
+      .catch(() => setTeam({ ok: false }));
+  }, []);
 
   if (records === null) {
     return (
@@ -63,16 +77,65 @@ export default function CeoDashboard() {
   const thisMonth = records.filter((r) => (r.createdAt || '').slice(0, 7) === monthStr);
   const issuedShown = period === 'month' ? thisMonth.length : total;
 
-  const days = [];
-  for (let i = 13; i >= 0; i -= 1) {
-    const d = new Date(Date.now() - i * DAY);
-    days.push({ key: d.toLocaleDateString('en-CA'), label: d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }), n: 0 });
-  }
+  // Sticker numbers — counts only, from real records.
+  const stickerCounts = {};
   records.forEach((r) => {
-    const day = days.find((d) => d.key === (r.createdAt || '').slice(0, 10));
-    if (day) day.n += 1;
+    const s = (r.stickerNo || '').trim();
+    if (s) stickerCounts[s] = (stickerCounts[s] || 0) + 1;
   });
-  const maxDay = Math.max.apply(null, days.map((d) => d.n).concat([1]));
+  const withSticker = Object.values(stickerCounts).reduce((a, n) => a + n, 0);
+  const missingSticker = total - withSticker;
+  const duplicateStickerRecords = Object.values(stickerCounts)
+    .filter((n) => n > 1)
+    .reduce((a, n) => a + n, 0);
+
+  // Records overview chart: daily (last 14 days), weekly (last 8 weeks)
+  // or monthly (last 6 months). Every bar is a count of real records
+  // created in that bucket — no money anywhere.
+  let chartTitle = 'Records overview — last 14 days';
+  let chartBuckets = [];
+  if (chartMode === 'daily') {
+    for (let i = 13; i >= 0; i -= 1) {
+      const d = new Date(Date.now() - i * DAY);
+      chartBuckets.push({ key: d.toLocaleDateString('en-CA'), label: d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }), n: 0 });
+    }
+    records.forEach((r) => {
+      const bucket = chartBuckets.find((b) => b.key === (r.createdAt || '').slice(0, 10));
+      if (bucket) bucket.n += 1;
+    });
+  } else if (chartMode === 'weekly') {
+    chartTitle = 'Records overview — last 8 weeks';
+    for (let i = 7; i >= 0; i -= 1) {
+      const end = new Date(Date.now() - i * 7 * DAY);
+      const start = new Date(end.getTime() - 6 * DAY);
+      chartBuckets.push({
+        key: start.toLocaleDateString('en-CA'),
+        label: start.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
+        from: dayStartMs(start),
+        to: dayStartMs(end) + DAY,
+        n: 0,
+      });
+    }
+    records.forEach((r) => {
+      const t = dayStartMs(new Date((r.createdAt || '').slice(0, 10) + 'T00:00:00'));
+      const bucket = chartBuckets.find((b) => t >= b.from && t < b.to);
+      if (bucket) bucket.n += 1;
+    });
+  } else {
+    chartTitle = 'Records overview — last 6 months';
+    for (let i = 5; i >= 0; i -= 1) {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() - i);
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      chartBuckets.push({ key, label: d.toLocaleDateString('en-GB', { month: 'short' }), n: 0 });
+    }
+    records.forEach((r) => {
+      const bucket = chartBuckets.find((b) => b.key === (r.createdAt || '').slice(0, 7));
+      if (bucket) bucket.n += 1;
+    });
+  }
+  const maxBucket = Math.max.apply(null, chartBuckets.map((b) => b.n).concat([1]));
 
   const recent = [...records].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 6);
 
@@ -136,7 +199,7 @@ export default function CeoDashboard() {
             </Link>
           ))}
         </div>
-        <p className="ceo-note">No money is shown here — GTI does not keep invoices or payments in this dashboard, so every number is a count of real records.</p>
+        <p className="ceo-note">No money is shown here — GTI does not keep invoices, payments or quotes in this dashboard, so every number is a count of real records.</p>
       </div>
 
       <div className="ceo-cards">
@@ -150,12 +213,19 @@ export default function CeoDashboard() {
 
       <div className="ceo-grid2">
         <div className="ceo-panel">
-          <h2>Records overview — last 14 days</h2>
+          <div className="ceo-panel-head">
+            <h2>{chartTitle}</h2>
+            <div className="ceo-tabs" role="group" aria-label="Chart period">
+              <button type="button" className={chartMode === 'daily' ? 'on' : ''} onClick={() => setChartMode('daily')}>Daily</button>
+              <button type="button" className={chartMode === 'weekly' ? 'on' : ''} onClick={() => setChartMode('weekly')}>Weekly</button>
+              <button type="button" className={chartMode === 'monthly' ? 'on' : ''} onClick={() => setChartMode('monthly')}>Monthly</button>
+            </div>
+          </div>
           <div className="ceo-chart">
-            {days.map((d) => (
-              <div className="ceo-bar" key={d.key} title={d.label + ': ' + d.n + ' record' + (d.n === 1 ? '' : 's')}>
-                <i style={{ height: Math.max(4, (d.n / maxDay) * 100) + '%' }} />
-                <span>{d.label}</span>
+            {chartBuckets.map((b) => (
+              <div className="ceo-bar" key={b.key} title={b.label + ': ' + b.n + ' record' + (b.n === 1 ? '' : 's')}>
+                <i style={{ height: Math.max(4, (b.n / maxBucket) * 100) + '%' }} />
+                <span>{b.label}</span>
               </div>
             ))}
           </div>
@@ -170,7 +240,7 @@ export default function CeoDashboard() {
               <tbody>
                 {recent.map((r) => (
                   <tr key={r.id}>
-                    <td><Link href={ + '/records/' + r.id}>{r.name}</Link></td>
+                    <td><Link href={'/records/' + r.id}>{r.name}</Link></td>
                     <td>{r.trade}</td>
                     <td>{statusOf(r)}</td>
                   </tr>
@@ -180,6 +250,17 @@ export default function CeoDashboard() {
           )}
           <p className="ceo-note"><Link href="/cards">View all cards →</Link></p>
         </div>
+      </div>
+
+      <div className="ceo-panel" id="stickers">
+        <h2>Sticker numbers</h2>
+        <div className="ceo-attention">
+          <div className="ceo-att"><b>{withSticker}</b><span>Sticker numbers issued</span></div>
+          <div className="ceo-att"><b>{Object.keys(stickerCounts).length}</b><span>Different sticker numbers</span></div>
+          <div className="ceo-att"><b>{missingSticker}</b><span>Records missing a sticker number</span></div>
+          <div className="ceo-att"><b>{duplicateStickerRecords}</b><span>Records sharing a sticker number</span></div>
+        </div>
+        <p className="ceo-note"><Link href="/ceo/stickers">Open Sticker stock →</Link></p>
       </div>
 
       <div className="ceo-panel" id="by-employee">
@@ -200,8 +281,18 @@ export default function CeoDashboard() {
 
       <div className="ceo-panel" id="team">
         <h2>Team &amp; accounts — CEO only</h2>
-        <p className="ceo-note">No employee accounts yet. Accounts will be created later — nothing has been created here, and no one has been given a sign-in.</p>
-        <p className="ceo-note">When the time comes, the accounts are created here in the GTI dashboard (not in any other system), and each employee signs in to the employee dashboard. The employee dashboard is <Link href="/">here</Link> and this CEO dashboard is <Link href="/ceo">here</Link>.</p>
+        {team === null && <p className="ceo-note">Loading team…</p>}
+        {team && team.rulesNeeded && <p className="ceo-note">Employee logins are not set up yet — the Firestore rule for employee accounts is missing. Open Team &amp; accounts to see the exact rule to add.</p>}
+        {team && team.ok && Array.isArray(team.employees) && (
+          <p className="ceo-note">
+            {team.employees.length === 0
+              ? 'No employee accounts yet. '
+              : team.employees.filter((e) => e.active).length + ' active employee login(s), ' + team.employees.length + ' in total. '}
+            Accounts are created by the CEO here — no one can sign themselves up, and each employee sees only their own records.
+          </p>
+        )}
+        {team && !team.ok && !team.rulesNeeded && <p className="ceo-note">Could not load the team list. Open Team &amp; accounts to try again.</p>}
+        <p className="ceo-note"><Link href="/ceo/team">Open Team &amp; accounts →</Link></p>
       </div>
     </div>
   );
