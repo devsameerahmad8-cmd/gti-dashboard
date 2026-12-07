@@ -397,7 +397,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .idcard-haris-back { background: linear-gradient(115deg, rgba(190, 215, 240, .45) 0%, rgba(190, 215, 240, 0) 15%), linear-gradient(245deg, rgba(190, 215, 240, .45) 0%, rgba(190, 215, 240, 0) 15%), linear-gradient(180deg, #f2f8ff 0%, #e8f2fb 100%); }
 .ihb-top { flex-shrink: 0; margin: 0; padding: 2.65mm 4mm 0.8mm; text-align: center; font-size: 6.5pt; font-weight: 700; color: #101f55; line-height: 1.15; border-bottom: 0.2mm solid #0f5ce8; }
 .ihb-top strong { color: #0d4896; font-weight: 900; }
-.ihb-logos { flex: 0 0 13.6mm; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 3.5mm 0 3.6mm; }
+.ihb-logos { flex: 0 0 12.6mm; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 3.5mm 0 3.6mm; }
 .ihb-logo-cell { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 1mm; min-width: 0; }
 .ihb-logo-cell:nth-child(1) { width: 13.5mm; }
 .ihb-logo-cell:nth-child(2) { width: 12.5mm; }
@@ -405,25 +405,26 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ihb-logo-cell:nth-child(4) { width: 12.5mm; }
 .ihb-logo-cell:nth-child(5) { width: 19.5mm; }
 .ihb-logo-cell + .ihb-logo-cell { border-left: 0.3mm solid #9db8d6; }
-.ihb-logo-cell img { max-height: 12.5mm; max-width: 100%; width: auto; object-fit: contain; }
+.ihb-logo-cell img { max-height: 11.5mm; max-width: 100%; width: auto; object-fit: contain; }
 .ihb-logo-vision { align-self: center; margin-top: 0; }
-.ihb-logo-vision img { max-height: 11.5mm; }
+.ihb-logo-vision img { max-height: 10.5mm; }
 .ihb-logo-iadc { flex-direction: column; gap: 0.6mm; }
 .ihb-logo-cell .ihb-logo-flower { height: 5.3mm; width: auto; }
 .ihb-logo-iadc-text { font-size: 12pt; font-weight: 900; letter-spacing: .35em; color: #262626; line-height: 1; white-space: nowrap; }
 .ihb-logo-iadc-text sup { font-size: 4pt; letter-spacing: 0; }
 .cardback-logo-fallback { font-weight: 900; font-size: 7pt; color: #0a2a5e; }
-.ihb-contacts { flex: 0 0 5.5mm; display: flex; align-items: center; background: linear-gradient(180deg, #0b4078 0%, #002f65 55%, #012f69 100%); color: #fff; padding: 0.7mm 3mm 1mm; }
-.ihb-contact { flex: 1; display: flex; align-items: center; gap: 1mm; min-width: 0; font-size: 5.4pt; line-height: 1.05; }
+.ihb-contacts { flex: 0 0 6.4mm; display: flex; align-items: center; background: linear-gradient(180deg, #0e4f94 0%, #003a77 55%, #013a7d 100%); color: #fff; padding: 0.8mm 2.5mm 0.8mm; box-shadow: inset 0 0.4mm 0 #1db1fb, inset 0 -0.4mm 0 #1db1fb; } /* 2026-12-07: Sameer - company info a little more visible: bar 5.5 -> 6.4mm, brighter navy, bright-blue top/bottom edge */
+.ihb-contact { flex: 1; display: flex; align-items: center; gap: 1mm; min-width: 0; font-size: 6.0pt; line-height: 1.05; }
 .ihb-contact + .ihb-contact { border-left: 0.3mm solid rgba(255, 255, 255, .5); padding-left: 0.5mm; }
-.ihb-contact svg { width: 2.6mm; height: 2.6mm; flex-shrink: 0; stroke: #fff; fill: none; }
+.ihb-contact svg { width: 2.8mm; height: 2.8mm; flex-shrink: 0; stroke: #fff; fill: none; }
 .ihb-contact-text { display: flex; flex-direction: column; min-width: 0; }
-.ihb-contact-text span { font-size: 4.4pt; }
-.ihb-contact-text span.ihb-contact-value-phone { font-size: 4.8pt; }
+.ihb-contact-text span { font-size: 4.6pt; font-weight: 700; }
+.ihb-contact-text span.ihb-contact-value-phone { font-size: 5.0pt; }
 .ihb-contact:nth-child(1) { flex: 1.18; }
-.ihb-contact:nth-child(2) { flex: 1; }
-.ihb-contact:nth-child(3) { flex: 1.21; }
+.ihb-contact:nth-child(2) { flex: 0.89; }
+.ihb-contact:nth-child(3) { flex: 1.38; }
 .ihb-contact span { overflow-wrap: anywhere; }
+.ihb-contact strong { font-weight: 900; letter-spacing: .02em; }
 /* Statement tab: inline SVG (see StatementTab in Outputs.js). The tab is
    25.0mm wide at the top, 21.25mm at the bottom (angled sides: left
    cut 1.75mm, right cut 2.0mm, ~30-34 deg from vertical), 3.0mm tall,
