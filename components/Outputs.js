@@ -96,29 +96,31 @@ function ExaminerSignature({ rec }) {
    from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
    (not clip-path) so WeasyPrint renders it the same as a browser. --- */
 function TopWave({ uid = 'a' }) {
-  // Header wave, rebuilt 2026-12-07 (round 3) from the reference photo
-  // (image-f9c3910a.png, card 85.6 x 54 mm, scale 14.67 px/mm):
-  // the old ribbon was only a small corner triangle because the wide
-  // pale band below it was a tiny corner wedge and the white swoosh was
-  // a near-invisible horizontal stripe. In the photo the wave is a BIG
-  // layered ribbon: bright ribbon (deep #0443ca at the corner to bright
-  // #0096f0 at its lower edge) whose lower edge runs (67,0.6), (70,1.6),
-  // (74,2.5), (77,3.2), (80,4.5), (82,5.7), (84,9.1), (85.6,9.2) mm;
-  // a WIDE pale band (#9ed4f7 -> #cfe9fb) below it, from the ribbon edge
-  // down to (52.5,9.8) tip, (76,9.7), (80,10.9), (84,12.5), (85.6,12.9);
-  // a thin white swoosh stroke from the tip curving up-right to the
-  // right edge; and a dark navy corner wedge #002f65. viewBox is
+  // Header wave, re-traced 2026-12-07 from the reference photo
+  // (image-f9c3910a.png, card outer edge x=13..1266, y=16..834 in the
+  // 1280x853 photo; x-scale 14.65 px/mm, y-scale 15.17 px/mm).
+  // Bright ribbon: top edge from (66.5, 0) to the corner; lower edge
+  // (66.8,0.5), (69.3,1.3), (71.9,2.1), (74.7,2.9), (78.0,3.7),
+  // (80.2,4.5), (82.2,5.7), (83.4,6.5), (84.4,7.2), (84.8,7.7),
+  // right edge at 8.0mm. Gradient deep #045fd1 at the corner to bright
+  // #0196f2 at the lower edge (sampled from the photo).
+  // Pale band: blunt left end at x=68.6mm, y 4.5-7.1mm; top edge
+  // (73,5.0), (77.6,5.5), (81,5.5), (83.8,7.2), right edge 8.0mm;
+  // bottom edge (71.2,10.2), (72.5,11.5), (73.4,12.5), right edge
+  // 12.9mm. Gradient LIGHT at the tip #d9eafe to DEEP at the right
+  // edge #9ed4f7. Navy corner wedge #002f65, 2.8mm deep at the right
+  // edge. White swoosh follows the pale band's top edge. viewBox is
   // 0 0 396 132, positioned left:46mm width:39.6mm, so 1 unit = 0.1mm
   // and svg x = (card_x - 46) * 10, svg y = card_y * 10. Gradient IDs
   // stay unique per copy via uid (screen -a, print -p) — the Chrome
   // print bug from the last fix must NOT come back.
   return (<svg className="ih-topwave" viewBox="0 0 396 132" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="210" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
-          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="65" y1="98" x2="396" y2="129"><stop offset="0" stopColor="#9ed4f7" /><stop offset="1" stopColor="#cfe9fb" /></linearGradient></defs>
-          <path d="M65,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,92 L380,84 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q120,45 65,98 Z" fill={'url(#ihBand-' + uid + ')'} />
-          <path d="M210,0 L396,0 L396,92 L380,84 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Z" fill={'url(#ihTopWave-' + uid + ')'} />
-          <path d="M330,0 L396,0 L396,45 C375,25 355,10 330,0 Z" fill="#002f65" opacity=".95" />
-          <path d="M65,102 C200,95 320,76 396,64" fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" opacity=".9" />
+          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="205" y2="80"><stop offset="0" stopColor="#045fd1" /><stop offset="1" stopColor="#0196f2" /></linearGradient>
+          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="226" y1="59" x2="396" y2="95"><stop offset="0" stopColor="#d9eafe" /><stop offset="1" stopColor="#9ed4f7" /></linearGradient></defs>
+          <path d="M226,45 L270,50 L316,55 L350,55 L378,72 L396,80 L396,129 L340,128 L274,125 L265,115 L252,102 L226,71 Z" fill={'url(#ihBand-' + uid + ')'} />
+          <path d="M205,0 L396,0 L396,80 L388,77 L384,72 L374,65 L362,57 L342,45 L320,37 L287,29 L259,21 L233,13 L208,5 Z" fill={'url(#ihTopWave-' + uid + ')'} />
+          <path d="M330,0 L396,0 L396,28 C382,16 358,5 330,0 Z" fill="#002f65" opacity=".95" />
+          <path d="M230,50 C280,56 340,60 396,82" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity=".9" />
         </svg>
   );
 }
@@ -126,9 +128,9 @@ function TopWave({ uid = 'a' }) {
 function TradeBannerSvg({ uid = 'a' }) {
   return (<svg className="ih-trade-svg" viewBox="0 0 856 42" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={'ihBannerGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="856" y2="0"><stop offset="0" stopColor="#00489e" /><stop offset=".5" stopColor="#03417b" /><stop offset="1" stopColor="#0157b4" /></linearGradient></defs>
-          <path d="M0,0 L95,0 L55,42 L0,42 Z" fill="#0ea9fb" />
-          <path d="M95,0 L761,0 L818,42 L55,42 Z" fill={'url(#ihBannerGrad-' + uid + ')'} />
-          <path d="M761,0 L856,0 L856,42 L818,42 Z" fill="#0ea9fb" />
+          <path d="M0,0 L149,0 L82,42 L0,42 Z" fill="#1db1fb" />
+          <path d="M149,0 L791,0 L752,42 L82,42 Z" fill={'url(#ihBannerGrad-' + uid + ')'} />
+          <path d="M791,0 L856,0 L856,42 L752,42 Z" fill="#1db1fb" />
         </svg>
   );
 }

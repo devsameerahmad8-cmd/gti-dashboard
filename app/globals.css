@@ -333,7 +333,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-topwave { position: absolute; left: 46mm; top: 0; width: 39.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
-.ih-body { position: relative; flex: 0 0 19.3mm; flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
+.ih-body { position: relative; flex: 0 0 19.2mm; /* 2026-12-07: was 19.3mm; banner top sat ~0.1mm low vs the reference (44.96mm) */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
 .ih-watermark { position: absolute; left: 55.25mm; top: 10.6mm; width: 13.1mm; height: 13.7mm; transform: translate(-50%, -50%); opacity: .22; z-index: 0; pointer-events: none; }
 .ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.5mm solid #0f5ce8; padding: 2.3mm 0 0 1.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.1mm; }
 .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
@@ -372,11 +372,12 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-examiner-label { width: 25mm; font-size: 7.0pt; font-weight: 800; color: #080808; line-height: 1.0; white-space: normal; } /* 2026-12-07: explicit 25mm width (same as the examiner column) so long examiner names wrap inside the column in every renderer — width:100% did not work: WeasyPrint sized the flex item to max-content and the label ran off the card */
 .ih-examiner-label span { color: #132860; }
 
-/* Front trade banner (measured: 4.2mm tall) + bottom wave strip (4.7mm).
-   Banner: navy #00489e -> #03417b -> #0157b4 with bright #0ea9fb
+/* Front trade banner (measured: 4.3mm tall) + bottom wave strip (4.7mm).
+   Banner: navy #00489e -> #03417b -> #0157b4 with bright #1db1fb
    diagonal-cut wedges at both ends (SVG, so the cut angle is exact).
+   2026-12-07: wedges re-measured from the photo — left wedge top 14.9mm / bottom 8.2mm, right wedge top 79.1mm / bottom 75.2mm (old SVG had the right wedge slanting the wrong way); text letter-spacing .06em -> .075em: rendered RIGGER LEVEL II is 31.97mm wide, cap 2.50mm (ref 32.2mm / 2.57mm); .06em rendered 31.18mm and .03em only 29.72mm — measured in Chromium, not estimated.
    Wave: traced per column from the photos; front and back differ. */
-.ih-trade { flex: 0 0 4.2mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .06em; overflow: hidden; }
+.ih-trade { flex: 0 0 4.3mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .075em; overflow: hidden; }
 .ih-trade-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ih-trade-text { position: relative; z-index: 1; }
 .ih-wave { flex: 0 0 3.4mm; flex-shrink: 0; display: block; width: 100%; height: 3.4mm; margin-top: auto; }
