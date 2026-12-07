@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadRecords, fmtDate, verificationCode, isExpired } from '../../../lib/store';
-import { VerificationCertificate } from '../../../components/VerificationCertificate';
+import { VerificationCertificate, printVerificationResult } from '../../../components/VerificationCertificate';
 
 export default function VerifyPage({ params }) {
   const router = useRouter();
@@ -42,7 +42,7 @@ export default function VerifyPage({ params }) {
         <div>
           {isExpired(rec) && <p><strong>Note: this certificate has expired</strong> (expiry {fmtDate(rec.expiryDate)}).</p>}
           <VerificationCertificate record={rec} />
-          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => window.print()}>Print</button></p>
+          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => printVerificationResult()}>Print</button></p>
         </div>
       )}
     </div>

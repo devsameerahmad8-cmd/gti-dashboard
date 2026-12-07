@@ -67,6 +67,58 @@ function Corner({ flip }) {
   );
 }
 
+// Print ONLY the verification result card (never the whole page).
+// Copies the result into a hidden same-origin iframe that contains just
+// the card plus the page's stylesheets, then prints that document.
+// This avoids the page furniture and the offset/blank-page problems of
+// hiding the page with print CSS.
+export function printVerificationResult() {
+  if (typeof document === 'undefined') return;
+  const node = document.querySelector('.verification-print-area');
+  if (!node) {
+    window.print();
+    return;
+  }
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('aria-hidden', 'true');
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  document.body.appendChild(iframe);
+  const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+  if (!doc) {
+    iframe.remove();
+    window.print();
+    return;
+  }
+  const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
+    .map((el) => el.outerHTML)
+    .join('\n');
+  doc.open();
+  doc.write(
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Verification Result</title>' +
+      styles +
+      '<style>@page{size:A4;margin:12mm}body{margin:0;background:#fff}' +
+      '.verification-print-area{position:static !important;max-width:170mm !important;margin:0 auto !important;box-shadow:none !important}' +
+      '.verification-print-area *{visibility:visible !important}</style>' +
+      '</head><body>' +
+      node.outerHTML +
+      '</body></html>',
+  );
+  doc.close();
+  const win = iframe.contentWindow;
+  if (!win) {
+    iframe.remove();
+    window.print();
+    return;
+  }
+  win.focus();
+  // Images are same-origin/data URLs and already cached from the parent
+  // page, so a short pause is enough for them to paint in the iframe.
+  setTimeout(() => {
+    win.print();
+    setTimeout(() => iframe.remove(), 3000);
+  }, 400);
+}
+
 export function VerificationCertificate({ record: rec }) {
   const welder = isWelder(rec);
   const status = statusOf(rec);
