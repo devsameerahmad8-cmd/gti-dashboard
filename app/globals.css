@@ -323,7 +323,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.05mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
+.ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; min-height: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.05mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
 .ih-shield { height: 13.15mm; width: 11.7mm; flex-shrink: 0; position: relative; z-index: 1; margin-top: -0.3mm; margin-right: 1.28mm; } /* 2026-12-07: ref shield ink 11.14 x 12.64mm at x 5.67..16.81, y 0.48..13.12; see dashboard.css note in gulftechnicalinsp. */
 .ih-head-div { width: 0.25mm; height: 8.0mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.95mm; margin-right: 0.95mm; } /* 2026-12-07: ref divider spans y 3.28..11.27mm; title glyph at 19.68mm. */
 .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 3.8mm; } /* 2026-12-07: title top was 0.2mm low in Chrome. */
@@ -333,7 +333,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-topwave { position: absolute; left: 46mm; top: 0; width: 39.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
-.ih-body { position: relative; flex: 0 0 19.8mm; /* 2026-12-07: was 19.2mm; banner top was 0.67mm low vs ref (45.76 vs 45.09mm); expiry row moves up with the banner. */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
+.ih-body { position: relative; flex: 0 0 19.8mm; min-height: 0; /* 2026-12-07: was 19.2mm; banner top was 0.67mm low vs ref (45.76 vs 45.09mm); expiry row moves up with the banner. */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
 .ih-watermark { position: absolute; left: 55.25mm; top: 10.6mm; width: 13.1mm; height: 13.7mm; transform: translate(-50%, -50%); opacity: .22; z-index: 0; pointer-events: none; }
 .ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.5mm solid #0f5ce8; padding: 2.3mm 0 0 1.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.1mm; }
 .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
@@ -354,20 +354,21 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-photo img, .ih-photo svg { width: 100%; height: 100%; object-fit: cover; }
 
 /* Front bottom row: QR left, certificate dates middle, examiner right. */
-.ih-bottom { flex: 0 0 11.4mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; }
+.ih-bottom { flex: 0 0 11.4mm; flex-shrink: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; }
 .ih-qr { flex-shrink: 0; border: 0.3mm solid #0a63d0; border-radius: 1.2mm; background: #fff; overflow: hidden; }
 .ih-qr-wrap { position: relative; width: 11.3mm; height: 10.6mm; }
 .ih-qr-wrap > img { width: 100%; height: 100%; object-fit: fill; }
 .ih-qr-missing { display: flex; align-items: center; justify-content: center; font-size: 6pt; color: #666; background: #eee; width: 100%; height: 100%; }
 .ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.4mm; height: 4.4mm; background: #fff; border-radius: 0.8mm; display: flex; align-items: center; justify-content: center; }
 .ih-qr-centre img { width: 3.8mm; height: auto; }
+.ih-cert .ih-field, .ih-cert .ih-label, .ih-cert .ih-value { line-height: 1.1; }
 .ih-cert { flex: 1 1 auto; min-width: 30.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.85mm; align-self: stretch; padding-top: 1.3mm; } /* 2026-12-07: cert no./dates must never truncate — column guaranteed 30.5mm (label 15.1 + gap 1.5 + value 13.6) */
 .ih-cert .ih-label { font-size: 6pt; }
 .ih-cert .ih-value { font-size: 6.6pt; overflow: visible; text-overflow: clip; }
 .ih-cert .ih-value.ih-value-date { font-size: 7.2pt; }
 .ih-value-date { color: #1c46a2; }
-.ih-examiner { flex: 0 0 25mm; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.2mm; padding-top: 1.5mm; } /* 2026-12-07: was expanding to 35.1mm (nowrap long examiner name) and squeezing the cert column; now clamped, long names wrap */
-.ih-examiner-signature { width: 20mm; height: auto; max-height: 5.0mm; object-fit: contain; } /* 2026-12-07: ref signature ink is 4.8mm tall; 7mm rendered it oversize */
+.ih-examiner { flex: 0 0 25mm; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.2mm; padding-top: 1.2mm; } /* 2026-12-07: was expanding to 35.1mm (nowrap long examiner name) and squeezing the cert column; now clamped, long names wrap */
+.ih-examiner-signature { width: 20mm; height: auto; max-height: 4.8mm; object-fit: contain; } /* 2026-12-07: ref signature ink is 4.8mm tall; 7mm rendered it oversize */
 .ih-examiner-script { font-family: Georgia, serif; font-style: italic; font-size: 7pt; color: #0f2440; line-height: 1.1; }
 .ih-examiner-label { width: 25mm; font-size: 7.0pt; font-weight: 800; color: #080808; line-height: 1.0; white-space: normal; } /* 2026-12-07: explicit 25mm width (same as the examiner column) so long examiner names wrap inside the column in every renderer — width:100% did not work: WeasyPrint sized the flex item to max-content and the label ran off the card */
 .ih-examiner-label span { color: #132860; }
@@ -379,6 +380,14 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
    Wave: traced per column from the photos; front and back differ. */
 .ih-trade { flex: 0 0 4.3mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .075em; overflow: hidden; }
 .ih-trade-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 2026-12-07: banner + bottom wave PINNED to the card bottom (front only).
+   The bottom row used to grow when the examiner name wrapped (cert rows
+   inherited line-height normal, ~13.5mm in an 11.4mm row), pushing the
+   banner to ~49mm and squashing the wave to a sliver in Chrome print.
+   Absolute positions can never move, whatever the examiner name does. */
+.idcard-haris-front .ih-trade { position: absolute; left: 0; right: 0; top: 44.74mm; height: 4.3mm; flex: none; margin: 0; }
+.idcard-haris-front .ih-wave { position: absolute; left: 0; right: 0; top: 49.04mm; height: 3.4mm; flex: none; margin: 0; }
+
 .ih-trade-text { position: relative; z-index: 1; }
 .ih-wave { flex: 0 0 3.4mm; flex-shrink: 0; display: block; width: 100%; height: 3.4mm; margin-top: auto; }
 .dash-scope .ih-wave-back, .ih-wave-back { flex-basis: 5.5mm; height: 5.5mm; }

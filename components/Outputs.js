@@ -161,7 +161,7 @@ function BottomWave({ back }) {
 export function CardView({ rec, uid = 'a' }) {
   const trade = (rec.trade || '').toUpperCase();
   return (
-    <div className="idcard-haris">
+    <div className="idcard-haris idcard-haris-front">
       <div className="ih-head">
         <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" className="ih-shield" />
         <div className="ih-head-div" />
