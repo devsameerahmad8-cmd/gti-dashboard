@@ -103,7 +103,7 @@ function TopWave({ uid = 'a' }) {
   // a near-invisible horizontal stripe. In the photo the wave is a BIG
   // layered ribbon: bright ribbon (deep #0443ca at the corner to bright
   // #0096f0 at its lower edge) whose lower edge runs (67,0.6), (70,1.6),
-  // (74,2.5), (77,3.2), (80,4.5), (82,5.7), (84,7.1), (85.6,8.5) mm;
+  // (74,2.5), (77,3.2), (80,4.5), (82,5.7), (84,9.1), (85.6,9.2) mm;
   // a WIDE pale band (#9ed4f7 -> #cfe9fb) below it, from the ribbon edge
   // down to (52.5,9.8) tip, (76,9.7), (80,10.9), (84,12.5), (85.6,12.9);
   // a thin white swoosh stroke from the tip curving up-right to the
@@ -115,8 +115,8 @@ function TopWave({ uid = 'a' }) {
   return (<svg className="ih-topwave" viewBox="0 0 396 132" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="210" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
           <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="65" y1="98" x2="396" y2="129"><stop offset="0" stopColor="#9ed4f7" /><stop offset="1" stopColor="#cfe9fb" /></linearGradient></defs>
-          <path d="M65,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q120,45 65,98 Z" fill={'url(#ihBand-' + uid + ')'} />
-          <path d="M210,0 L396,0 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Z" fill={'url(#ihTopWave-' + uid + ')'} />
+          <path d="M65,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,92 L380,84 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q120,45 65,98 Z" fill={'url(#ihBand-' + uid + ')'} />
+          <path d="M210,0 L396,0 L396,92 L380,84 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Z" fill={'url(#ihTopWave-' + uid + ')'} />
           <path d="M330,0 L396,0 L396,45 C375,25 355,10 330,0 Z" fill="#002f65" opacity=".95" />
           <path d="M65,102 C200,95 320,76 396,64" fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" opacity=".9" />
         </svg>
