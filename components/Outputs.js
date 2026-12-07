@@ -114,11 +114,11 @@ function TopWave({ uid = 'a' }) {
   // print bug from the last fix must NOT come back.
   return (<svg className="ih-topwave" viewBox="0 0 396 132" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="210" y2="85"><stop offset="0" stopColor="#0443ca" /><stop offset="1" stopColor="#0096f0" /></linearGradient>
-          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="165" y1="98" x2="396" y2="129"><stop offset="0" stopColor="#9ed4f7" /><stop offset="1" stopColor="#cfe9fb" /></linearGradient></defs>
-          <path d="M165,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q175,45 165,98 Z" fill={'url(#ihBand-' + uid + ')'} />
+          <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="65" y1="98" x2="396" y2="129"><stop offset="0" stopColor="#9ed4f7" /><stop offset="1" stopColor="#cfe9fb" /></linearGradient></defs>
+          <path d="M65,98 L240,92 L300,97 L340,109 L360,113 L380,125 L396,129 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Q120,45 65,98 Z" fill={'url(#ihBand-' + uid + ')'} />
           <path d="M210,0 L396,0 L396,85 L380,71 L360,57 L340,45 L310,32 L280,25 L240,16 L210,6 Z" fill={'url(#ihTopWave-' + uid + ')'} />
           <path d="M330,0 L396,0 L396,45 C375,25 355,10 330,0 Z" fill="#002f65" opacity=".95" />
-          <path d="M165,102 C240,92 320,76 396,64" fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" opacity=".9" />
+          <path d="M65,102 C200,95 320,76 396,64" fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" opacity=".9" />
         </svg>
   );
 }
@@ -155,7 +155,7 @@ export function CardView({ rec, uid = 'a' }) {
         <TopWave uid={uid} />
       </div>
       <div className="ih-body">
-        <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" className="ih-watermark" />
+        <img src="/card-logos/gti-shield-ref.png" alt="" aria-hidden="true" className="ih-watermark" />
         <div className="ih-fields">
           <div className="ih-field"><span className="ih-label">Name:</span><span className="ih-value ih-value-name">{rec.name}</span></div>
           <div className="ih-field"><span className="ih-label">Iqama / Passport / ID No.:</span><span className="ih-value">{rec.iqama}</span></div>
@@ -283,10 +283,10 @@ export function CardBackView({ rec, uid = 'a' }) {
             backgrounds unless print-color-adjust is honoured. An SVG
             <rect> fill is painted as a graphic, like the Statement tab
             and the wave/banner SVGs, so it survives print even with
-            "background graphics" off. Solid #d8eaf8, measured from the
-            reference photo; the CSS gradient stays on top for the
-            screen look. Text/pill sit above it (z-index 1). */}
-        <svg className="ihb-statement-bg" viewBox="0 0 827 141" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="827" height="141" rx="20" fill="#d8eaf8" /></svg>
+            "background graphics" off. Radial gradient (light centre #eef5fd, deeper edges #d3e9f8),
+            measured from the reference photo; the CSS gradient stays
+            on top for the screen look. Text/pill sit above it (z-index 1). */}
+        <svg className="ihb-statement-bg" viewBox="0 0 827 141" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id={'ihbStmtBg-' + uid} cx="50%" cy="45%" r="75%"><stop offset="0%" stopColor="#eef5fd" /><stop offset="55%" stopColor="#e3f0f9" /><stop offset="100%" stopColor="#d3e9f8" /></radialGradient></defs><rect x="0" y="0" width="827" height="141" rx="20" fill={'url(#ihbStmtBg-' + uid + ')'} /></svg>
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
         <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>
