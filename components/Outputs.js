@@ -218,24 +218,37 @@ function ContactIcon({ kind }) {
  */
 
 function StatementTab({ uid = 'a' }) {
-  // Inline SVG (not clip-path): WeasyPrint 70 ignores clip-path, so a CSS
-  // tab would render as a rectangle in the PDF. The SVG keeps the angled
-  // sides in the browser AND in print. Gradient uses userSpaceOnUse (see
-  // the wave comment above).
-  // Cut measured from the back photo 2026-12-06: top 25.0mm wide, bottom
-  // 21.25mm, 3.0mm tall; left cut 1.75mm, right cut 2.0mm (both slant
-  // inward going down, ~30-34 deg from vertical). "Statement" measured
-  // from the back photo 2026-12-07: word 13.1mm wide, cap ~1.3-1.7mm,
-  // centred; SVG fontSize 25 (2.5mm em), letterSpacing 1 -> ~12.9mm wide,
-  // matching the reference photo (word 13.1mm wide, cap ~1.8mm).
+  // 3D ribbon tab, measured from the reference back photo 2026-12-07:
+  // 25.0mm wide x 3.05mm tall; top edge widest, both ends slant inward
+  // going down (~31 deg from vertical, left cut 1.75mm, right cut 2.0mm),
+  // corners softly rounded (~0.4mm). Gradient is 3D, not flat: bright
+  // cyan #00c0f7 on the left deepening to #0447d3 on the right, with a
+  // glossy white highlight across the top and a darker deep-blue bottom
+  // edge, plus a soft drop shadow below. Text is white bold with a
+  // faint dark-blue shadow, giving the raised 3D feel. Inline SVG (not
+  // clip-path): WeasyPrint 70 ignores clip-path, so the SVG keeps the
+  // angled sides in the browser AND in print. Gradients use
+  // userSpaceOnUse (see the wave comment above).
+  const tabPath = 'M 5,0 L 245,0 Q 250,0 248.8,4 L 233.5,26 Q 232,30 228,30 L 21.5,30 Q 17.5,30 16.2,26 L 1.2,4 Q 0,0 5,0 Z';
   return (<svg className="ihb-statement-tab" viewBox="0 0 250 30" aria-hidden="true">
-          <defs><linearGradient id={'ihbTabGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#02b7f8" /><stop offset="1" stopColor="#0154ca" /></linearGradient></defs>
-          <polygon points="0,0 250,0 230,30 17.5,30" fill={'url(#ihbTabGrad-' + uid + ')'} />
+          <defs>
+            <linearGradient id={'ihbTabGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="0"><stop offset="0" stopColor="#00c0f7" /><stop offset="0.35" stopColor="#0089ec" /><stop offset="0.62" stopColor="#0067dd" /><stop offset="0.85" stopColor="#0053d8" /><stop offset="1" stopColor="#0447d3" /></linearGradient>
+            <linearGradient id={'ihbTabGloss-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="30"><stop offset="0" stopColor="#ffffff" stopOpacity="0.55" /><stop offset="0.22" stopColor="#ffffff" stopOpacity="0.18" /><stop offset="0.45" stopColor="#ffffff" stopOpacity="0.02" /><stop offset="0.7" stopColor="#001a4d" stopOpacity="0" /><stop offset="1" stopColor="#001a4d" stopOpacity="0.32" /></linearGradient>
+            <clipPath id={'ihbTabClip-' + uid}><path d={tabPath} /></clipPath>
+            <filter id={'ihbTabBlur-' + uid} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5" /></filter>
+          </defs>
+          <g transform="translate(0.6,1.6)" filter={'url(#ihbTabBlur-' + uid + ')'}><path d={tabPath} fill="#001133" opacity="0.2" /></g>
+          <path d={tabPath} fill={'url(#ihbTabGrad-' + uid + ')'} />
+          <g clipPath={'url(#ihbTabClip-' + uid + ')'}>
+            <path d={tabPath} fill={'url(#ihbTabGloss-' + uid + ')'} />
+            <rect x="0" y="0" width="250" height="2.5" fill="#ffffff" opacity="0.45" />
+            <rect x="0" y="27.5" width="250" height="2.5" fill="#002a6e" opacity="0.25" />
+          </g>
+          <text x="125" y="25.4" textAnchor="middle" fill="#002f6e" opacity="0.45" fontSize="25" fontWeight="900" letterSpacing="1" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
           <text x="125" y="24" textAnchor="middle" fill="#ffffff" fontSize="25" fontWeight="900" letterSpacing="1" fontFamily="Arial, Helvetica, sans-serif">Statement</text>
         </svg>
   );
 }
-
 /**
  * Back of the GTI card — the design from the photo Sameer sent:
  * training line on top, LEEA / IAS / IAF / IADC / Vision 2030 logos,
