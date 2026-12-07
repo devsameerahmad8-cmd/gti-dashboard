@@ -6,14 +6,14 @@ import { fmtDate, isWelder, verificationCode, verificationUrl } from '../lib/sto
 // certificate-style validation result Sameer sent: a thin dark frame with
 // teal/dark corner accents, GTI logo centred at the top, photo, underlined
 // name, trade, certification number and expiry, two signatures at the
-// bottom (General Manager left, Cluster Director right) with the QR in
-// the centre and the accreditation logos below it, plus a faint repeated
+// bottom with the QR in the centre and the accreditation logos below it, plus a faint repeated
 // GTI shield watermark across the background behind all content.
 //
 // GTI branding only — GTI shield and GTI contacts throughout. It is NOT
 // a copy of Inspectify's validation card: no Inspectify name, logo or
-// watermark anywhere. Sticker No. and the GTI contact number (+966 50 962
-// 4697) stay visible in the result, as Sameer asked.
+// watermark anywhere. The sticker number is a lookup key only and is
+// NEVER shown in the result; the GTI contact number (+966 50 962 4697)
+// stays visible in the result, as Sameer asked.
 // Same display as the main site's /verification page, written with
 // inline styles because this repo uses plain CSS, not Tailwind.
 function dashDate(iso) {
@@ -113,7 +113,7 @@ export function VerificationCertificate({ record: rec }) {
         <p style={{ margin: '4px 0 0', fontSize: 18, fontWeight: 800, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--navy)' }}>{tradeLine}</p>
         <p style={{ margin: '16px 0 0', fontSize: 14, color: 'var(--muted)' }}>Certification number <strong style={{ color: 'var(--navy)' }}>{rec.certNo || code}</strong></p>
         <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--muted)' }}>will be expired on <strong style={{ color: status === 'Expired' ? '#b42318' : 'var(--navy)' }}>{dashDate(rec.expiryDate)}</strong>.</p>
-        <p style={{ margin: '8px 0 0', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>Sticker No. <strong style={{ color: 'var(--navy)' }}>{rec.stickerNo || '—'}</strong>&nbsp;•&nbsp; GTI Contact <strong style={{ color: 'var(--navy)' }}>+966 50 962 4697</strong></p>
+        <p style={{ margin: '8px 0 0', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>GTI Contact <strong style={{ color: 'var(--navy)' }}>+966 50 962 4697</strong></p>
         {welder ? (
           <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--muted)' }}>Welding Process: <strong style={{ color: 'var(--navy)' }}>{rec.weldingProcess || '—'}</strong>&nbsp;•&nbsp; WPS No.: <strong style={{ color: 'var(--navy)' }}>{rec.wpsNo || '—'}</strong></p>
         ) : null}
@@ -121,8 +121,7 @@ export function VerificationCertificate({ record: rec }) {
           <p style={{ maxWidth: 480, margin: '12px auto 0', border: '1px solid #f5c66b', background: '#fffbeb', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>This certificate has passed its expiry date. Contact the duty desk to check its current status.</p>
         ) : null}
 
-        {/* One signature only — the record's examiner. No second
-            General Manager / Cluster Director signature alongside it. */}
+        {/* One signature only — the record's examiner (Cluster Director). */}
         <div style={{ maxWidth: 560, margin: '28px auto 0', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, borderTop: '1px solid var(--border)', paddingTop: 20 }}>
           <div style={{ textAlign: 'left' }}>
             {sigSrc ? (
@@ -132,7 +131,7 @@ export function VerificationCertificate({ record: rec }) {
             )}
             <div style={{ borderTop: '1px solid var(--border)', paddingTop: 4, marginTop: 4 }}>
               <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
-              <div style={{ fontSize: 11, color: 'var(--muted)' }}>Examiner</div>
+              <div style={{ fontSize: 11, color: 'var(--muted)' }}>Cluster Director</div>
             </div>
           </div>
           <div style={{ flexShrink: 0, textAlign: 'center' }}>
