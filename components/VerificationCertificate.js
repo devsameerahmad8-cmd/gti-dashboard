@@ -51,17 +51,21 @@ export function VerificationCertificate({ record: rec }) {
         ['WPS No.', rec.wpsNo || '—'],
         ['Electrode Class', rec.electrodeClass || '—'],
         ['Reference ID', rec.referenceId || '—'],
+        ['Sticker No.', rec.stickerNo || '—'],
         ['Date of Issue', fmtDate(rec.issueDate)],
         ['Expiry Date', fmtDate(rec.expiryDate)],
+        ['GTI Contact Number', '+966 50 962 4697'],
       ]
     : [
         ['Company', rec.company],
         ['ID / Iqama No.', rec.iqama],
         ['Employee No.', rec.employeeNo || '—'],
         ['Reference ID', rec.referenceId || '—'],
+        ['Sticker No.', rec.stickerNo || '—'],
         ['Date of Issue', fmtDate(rec.issueDate)],
         ['Expiry Date', fmtDate(rec.expiryDate)],
         ['Examiner', rec.examiner || '—'],
+        ['GTI Contact Number', '+966 50 962 4697'],
       ];
 
   return (
