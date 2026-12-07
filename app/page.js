@@ -113,7 +113,7 @@ export default function Dashboard() {
   const gaugeFill = (validPct / 100) * arcLen;
 
   return (
-    <div>
+    <div className="dash-home">
       <div className="tiles-topbar">
         <div>
           <h1>Dashboard</h1>
@@ -191,7 +191,7 @@ export default function Dashboard() {
         </div>
         {periodRows.length === 0 && <p>No records yet.</p>}
         {periodRows.length > 0 && (
-          <table className="list">
+          <table className="list result-table">
             <thead>
               <tr><th>Employee</th><th>Cards created</th><th>Certificates created</th></tr>
             </thead>
