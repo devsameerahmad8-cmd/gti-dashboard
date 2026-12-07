@@ -440,6 +440,13 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .card-print .idcard-haris-back { page-break-before: always; break-before: page; page-break-after: auto; break-after: auto; }
 @media print {
   .card-print .idcard-haris { box-shadow: none; page-break-inside: avoid; break-inside: avoid; }
+  /* 2026-12-07 print-parity fix: the card is 85.6 x 54mm PLUS a 0.35mm
+     border (content-box), i.e. 86.3 x 54.7mm on a 54mm page — Chrome
+     fragments it and the bottom wave <img> falls off page 1, so the
+     print looks thin/plain with no wave (screen is fine). In print
+     only, border-box makes the card exactly 85.6 x 54mm incl. border
+     so it fits one page and the wave prints. Screen look unchanged. */
+  .idcard-haris { box-sizing: border-box; }
   /* Force ALL Haris card colours in print: without this, Chrome/Safari
      may drop the statement box fill and other pale backgrounds. */
   .card-print .idcard-haris, .card-print .idcard-haris * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
