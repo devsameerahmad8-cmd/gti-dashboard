@@ -41,12 +41,6 @@ const GROUPS = [
       { href: '/welder/new', label: 'New Welder Entry' },
     ],
   },
-  {
-    label: 'CEO',
-    links: [
-      { href: '/ceo', label: 'CEO Dashboard' },
-    ],
-  },
 ];
 
 const CEO_GROUPS = [

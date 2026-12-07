@@ -28,6 +28,7 @@ export default function Dashboard() {
   const [records, setRecords] = useState(null);
   const [todos, setTodos] = useState([]);
   const [loadError, setLoadError] = useState(false);
+  const [period, setPeriod] = useState('month');
 
   useEffect(() => {
     Promise.all([loadRecords(), loadTodos().catch(() => [])])
@@ -53,16 +54,7 @@ export default function Dashboard() {
 
   const inspectors = [...new Set(records.map((r) => (r.examiner || '').trim()).filter(Boolean))];
   const companies = [...new Set(records.map((r) => (r.company || '').trim()).filter(Boolean))];
-  const hasCertificatePdf = records.some((r) => r.certificatePdf && (r.certificatePdf.name || r.certificatePdf.dataUrl));
 
-  const checklist = [
-    { label: 'Create your first card', done: total > 0, href: '/cards' },
-    { label: 'Add an inspector', done: inspectors.length > 0, href: '/inspectors' },
-    { label: 'Add a company', done: companies.length > 0, href: '/companies' },
-    { label: 'Upload a certificate', done: hasCertificatePdf, href: '/certificates' },
-  ];
-  const doneSteps = checklist.filter((c) => c.done).length;
-  const setupPct = Math.round((doneSteps / checklist.length) * 100);
 
   const cityTiles = [
     { name: 'Jeddah', slug: 'jeddah', cls: 'tile-grey' },
@@ -76,21 +68,41 @@ export default function Dashboard() {
   const cityCount = (name) => records.filter((r) => normCity(r.city) === normCity(name)).length;
   const certsUploaded = records.filter(hasCertificate).length;
 
-  // Per-employee result: cards and certificates created today / this month.
+  // One-click result: Today / This week / This month, Asia/Karachi.
   // Cards = records saved. Certificates = records with a certificate file.
-  const todayStr = new Date().toLocaleDateString('en-CA');
+  const karachiDate = (iso) => {
+    if (!iso) return '';
+    try { return new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' }); }
+    catch { return (iso || '').slice(0, 10); }
+  };
+  const todayStr = karachiDate(new Date().toISOString());
+  const todayDate = new Date(todayStr + 'T00:00:00Z');
+  const dow = todayDate.getUTCDay(); // 0 Sun … 6 Sat
+  const weekStart = new Date(todayDate.getTime() - (((dow + 6) % 7) * DAY));
+  const weekStartStr = weekStart.toISOString().slice(0, 10);
+  const weekEnd = new Date(weekStart.getTime() + 6 * DAY);
+  const weekEndStr = weekEnd.toISOString().slice(0, 10);
   const monthStr = todayStr.slice(0, 7);
   const byPerson = {};
   records.forEach((r) => {
     const who = (r.createdBy || '').trim() || 'Not named';
-    const created = (r.createdAt || '').slice(0, 10);
-    const createdMonth = (r.createdAt || '').slice(0, 7);
+    const created = karachiDate(r.createdAt);
     const cert = hasCertificate(r);
-    if (!byPerson[who]) byPerson[who] = { name: who, todayCards: 0, todayCerts: 0, monthCards: 0, monthCerts: 0 };
-    if (created === todayStr) { byPerson[who].todayCards += 1; if (cert) byPerson[who].todayCerts += 1; }
-    if (createdMonth === monthStr) { byPerson[who].monthCards += 1; if (cert) byPerson[who].monthCerts += 1; }
+    if (!byPerson[who]) byPerson[who] = { name: who, today: { cards: 0, certs: 0 }, week: { cards: 0, certs: 0 }, month: { cards: 0, certs: 0 } };
+    const p = byPerson[who];
+    if (created === todayStr) { p.today.cards += 1; if (cert) p.today.certs += 1; }
+    if (created >= weekStartStr && created <= weekEndStr) { p.week.cards += 1; if (cert) p.week.certs += 1; }
+    if (created.slice(0, 7) === monthStr) { p.month.cards += 1; if (cert) p.month.certs += 1; }
   });
-  const people = Object.values(byPerson).sort((a, b) => (b.monthCards - a.monthCards) || a.name.localeCompare(b.name));
+  const periodRows = Object.values(byPerson)
+    .map((pp) => ({ name: pp.name, cards: pp[period].cards, certs: pp[period].certs }))
+    .sort((a, b) => (b.cards - a.cards) || a.name.localeCompare(b.name));
+  const periodTotals = periodRows.reduce((t, r) => ({ cards: t.cards + r.cards, certs: t.certs + r.certs }), { cards: 0, certs: 0 });
+  const periodLabel = period === 'today'
+    ? new Date(todayStr + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : period === 'week'
+      ? 'Monday ' + fmtDate(weekStartStr) + ' \u2013 Sunday ' + fmtDate(weekEndStr)
+      : new Date(todayStr + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   const soonest = [...expiringSoon].sort((a, b) => (a.expiryDate || '').localeCompare(b.expiryDate || '')).slice(0, 5);
   const recent = [...records].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 5);
@@ -141,27 +153,10 @@ export default function Dashboard() {
         <Link className="btn ghost" href="/cards">View Cards</Link>
         <Link className="btn ghost" href="/certificates">View Certificates</Link>
         <Link className="btn ghost todo-btn" href="/todos"><span className="nav-todo-check">✓</span> Todo List {openTodos > 0 && <span className="todo-badge">{openTodos} open</span>}</Link>
-        <Link className="btn ghost" href="/ceo">CEO view →</Link>
       </div>
       {loadError && <p className="login-error" style={{ marginBottom: 16 }}>Could not reach the saved data — showing an empty dashboard. Check your connection and refresh.</p>}
 
-      <div className="grid2 dash-top">
-        <div className="panel">
-          <h2>Getting Started</h2>
-          <p className="panel-note">Finish the setup below to get the most from your dashboard.</p>
-          <div className="progress-track"><span className="progress-fill" style={{ width: setupPct + '%' }} /></div>
-          <p className="panel-note"><strong>{setupPct}%</strong> complete — {doneSteps} of {checklist.length} steps done.</p>
-          <ul className="check-list">
-            {checklist.map((c) => (
-              <li key={c.label} className={c.done ? 'done' : ''}>
-                <span className="check-mark">{c.done ? '✓' : '○'}</span>
-                <Link href={c.href}>{c.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="panel">
+      <div className="panel dash-top">
           <h2>Certificates Valid</h2>
           <div className="gauge-wrap">
             <svg className="gauge" viewBox="0 0 180 100" width="180" height="100" aria-label={validPct + '% of certificates valid'}>
@@ -176,27 +171,35 @@ export default function Dashboard() {
             <div><b>{expired.length}</b><span>Expired</span></div>
           </div>
         </div>
-      </div>
 
       <div className="panel dash-recent">
-        <h2>Your result — today &amp; this month</h2>
+        <h2>Your result — cards &amp; certificates</h2>
         <p className="panel-note">How many cards and certificates each person created. Cards = records saved. Certificates = records with a certificate file uploaded. Names come from “Created by” on new entries — records saved before this change show as “Not named”.</p>
-        {people.length === 0 && <p>No records yet.</p>}
-        {people.length > 0 && (
+        <div className="period-tabs" role="tablist" aria-label="Period">
+          <button type="button" role="tab" aria-selected={period === 'today'} className={period === 'today' ? 'active' : ''} onClick={() => setPeriod('today')}>Today</button>
+          <button type="button" role="tab" aria-selected={period === 'week'} className={period === 'week' ? 'active' : ''} onClick={() => setPeriod('week')}>This week</button>
+          <button type="button" role="tab" aria-selected={period === 'month'} className={period === 'month' ? 'active' : ''} onClick={() => setPeriod('month')}>This month</button>
+        </div>
+        <p className="panel-note"><strong>{periodLabel}</strong></p>
+        {periodRows.length === 0 && <p>No records yet.</p>}
+        {periodRows.length > 0 && (
           <table className="list">
             <thead>
-              <tr><th>Employee</th><th>Cards today</th><th>Certificates today</th><th>Cards this month</th><th>Certificates this month</th></tr>
+              <tr><th>Employee</th><th>Cards created</th><th>Certificates created</th></tr>
             </thead>
             <tbody>
-              {people.map((pp) => (
+              {periodRows.map((pp) => (
                 <tr key={pp.name}>
                   <td>{pp.name}</td>
-                  <td>{pp.todayCards}</td>
-                  <td>{pp.todayCerts}</td>
-                  <td>{pp.monthCards}</td>
-                  <td>{pp.monthCerts}</td>
+                  <td>{pp.cards}</td>
+                  <td>{pp.certs}</td>
                 </tr>
               ))}
+              <tr className="total-row">
+                <td><strong>Total</strong></td>
+                <td><strong>{periodTotals.cards}</strong></td>
+                <td><strong>{periodTotals.certs}</strong></td>
+              </tr>
             </tbody>
           </table>
         )}
