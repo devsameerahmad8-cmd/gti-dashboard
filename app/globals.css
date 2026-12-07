@@ -112,7 +112,8 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .check-list li { display: flex; gap: 10px; align-items: center; font-size: 14px; }
 .check-list li.done { color: var(--muted); }
-.check-list li.done a { text-decoration: line-through; }
+.check-list li a { text-decoration: none; }
+.check-list li.done a { text-decoration: none; }
 .check-mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: #eef2f6; color: var(--navy); flex-shrink: 0; }
 .check-list li.done .check-mark { background: var(--navy); color: #fff; }
 .gauge-wrap { position: relative; display: grid; place-items: center; margin: 8px 0 4px; }
@@ -591,3 +592,8 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 @media (max-width: 1000px) { .ceo-cards { grid-template-columns: repeat(3, 1fr); } .ceo-attention { grid-template-columns: 1fr 1fr; } .ceo-grid2 { grid-template-columns: 1fr; } }
 @media (max-width: 800px) { .ceo-shell { flex-direction: column; } .ceo-sidebar { width: 100%; height: auto; position: static; } .ceo-main { padding: 18px; } }
 @media (max-width: 560px) { .ceo-cards { grid-template-columns: 1fr 1fr; } }
+
+.dash-scope .period-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.dash-scope .period-tabs button { padding: 9px 18px; border-radius: 8px; border: 1px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 14px; cursor: pointer; }
+.dash-scope .period-tabs button.active { background: var(--navy); color: #fff; }
+.dash-scope .list tr.total-row td { background: #f4f6f8; }
