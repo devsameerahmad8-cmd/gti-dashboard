@@ -92,44 +92,59 @@ function ExaminerSignature({ rec }) {
    deep navy #003a77 / #00378d / #002f65, pale header #eaf3fc.
    Bottom wave top edge: measured per column (two troughs, deepest 3.4 mm
    below the banner, rising to 0.5 mm at the right edge) and smoothed with
-   Catmull-Rom. Top-right wave: lower edge sampled the same way, sweeping
-   from 1.2 mm down at 68% width to 5.2 mm at the right edge. Inline SVG
-   (not clip-path) so WeasyPrint renders it the same as a browser. --- */
+   Catmull-Rom. Top-right wave: lower edge sampled per column, sweeping
+   from ~0.9mm down at 68mm to 8.0mm at the right edge; no navy corner
+   wedge — the reference corner has no #002f65 pixels (2026-12-07 re-measure).
+   Inline SVG (not clip-path) so WeasyPrint renders it the same as a browser. --- */
 function TopWave({ uid = 'a' }) {
   // Header wave, re-traced 2026-12-07 from the reference photo
   // (image-f9c3910a.png, card outer edge x=13..1266, y=16..834 in the
   // 1280x853 photo; x-scale 14.65 px/mm, y-scale 15.17 px/mm).
   // Bright ribbon: top edge from (66.5, 0) to the corner; lower edge
-  // (66.8,0.5), (69.3,1.3), (71.9,2.1), (74.7,2.9), (78.0,3.7),
+  // (66.8,0.5), (69.3,1.3), (71.9,2.1), (74.7,2.9), (78.0,3.3),
   // (80.2,4.5), (82.2,5.7), (83.4,6.5), (84.4,7.2), (84.8,7.7),
-  // right edge at 8.0mm. Gradient deep #045fd1 at the corner to bright
-  // #0196f2 at the lower edge (sampled from the photo).
+  // right edge at 8.0mm. 2026-12-07: the 76-78mm stretch was 0.7-1.2mm
+  // too deep (render 3.47/3.89 vs ref ~2.9/3.2mm), so the (287,29) and
+  // (320,37) points move up to (287,27) and (320,33); the rest of the
+  // edge already matched within 0.3mm. Gradient deep #0144ac at the
+  // corner (sampled (1,68,172) from the photo) to bright #0196f2 at
+  // the lower edge. There is NO navy corner wedge in the reference:
+  // a strict #002f65 mask finds no such pixels in the photo corner —
+  // the dark tones there are the ribbon gradient itself — so the
+  // wedge path is REMOVED (it was a visible dark triangle the ref
+  // does not have).
   // Pale band: blunt left end at x=68.6mm, y 4.5-7.1mm; top edge
   // (73,5.0), (77.6,5.5), (81,5.5), (83.8,7.2), right edge 8.0mm;
   // bottom edge (71.2,10.2), (72.5,11.5), (73.4,12.5), right edge
   // 12.9mm. Gradient LIGHT at the tip #d9eafe to DEEP at the right
-  // edge #9ed4f7. Navy corner wedge #002f65, 2.8mm deep at the right
-  // edge. White swoosh follows the pale band's top edge. viewBox is
+  // edge #9ed4f7. White swoosh follows the pale band's top edge. viewBox is
   // 0 0 396 132, positioned left:46mm width:39.6mm, so 1 unit = 0.1mm
   // and svg x = (card_x - 46) * 10, svg y = card_y * 10. Gradient IDs
   // stay unique per copy via uid (screen -a, print -p) — the Chrome
   // print bug from the last fix must NOT come back.
   return (<svg className="ih-topwave" viewBox="0 0 396 132" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="205" y2="80"><stop offset="0" stopColor="#045fd1" /><stop offset="1" stopColor="#0196f2" /></linearGradient>
+          <defs><linearGradient id={'ihTopWave-' + uid} gradientUnits="userSpaceOnUse" x1="396" y1="0" x2="205" y2="80"><stop offset="0" stopColor="#0144ac" /><stop offset="1" stopColor="#0196f2" /></linearGradient>
           <linearGradient id={'ihBand-' + uid} gradientUnits="userSpaceOnUse" x1="226" y1="59" x2="396" y2="95"><stop offset="0" stopColor="#d9eafe" /><stop offset="1" stopColor="#9ed4f7" /></linearGradient></defs>
           <path d="M226,45 L270,50 L316,55 L350,55 L378,72 L396,80 L396,129 L340,128 L274,125 L265,115 L252,102 L226,71 Z" fill={'url(#ihBand-' + uid + ')'} />
-          <path d="M205,0 L396,0 L396,80 L388,77 L384,72 L374,65 L362,57 L342,45 L320,37 L287,29 L259,21 L233,13 L208,5 Z" fill={'url(#ihTopWave-' + uid + ')'} />
-          <path d="M330,0 L396,0 L396,28 C382,16 358,5 330,0 Z" fill="#002f65" opacity=".95" />
+          <path d="M205,0 L396,0 L396,80 L388,77 L384,72 L374,65 L362,57 L342,45 L320,33 L287,27 L259,21 L233,13 L208,5 Z" fill={'url(#ihTopWave-' + uid + ')'} />
           <path d="M230,50 C280,56 340,60 396,82" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity=".9" />
         </svg>
   );
 }
 
 function TradeBannerSvg({ uid = 'a' }) {
+  // 2026-12-07: left wedge re-measured from the photo — solid bright
+  // #1db1fb ends at 11.1mm at the top (pale rim to ~13.1mm), 10.2mm at
+  // mid-height, 8.5mm at the bottom; the old top 14.9mm was ~1.5-2.7mm
+  // too wide. Right wedge unchanged (solid bright 79.1/75.2mm matches
+  // the ref 78.8/75.5mm within 0.3mm). Banner text RIGGER LEVEL II
+  // renders 32.14mm wide, cap 2.37mm in the print render (ref 32.11mm)
+  // and is centred in Chrome; the render's apparent right shift is a
+  // WeasyPrint flex+absolute-SVG artefact, not the live site.
   return (<svg className="ih-trade-svg" viewBox="0 0 856 42" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={'ihBannerGrad-' + uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="856" y2="0"><stop offset="0" stopColor="#00489e" /><stop offset=".5" stopColor="#03417b" /><stop offset="1" stopColor="#0157b4" /></linearGradient></defs>
-          <path d="M0,0 L149,0 L82,42 L0,42 Z" fill="#1db1fb" />
-          <path d="M149,0 L791,0 L752,42 L82,42 Z" fill={'url(#ihBannerGrad-' + uid + ')'} />
+          <path d="M0,0 L128,0 L85,42 L0,42 Z" fill="#1db1fb" />
+          <path d="M128,0 L791,0 L752,42 L85,42 Z" fill={'url(#ihBannerGrad-' + uid + ')'} />
           <path d="M791,0 L856,0 L856,42 L752,42 Z" fill="#1db1fb" />
         </svg>
   );
