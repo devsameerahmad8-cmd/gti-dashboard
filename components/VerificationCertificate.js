@@ -76,13 +76,23 @@ export function VerificationCertificate({ record: rec }) {
   const sigSrc = examinerSigSrc(rec);
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', border: '1.5px solid #16233a', borderRadius: 6, background: '#fff', boxShadow: '0 1px 3px rgba(15,42,68,.08)' }}>
+    <>
+      {/* Print: only this result card prints — no page header, form,
+          buttons, footer or blank pages. The card is the whole print. */}
+      <style>{`@media print {
+  @page { size: A4; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .verification-print-area, .verification-print-area * { visibility: visible !important; }
+  .verification-print-area { position: absolute !important; left: 0; right: 0; top: 0; width: 100%; max-width: 170mm; margin: 0 auto !important; }
+  .verification-print-watermark { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}`}</style>
+    <div className="verification-print-area" style={{ position: 'relative', overflow: 'hidden', border: '1.5px solid #16233a', borderRadius: 6, background: '#fff', boxShadow: '0 1px 3px rgba(15,42,68,.08)' }}>
       <Corner />
       <Corner flip />
 
       {/* Faint GTI shield watermark, repeated across the background behind
           all content — low opacity so no text is hidden. */}
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.03, backgroundImage: 'url(/card-logos/gti-shield.png)', backgroundRepeat: 'repeat', backgroundSize: '120px 120px', WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} />
+      <div aria-hidden="true" className="verification-print-watermark" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.03, backgroundImage: 'url(/card-logos/gti-shield.png)', backgroundRepeat: 'repeat', backgroundSize: '120px 120px', WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} />
 
       {/* GTI header, centred like the reference */}
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '28px 40px 0', textAlign: 'center' }}>
@@ -96,7 +106,7 @@ export function VerificationCertificate({ record: rec }) {
         {rec.photo ? (
           <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ margin: '0 auto', height: 132, width: 112, borderRadius: 8, border: '1px solid var(--border)', objectFit: 'cover' }} />
         ) : (
-          <div style={{ margin: '0 auto', height: 132, width: 112, borderRadius: 8, background: 'var(--navy)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 32, fontWeight: 800 }}>{initials(rec.name)}</div>
+          <div style={{ margin: '0 auto', height: 132, width: 112, borderRadius: 8, background: 'var(--navy)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 32, fontWeight: 800, WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}>{initials(rec.name)}</div>
         )}
         <p style={{ display: 'inline-block', margin: '20px 0 0', borderBottom: '2px solid var(--navy)', paddingBottom: 4, fontSize: 22, fontWeight: 800, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--navy)' }}>{rec.name}</p>
         <p style={{ margin: '12px 0 0', fontSize: 14, color: 'var(--muted)' }}>has completed training session in</p>
@@ -111,29 +121,24 @@ export function VerificationCertificate({ record: rec }) {
           <p style={{ maxWidth: 480, margin: '12px auto 0', border: '1px solid #f5c66b', background: '#fffbeb', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>This certificate has passed its expiry date. Contact the duty desk to check its current status.</p>
         ) : null}
 
-        {/* Signatures + QR */}
-        <div style={{ maxWidth: 560, margin: '28px auto 0', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, borderTop: '1px solid var(--border)', paddingTop: 20 }}>
-          <div style={{ flex: 1, textAlign: 'left' }}>
-            <div style={{ height: 36 }} aria-hidden="true" />
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 4 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>General Manager</div>
+        {/* One signature only — the record's examiner. No second
+            General Manager / Cluster Director signature alongside it. */}
+        <div style={{ maxWidth: 560, margin: '28px auto 0', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, borderTop: '1px solid var(--border)', paddingTop: 20 }}>
+          <div style={{ textAlign: 'left' }}>
+            {sigSrc ? (
+              <img src={sigSrc} alt={'Signature of ' + rec.examiner} style={{ height: 36, objectFit: 'contain' }} />
+            ) : (
+              <div style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 24, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
+            )}
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 4, marginTop: 4 }}>
+              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
+              <div style={{ fontSize: 11, color: 'var(--muted)' }}>Examiner</div>
             </div>
           </div>
           <div style={{ flexShrink: 0, textAlign: 'center' }}>
             <Qr text={url} size={104} />
             <div style={{ marginTop: 8, fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{code}</div>
             <div style={{ fontSize: 11, color: 'var(--muted)' }}>Scan to verify</div>
-          </div>
-          <div style={{ flex: 1, textAlign: 'right' }}>
-            {sigSrc ? (
-              <img src={sigSrc} alt={'Signature of ' + rec.examiner} style={{ marginLeft: 'auto', height: 36, objectFit: 'contain' }} />
-            ) : (
-              <div style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 24, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
-            )}
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 4 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
-              <div style={{ fontSize: 11, color: 'var(--muted)' }}>Cluster Director</div>
-            </div>
           </div>
         </div>
 
@@ -152,5 +157,6 @@ export function VerificationCertificate({ record: rec }) {
         <p style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 11, color: 'var(--muted)' }}>gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;info@gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;+966 50 962 4697</p>
       </div>
     </div>
+    </>
   );
 }
