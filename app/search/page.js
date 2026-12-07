@@ -7,6 +7,13 @@ export default function SearchPage() {
   const [records, setRecords] = useState([]);
   const [q, setQ] = useState('');
   useEffect(() => { loadRecords().then(setRecords); }, []);
+  // The CEO dashboard 'Ask' box links here with ?q= — pick it up.
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('q');
+      if (q) setQ(q);
+    } catch { /* no query in the address — ignore */ }
+  }, []);
   const query = q.trim().toLowerCase();
   const results = query
     ? records.filter((r) => [r.name, r.iqama, r.certNo, r.company, r.trade, r.examiner, r.city].join(' ').toLowerCase().includes(query))

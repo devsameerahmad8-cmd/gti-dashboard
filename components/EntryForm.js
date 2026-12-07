@@ -38,9 +38,12 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     name: '', iqama: '', employeeNo: 'NA', company: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
     issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
-    modelLevel: '', photo: null,
+    modelLevel: '', photo: null, createdBy: '',
   };
-  const [form, setForm] = useState(() => ({ ...defaults, ...(initial || {}) }));
+  const [form, setForm] = useState(() => {
+    const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
+    return { ...defaults, ...(initial || {}), createdBy: ((initial || {}).createdBy || remembered) };
+  });
   const [companies, setCompanies] = useState([]);
   const [inspectors, setInspectors] = useState([]);
   const [newCompany, setNewCompany] = useState('');
@@ -93,6 +96,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
 
   function submit(e) {
     e.preventDefault();
+    try { window.localStorage.setItem('gti-created-by', (form.createdBy || '').trim()); } catch { /* ignore */ }
     onSubmit(form);
   }
 
@@ -198,6 +202,11 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
           </span>
         </label>
       )}
+
+      <label>Created by (your name)
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" onChange={(e) => set('createdBy', e.target.value)} />
+        <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>
+      </label>
 
       <div className="full"><button className="btn" type="submit">{submitLabel || 'Save'}</button></div>
     </form>

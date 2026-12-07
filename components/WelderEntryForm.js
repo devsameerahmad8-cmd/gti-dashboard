@@ -40,9 +40,12 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     positionsQualified: 'F.H OH - FILLET', electrodeClass: 'E7018 R',
     fNo: '4', jointType: 'T (Plate To Pipe)', testMethod: 'Mechanical',
     placeOfIssue: '', issueDate: todayStr(), expiryDate: addMonthsStr(todayStr(), 6),
-    status: 'Enabled', photo: null,
+    status: 'Enabled', photo: null, createdBy: '',
   };
-  const [form, setForm] = useState(() => ({ ...defaults, ...(initial || {}) }));
+  const [form, setForm] = useState(() => {
+    const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
+    return { ...defaults, ...(initial || {}), createdBy: ((initial || {}).createdBy || remembered) };
+  });
   const [companies, setCompanies] = useState([]);
   const [inspectors, setInspectors] = useState([]);
   const [newCompany, setNewCompany] = useState('');
@@ -96,6 +99,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
 
   function submit(e) {
     e.preventDefault();
+    try { window.localStorage.setItem('gti-created-by', (form.createdBy || '').trim()); } catch { /* ignore */ }
     const symbol = String(form.symbolId || '').trim();
     onSubmit({
       ...form,
@@ -240,6 +244,11 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
         </span>
         {photoMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{photoMsg}</span>}
         {!form.photo && <span style={{ fontWeight: 400, color: '#667085' }}>If no photo is added, the card shows the silhouette placeholder.</span>}
+      </label>
+
+      <label>Created by (your name)
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" onChange={(e) => set('createdBy', e.target.value)} />
+        <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>
       </label>
 
       <div className="full"><button className="btn" type="submit">{submitLabel || 'Save'}</button></div>
