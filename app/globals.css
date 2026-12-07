@@ -597,3 +597,4 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .dash-scope .period-tabs button { padding: 9px 18px; border-radius: 8px; border: 1px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 14px; cursor: pointer; }
 .dash-scope .period-tabs button.active { background: var(--navy); color: #fff; }
 .dash-scope .list tr.total-row td { background: #f4f6f8; }
+.dash-scope .period-tiles { grid-template-columns: repeat(2, 1fr); }

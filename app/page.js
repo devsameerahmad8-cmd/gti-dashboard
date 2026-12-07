@@ -181,6 +181,14 @@ export default function Dashboard() {
           <button type="button" role="tab" aria-selected={period === 'month'} className={period === 'month' ? 'active' : ''} onClick={() => setPeriod('month')}>This month</button>
         </div>
         <p className="panel-note"><strong>{periodLabel}</strong></p>
+        <div className="tiles-row period-tiles">
+          <div className="tile tile-cyan">
+            <span className="tile-body"><b>{periodTotals.cards}</b><span className="tile-label">Cards created &mdash; {period === 'today' ? 'today' : period === 'week' ? 'this week' : 'this month'}</span><span className="tile-icon">{ICON_CARD}</span></span>
+          </div>
+          <div className="tile tile-red">
+            <span className="tile-body"><b>{periodTotals.certs}</b><span className="tile-label">Certificates created &mdash; {period === 'today' ? 'today' : period === 'week' ? 'this week' : 'this month'}</span><span className="tile-icon">{ICON_DOC}</span></span>
+          </div>
+        </div>
         {periodRows.length === 0 && <p>No records yet.</p>}
         {periodRows.length > 0 && (
           <table className="list">
