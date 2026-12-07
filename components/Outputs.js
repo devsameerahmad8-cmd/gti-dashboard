@@ -322,105 +322,139 @@ export function CardPrint({ rec }) {
   );
 }
 
-export function CertificateView({ rec }) {
+/* --- GTI certificate, rebuilt 2026-12-07 to the layout Sameer sent
+   (Adil Ahmad Janat Gul, Bulldozer Operator certificate): landscape
+   220 x 154 mm, gold double frame, teal corner ribbons, serif
+   CERTIFICATE title, awarded-to line, underlined name, trade, trainer
+   signature bottom-left, gold rosette seal centre, ID / CERT NO /
+   ISSUE DATE / EXPIRY DATE block bottom-right, QR top-right.
+   GTI branding only — GTI shield, LEEA accreditation logo, GTI email.
+   NOTHING from the other company's certificate is copied: no
+   Inspectify name/logo, no OSHAS logo, no inspectify-sa.com email.
+   Every value comes from the record; nothing is hard-coded. --- */
+function CertCorner({ flip }) {
+  return (
+    <svg className={'cert-corner' + (flip ? ' cert-corner-br' : '')} viewBox="0 0 240 160" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,0 240,0 0,160" fill="#dfe3e6" />
+      <polygon points="0,0 218,0 0,146" fill="#0fd3a8" />
+      <polygon points="0,0 196,0 0,132" fill="#12b5a0" />
+      <polygon points="0,0 178,0 0,120" fill="#0a2a5e" />
+      <polygon points="0,0 168,0 0,113" fill="#0fd3a8" />
+    </svg>
+  );
+}
+
+function CertRosette() {
+  const pts = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const r = i % 2 === 0 ? 48 : 40;
+    pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1));
+  }
+  return (
+    <svg className="cert-seal-svg" viewBox="0 0 100 118" aria-hidden="true">
+      <polygon points={pts.join(' ')} fill="#c9a227" />
+      <circle cx="50" cy="50" r="34" fill="#d9b45b" />
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#a8842a" strokeWidth="1" />
+      <path d="M50 34 L54.5 45.5 L66.5 46 L57 53.5 L60 65 L50 58.5 L40 65 L43 53.5 L33.5 46 L45.5 45.5 Z" fill="#fdf3c4" />
+      <path d="M38 84 L50 108 L62 84 L56 92 L50 84 L44 92 Z" fill="#c9a227" />
+      <path d="M38 84 L50 108 L62 84 L56 92 L50 84 L44 92 Z" fill="none" stroke="#a8842a" strokeWidth="0.7" />
+    </svg>
+  );
+}
+
+function CertSignature({ rec }) {
+  const name = (rec.examiner || '').trim();
+  const uploaded = (rec.examinerSignature || '').trim();
+  const plain = name.toLowerCase().replace(/^engr\.?\s*/, '').trim();
+  const sigSrc = uploaded
+    || (plain === 'mehtab ur rahman' ? '/card-logos/examiner-signature-mehtab.png' : '')
+    || (plain === 'ziad' ? '/card-logos/examiner-signature-ziad.png' : '');
+  return (
+    <>
+      {sigSrc
+        ? <img src={sigSrc} alt={'Signature of ' + name} className="cert-sign-img" />
+        : <div className="cert-sign-script">{name || '\u2014'}</div>}
+      <div className="cert-sign-line" />
+      <div className="cert-sign-name">{name || '\u2014'}</div>
+      <div className="cert-sign-role">Trainer</div>
+    </>
+  );
+}
+
+function CertShell({ rec, title, tradeLine, details }) {
   return (
     <div className="cert">
-      <div className="cert-inner">
-        <div className="cert-kicker">Gulf Technical Inspection</div>
-        <h2>Certificate of Competence</h2>
-        <p className="cert-line">This is to certify that</p>
-        <p className="cert-name">{rec.name}</p>
-        <p className="cert-line">has been assessed and found competent as a</p>
-        <p className="cert-trade">{rec.trade}</p>
-        <table className="cert-table">
-          <tbody>
-            <tr><td>ID / Iqama No.</td><td>{rec.iqama}</td></tr>
-            <tr><td>Employee No.</td><td>{rec.employeeNo}</td></tr>
-            <tr><td>Company</td><td>{rec.company}</td></tr>
-            <tr><td>Certificate No.</td><td>{rec.certNo}</td></tr>
-            <tr><td>Sticker No.</td><td>{rec.stickerNo || '—'}</td></tr>
-            <tr><td>Reference ID</td><td>{rec.referenceId || '—'}</td></tr>
-            <tr><td>Date of Issue</td><td>{fmtDate(rec.issueDate)}</td></tr>
-            <tr><td>Expiry Date</td><td>{fmtDate(rec.expiryDate)}</td></tr>
-          </tbody>
-        </table>
-        <div className="cert-bottom">
-          <div className="cert-sign">
-            <div className="cert-signature">Mehtab Ur Rahman</div>
-            <div className="cert-sign-label">Examiner — {rec.examiner}</div>
-            <div className="cert-sign-note">Signature (permanent)</div>
-          </div>
+      <CertCorner />
+      <CertCorner flip />
+      <div className="cert-frame" />
+      <div className="cert-frame2" />
+      <div className="cert-top">
+        <div className="cert-brand">
+          <img src="/card-logos/gti-shield-ref.png" alt="Gulf Technical Inspection" />
+          <div className="cert-brand-name">GULF TECHNICAL<br />INSPECTION</div>
+        </div>
+        <div className="cert-topright">
+          <img src="/card-logos/leea-trans.png" alt="LEEA" className="cert-leea" />
+          <div className="cert-email">Email: info@gulftechnicalinspection.com</div>
           <div className="cert-qr">
-            <Qr text={verificationUrl(rec)} size={110} />
-            <div>{verificationCode(rec)}</div>
+            <QrWithLogo text={verificationUrl(rec)} size={120} />
             <div className="cert-verify">Verify at gulftechnicalinspection.com</div>
           </div>
         </div>
+      </div>
+      <h2 className="cert-title">{title}</h2>
+      <div className="cert-award"><span className="cert-flourish" />This is awarded to<span className="cert-flourish" /></div>
+      <p className="cert-name">{(rec.name || '').toUpperCase()}</p>
+      <p className="cert-line">has completed the training as</p>
+      <p className="cert-trade">{tradeLine}</p>
+      <div className="cert-bottom">
+        <div className="cert-sign"><CertSignature rec={rec} /></div>
+        <div className="cert-seal"><CertRosette /></div>
+        <table className="cert-details"><tbody>{details}</tbody></table>
       </div>
     </div>
   );
 }
 
-/**
- * Welder certificate — same certificate shell, but the table lists every
- * welder field from the welder form, so nothing entered there is lost.
- */
-export function WelderCertificateView({ rec }) {
-  const rows = [
-    ['Card No.', verificationCode(rec)],
-    ['Symbol / I.D No.', rec.symbolId],
-    ['Iqama / ID No.', rec.iqama],
-    ['Company', rec.company],
-    ['AWS Standard', rec.awsStandard],
-    ['Testing W.O No.', rec.testingWoNo],
-    ['Welding Process', rec.weldingProcess],
-    ['Type', rec.welderType],
-    ['WPS No.', rec.wpsNo],
-    ['P. No.', rec.pNo],
-    ['Dia & Thickness', rec.diaThickness],
-    ['Range Qualified', rec.rangeQualified],
-    ['Test Position', rec.testPosition],
-    ['Positions Qualified', rec.positionsQualified],
-    ['Electrode Class', rec.electrodeClass],
-    ['F. No.', rec.fNo],
-    ['Joint Type', rec.jointType],
-    ['Test Method', rec.testMethod],
-    ['Place of Issue', rec.placeOfIssue],
-    ['Sticker No.', rec.stickerNo || '—'],
-    ['Reference ID', rec.referenceId || '—'],
-    ['Date of Issue', fmtDate(rec.issueDate)],
-    ['Expiry Date', fmtDate(rec.expiryDate)],
-    ['Status', rec.status || 'Enabled'],
+export function CertificateView({ rec }) {
+  const details = [
+    ['ID No', rec.iqama],
+    ['Cert No:', rec.certNo],
+    ['Issue Date:', fmtDate(rec.issueDate).replaceAll('/', '-')],
+    ['Expiry Date:', fmtDate(rec.expiryDate).replaceAll('/', '-')],
   ];
   return (
-    <div className="cert">
-      <div className="cert-inner">
-        <div className="cert-kicker">Gulf Technical Inspection</div>
-        <h2>Welder Qualification Certificate</h2>
-        <p className="cert-line">This is to certify that</p>
-        <p className="cert-name">{rec.name}</p>
-        <p className="cert-line">has been assessed and found competent as a</p>
-        <p className="cert-trade">Welder — {rec.weldingProcess || '—'}</p>
-        <table className="cert-table">
-          <tbody>
-            {rows.map(([label, value]) => (
-              <tr key={label}><td>{label}</td><td>{value || '—'}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="cert-bottom">
-          <div className="cert-sign">
-            <div className="cert-signature">Mehtab Ur Rahman</div>
-            <div className="cert-sign-label">Examiner — {rec.examiner}</div>
-            <div className="cert-sign-note">Signature (permanent)</div>
-          </div>
-          <div className="cert-qr">
-            <Qr text={verificationUrl(rec)} size={110} />
-            <div>{verificationCode(rec)}</div>
-            <div className="cert-verify">Verify at gulftechnicalinspection.com</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <CertShell
+      rec={rec}
+      title="CERTIFICATE"
+      tradeLine={(rec.trade || '').toUpperCase()}
+      details={details.map(([label, value]) => (
+        <tr key={label}><td>{label}</td><td>{value || '\u2014'}</td></tr>
+      ))}
+    />
+  );
+}
+
+export function WelderCertificateView({ rec }) {
+  const details = [
+    ['Card No.', verificationCode(rec)],
+    ['Symbol / I.D No.', rec.symbolId],
+    ['Welding Process', rec.weldingProcess],
+    ['WPS No.', rec.wpsNo],
+    ['Test Position', rec.testPosition],
+    ['Electrode Class', rec.electrodeClass],
+    ['Issue Date:', fmtDate(rec.issueDate).replaceAll('/', '-')],
+    ['Expiry Date:', fmtDate(rec.expiryDate).replaceAll('/', '-')],
+  ];
+  return (
+    <CertShell
+      rec={rec}
+      title="CERTIFICATE"
+      tradeLine={'Welder \u2014 ' + (rec.weldingProcess || '\u2014')}
+      details={details.map(([label, value]) => (
+        <tr key={label}><td>{label}</td><td>{value || '\u2014'}</td></tr>
+      ))}
+    />
   );
 }

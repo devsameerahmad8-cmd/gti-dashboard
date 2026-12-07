@@ -460,3 +460,45 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
      may drop the statement box fill and other pale backgrounds. */
   .card-print .idcard-haris, .card-print .idcard-haris * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* --- GTI certificate rebuilt 2026-12-07 to the reference layout Sameer sent
+   (landscape 220 x 154 mm, gold double frame, teal corner ribbons, serif
+   title, trainer signature, gold rosette, QR top-right). Appended after the
+   old plain .cert rules so these win. Print: fits one Letter-landscape page;
+   all fills are SVG/borders (not CSS backgrounds) so they survive print
+   with "background graphics" off. --- */
+ .cert { width: 220mm; height: 154mm; max-width: none; padding: 0; border: 0; border-radius: 0; background: #f4f5f6; position: relative; overflow: hidden; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ .cert-frame { position: absolute; left: 7mm; top: 7mm; right: 7mm; bottom: 7mm; border: 1.1mm solid #c9a227; pointer-events: none; z-index: 1; }
+ .cert-frame2 { position: absolute; left: 10.5mm; top: 10.5mm; right: 10.5mm; bottom: 10.5mm; border: 0.45mm solid #d4af37; pointer-events: none; z-index: 1; }
+ .cert-corner { position: absolute; left: 0; top: 0; width: 64mm; height: 42mm; z-index: 0; }
+ .cert-corner-br { left: auto; right: 0; top: auto; bottom: 0; transform: rotate(180deg); }
+ .cert-top { position: absolute; left: 17mm; right: 17mm; top: 12mm; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; }
+ .cert-brand { text-align: center; width: 42mm; }
+ .cert-brand img { width: 23mm; height: auto; display: block; margin: 0 auto; }
+ .cert-brand-name { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 4mm; line-height: 1.3; letter-spacing: 0.05em; color: #0f2a44; margin-top: 1mm; }
+ .cert-topright { display: flex; flex-direction: column; align-items: flex-end; gap: 1.2mm; width: 52mm; }
+ .cert-leea { width: 21mm; height: auto; display: block; }
+ .cert-email { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 2.9mm; color: #16233a; white-space: nowrap; }
+ .cert-qr { text-align: center; }
+ .cert-qr .ih-qr-wrap { width: 20mm; height: 20mm; margin: 0 auto; }
+ .cert-qr .ih-qr-wrap img { width: 100%; height: 100%; }
+ .cert-qr .ih-qr-centre img { width: 6mm !important; height: 6mm !important; }
+ .cert-verify { font-size: 2.6mm; color: #667085; margin-top: 0.8mm; }
+ .cert-title { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 9.5mm; font-weight: 700; letter-spacing: 0.03em; color: #14202e; margin: 25mm 0 0; }
+ .cert-award { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 4mm; font-family: Georgia, 'Times New Roman', serif; font-size: 6mm; color: #16233a; margin-top: 2.5mm; }
+ .cert-flourish { display: inline-block; width: 22mm; height: 2.4mm; border-top: 0.45mm solid #c9a227; border-bottom: 0.45mm solid #c9a227; }
+ .cert-name { position: relative; z-index: 2; display: inline-block; font-family: Georgia, 'Times New Roman', serif; font-size: 8.5mm; font-weight: 700; text-transform: uppercase; color: #111111; border-bottom: 0.5mm solid #b08d2e; padding: 0 8mm 1mm; margin: 5mm auto 0; max-width: 150mm; }
+ .cert-line { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 5.5mm; color: #16233a; margin: 2.5mm 0 0; }
+ .cert-trade { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 7mm; font-weight: 700; letter-spacing: 0.04em; color: #16233a; margin: 2mm 0 0; }
+ .cert-bottom { position: absolute; left: 17mm; right: 17mm; bottom: 12mm; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+ .cert-sign { width: 54mm; text-align: center; flex-shrink: 0; }
+ .cert-sign-img { height: 11mm; width: auto; max-width: 54mm; display: block; margin: 0 auto; }
+ .cert-sign-script { font-family: Georgia, serif; font-style: italic; font-size: 8mm; color: #16233a; }
+ .cert-sign-line { border-bottom: 0.4mm solid #16233a; margin-top: 1mm; }
+ .cert-sign-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 4.6mm; color: #111111; margin-top: 1.5mm; }
+ .cert-sign-role { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 4.6mm; color: #16233a; margin-top: 0.5mm; }
+ .cert-seal { width: 16mm; flex-shrink: 0; }
+ .cert-seal-svg { width: 16mm; height: auto; display: block; }
+ .cert-details { border-collapse: collapse; text-align: left; flex-shrink: 0; }
+ .cert-details td { padding: 1.1mm 3mm; font-family: Georgia, 'Times New Roman', serif; font-size: 4.4mm; color: #16233a; white-space: nowrap; }
+ .cert-details td:first-child { font-weight: 700; letter-spacing: 0.02em; }
+@media print {  .cert { width: 220mm; height: 154mm; page-break-inside: avoid; break-inside: avoid; } }
