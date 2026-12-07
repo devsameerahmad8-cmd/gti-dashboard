@@ -286,7 +286,7 @@ export function CardBackView({ rec, uid = 'a' }) {
             "background graphics" off. Radial gradient (light centre #eef5fd, deeper edges #d3e9f8),
             measured from the reference photo; the CSS gradient stays
             on top for the screen look. Text/pill sit above it (z-index 1). */}
-        <svg className="ihb-statement-bg" viewBox="0 0 827 141" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id={'ihbStmtBg-' + uid} cx="50%" cy="45%" r="75%"><stop offset="0%" stopColor="#eef5fd" /><stop offset="55%" stopColor="#e3f0f9" /><stop offset="100%" stopColor="#d3e9f8" /></radialGradient></defs><rect x="0" y="0" width="827" height="141" rx="20" fill={'url(#ihbStmtBg-' + uid + ')'} /></svg>
+        <svg className="ihb-statement-bg" viewBox="0 0 827 141" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id={'ihbStmtBg-' + uid} cx="50%" cy="45%" r="75%"><stop offset="0%" stopColor="#f8fbfc" /><stop offset="55%" stopColor="#e6f1fb" /><stop offset="100%" stopColor="#d3e9f8" /></radialGradient></defs><rect x="0" y="0" width="827" height="141" rx="20" fill={'url(#ihbStmtBg-' + uid + ')'} /></svg>
         <p>This card confirms that the named individual has completed the competency assessment and/or training specified on the front of this card, as recorded by Gulf Technical Inspection (GTI).</p>
         <div className="ihb-notgov">This is not a Government Issued license.</div>
       </div>
