@@ -71,7 +71,7 @@ export default function CeoReports() {
       <h1>Reports</h1>
       <p className="ceo-note">Summaries from the real records. Counts only — GTI keeps no money figures in this dashboard.</p>
 
-      <div className="ceo-cards">
+      <div className="ceo-cards five">
         <div className="ceo-card hero"><span>Cards today</span><b>{today.length}</b><span>records created today</span></div>
         <div className="ceo-card"><span>Cards this month</span><b>{thisMonth.length}</b><span>records created this month</span></div>
         <div className="ceo-card"><span>Cards all time</span><b>{total}</b><span>records in total</span></div>

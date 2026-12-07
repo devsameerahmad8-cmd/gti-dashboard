@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, hasCertificate } from '../../lib/store';
+import { loadRecords, isExpired, hasCertificate, fmtDate } from '../../lib/store';
 import { loadTodos } from '../../lib/todos';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -75,6 +75,7 @@ export default function CeoDashboard() {
   const todayStr = new Date().toLocaleDateString('en-CA');
   const monthStr = todayStr.slice(0, 7);
   const thisMonth = records.filter((r) => (r.createdAt || '').slice(0, 7) === monthStr);
+  const todayCards = records.filter((r) => (r.createdAt || '').slice(0, 10) === todayStr).length;
   const issuedShown = period === 'month' ? thisMonth.length : total;
 
   // Sticker numbers — counts only, from real records.
@@ -89,9 +90,9 @@ export default function CeoDashboard() {
     .filter((n) => n > 1)
     .reduce((a, n) => a + n, 0);
 
-  // Records overview chart: daily (last 14 days), weekly (last 8 weeks)
-  // or monthly (last 6 months). Every bar is a count of real records
-  // created in that bucket — no money anywhere.
+  // Records overview chart: daily (last 14 days), weekly (last 8 weeks),
+  // monthly (last 6 months) or yearly (last 5 years). Every bar is a
+  // count of real records created in that bucket — no money anywhere.
   let chartTitle = 'Records overview — last 14 days';
   let chartBuckets = [];
   if (chartMode === 'daily') {
@@ -121,7 +122,7 @@ export default function CeoDashboard() {
       const bucket = chartBuckets.find((b) => t >= b.from && t < b.to);
       if (bucket) bucket.n += 1;
     });
-  } else {
+  } else if (chartMode === 'monthly') {
     chartTitle = 'Records overview — last 6 months';
     for (let i = 5; i >= 0; i -= 1) {
       const d = new Date();
@@ -132,6 +133,16 @@ export default function CeoDashboard() {
     }
     records.forEach((r) => {
       const bucket = chartBuckets.find((b) => b.key === (r.createdAt || '').slice(0, 7));
+      if (bucket) bucket.n += 1;
+    });
+  } else {
+    chartTitle = 'Records overview — by year';
+    const thisYear = new Date().getFullYear();
+    for (let y = thisYear - 4; y <= thisYear; y += 1) {
+      chartBuckets.push({ key: String(y), label: String(y), n: 0 });
+    }
+    records.forEach((r) => {
+      const bucket = chartBuckets.find((b) => b.key === (r.createdAt || '').slice(0, 4));
       if (bucket) bucket.n += 1;
     });
   }
@@ -153,11 +164,24 @@ export default function CeoDashboard() {
 
   const dateLine = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
   const attention = [
+    { n: todayCards, label: 'New cards today', href: '/ceo/orders', tone: 'ok' },
     { n: expired.length, label: 'Expired cards', href: '/expired', tone: 'bad' },
     { n: expiringSoon.length, label: 'Expiring in 30 days', href: '/expired', tone: 'warn' },
     { n: needsFix.length, label: 'Records that need fixing', href: '/search', tone: 'warn' },
     { n: openTodos.length, label: 'Open todos', href: '/todos', tone: 'ok' },
   ];
+
+  // Cards by city — same six cities as the sidebar registers.
+  const CITIES = [
+    { name: 'Jeddah', slug: 'jeddah' },
+    { name: 'Riyadh', slug: 'riyadh' },
+    { name: 'Neom', slug: 'neom' },
+    { name: 'Jizan', slug: 'jizan' },
+    { name: 'RedSea', slug: 'redsea' },
+    { name: 'Dammam', slug: 'dammam' },
+  ];
+  const normCity = (c) => (c || '').trim().toLowerCase().replace(/\s+/g, '');
+  const cityCount = (name) => records.filter((r) => normCity(r.city) === normCity(name)).length;
 
   return (
     <div className="ceo-page">
@@ -192,7 +216,7 @@ export default function CeoDashboard() {
 
       <div className="ceo-panel">
         <h2>Needs attention today</h2>
-        <div className="ceo-attention">
+        <div className="ceo-attention five">
           {attention.map((a) => (
             <Link key={a.label} className={'ceo-att ' + a.tone} href={a.href}>
               <b>{a.n}</b><span>{a.label}</span>
@@ -204,11 +228,23 @@ export default function CeoDashboard() {
 
       <div className="ceo-cards">
         <div className="ceo-card hero"><span>Cards issued · {period === 'month' ? 'this month' : 'all time'}</span><b>{issuedShown}</b><span>records created</span></div>
+        <div className="ceo-card"><span>Inspectors</span><b>{inspectors.length}</b><span>on saved records</span></div>
+        <div className="ceo-card"><span>Companies</span><b>{companies.length}</b><span>on saved records</span></div>
         <div className="ceo-card"><span>Certificates uploaded</span><b>{certs}</b><span>records with a file</span></div>
         <div className="ceo-card"><span>Valid</span><b>{valid}</b><span>not expired</span></div>
         <div className="ceo-card"><span>Expiring in 30 days</span><b>{expiringSoon.length}</b><span>need renewal soon</span></div>
         <div className="ceo-card"><span>Expired</span><b>{expired.length}</b><span>past expiry date</span></div>
-        <div className="ceo-card"><span>Companies</span><b>{companies.length}</b><span>on saved records</span></div>
+      </div>
+
+      <div className="ceo-panel">
+        <h2>Cards by city</h2>
+        <div className="ceo-attention">
+          {CITIES.map((c) => (
+            <Link key={c.slug} className="ceo-att" href={'/cities/' + c.slug}>
+              <b>{cityCount(c.name)}</b><span>{c.name} cards</span>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="ceo-grid2">
@@ -219,6 +255,7 @@ export default function CeoDashboard() {
               <button type="button" className={chartMode === 'daily' ? 'on' : ''} onClick={() => setChartMode('daily')}>Daily</button>
               <button type="button" className={chartMode === 'weekly' ? 'on' : ''} onClick={() => setChartMode('weekly')}>Weekly</button>
               <button type="button" className={chartMode === 'monthly' ? 'on' : ''} onClick={() => setChartMode('monthly')}>Monthly</button>
+              <button type="button" className={chartMode === 'yearly' ? 'on' : ''} onClick={() => setChartMode('yearly')}>Yearly</button>
             </div>
           </div>
           <div className="ceo-chart">
@@ -236,13 +273,15 @@ export default function CeoDashboard() {
           {recent.length === 0 && <p className="ceo-note">No records yet. <Link href="/new">Add the first entry →</Link></p>}
           {recent.length > 0 && (
             <table className="ceo-table">
-              <thead><tr><th>Name</th><th>Trade</th><th>Status</th></tr></thead>
+              <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Status</th><th>Created</th></tr></thead>
               <tbody>
                 {recent.map((r) => (
                   <tr key={r.id}>
                     <td><Link href={'/records/' + r.id}>{r.name}</Link></td>
                     <td>{r.trade}</td>
+                    <td>{r.company || '—'}</td>
                     <td>{statusOf(r)}</td>
+                    <td>{r.createdAt ? fmtDate(r.createdAt.slice(0, 10)) : '—'}</td>
                   </tr>
                 ))}
               </tbody>

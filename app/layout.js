@@ -86,10 +86,20 @@ const CEO_GROUPS = [
     ],
   },
   {
-    label: 'BILLING',
+    label: 'QUOTES',
     links: [
       { href: '/ceo/quotes', label: 'Quotes' },
+    ],
+  },
+  {
+    label: 'INVOICES',
+    links: [
       { href: '/ceo/invoices', label: 'Invoices' },
+    ],
+  },
+  {
+    label: 'PAYMENTS',
+    links: [
       { href: '/ceo/payments', label: 'Payments' },
     ],
   },
