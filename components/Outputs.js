@@ -250,11 +250,11 @@ export function CardBackView({ rec, uid = 'a' }) {
     <div className="idcard-haris idcard-haris-back">
       <p className="ihb-top">The holder of this card has successfully completed the training session in <strong>{trade}</strong>.</p>
       <div className="ihb-logos">
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea-ref.png" alt="LEEA" label="LEEA" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias-ref.png" alt="IAS Accredited Training Agency" label="IAS" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf-ref.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc-ref.png" alt="IADC" label="IADC" /></div>
-        <div className="ihb-logo-cell ihb-logo-vision"><LogoImg src="/card-logos/vision-2030-ref.png" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea-trans.png" alt="LEEA" label="LEEA" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias-trans.png" alt="IAS Accredited Training Agency" label="IAS" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf-trans.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc-trans.png" alt="IADC" label="IADC" /></div>
+        <div className="ihb-logo-cell ihb-logo-vision"><LogoImg src="/card-logos/vision-2030-trans.png" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
       </div>
       <div className="ihb-contacts">
         <div className="ihb-contact"><ContactIcon kind="web" /><span className="ihb-contact-text"><strong>Website:</strong><span>gulftechnicalinspection.com</span></span></div>
