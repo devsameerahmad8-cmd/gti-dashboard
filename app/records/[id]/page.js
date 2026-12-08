@@ -47,23 +47,45 @@ export default function RecordPage({ params }) {
   // Print Card = front + back together. Print Certificate = certificate only.
   // The print-only block below is what actually goes to the printer; the
   // on-screen view is hidden while printing.
+  // Certificate artwork (header photos, side art, logos) only exists in
+  // the certificate view, so it may never have loaded before the user
+  // prints — and the old wait (img.complete, 4s) printed blank anyway:
+  // `complete` is true for broken images too, and the 4s fallback fired
+  // before big photos finished on a slow connection. Preload the artwork
+  // first, then wait until every print-only image has actually decoded
+  // (complete AND naturalWidth > 0). Falls back after 10s so a missing
+  // file can never block printing forever.
+  const CERT_PRINT_IMAGES = [
+    '/card-logos/cert-photo-crane.png',
+    '/card-logos/cert-photo-refinery.png',
+    '/card-logos/cert-photo-globe.png',
+    '/card-logos/cert-photo-bulldozer.png',
+    '/card-logos/cert-logo-oshas.png',
+    '/card-logos/cert-logo-osha.png',
+    '/card-logos/cert-logo-star.png',
+    '/card-logos/cert-logo-iosh.png',
+    '/card-logos/gti-shield-white.png',
+  ];
+  function preloadImages(srcs) {
+    return Promise.all(srcs.map((src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = resolve; img.onerror = resolve; img.src = src;
+    })));
+  }
   function doPrint(which) {
     setPrintTarget(which);
-    // Wait until the print-only card images (logos, photo, QR) have
-    // finished loading before opening the print dialog, so nothing
-    // prints blank. Falls back to printing after 4s at most.
     const started = Date.now();
     const tick = () => {
       const imgs = Array.from(document.querySelectorAll('.print-only img'));
-      const ready = imgs.every((img) => img.complete);
-      if (ready || Date.now() - started > 4000) {
+      const ready = imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+      if (ready || Date.now() - started > 10000) {
         window.print();
         setTimeout(() => setPrintTarget(null), 2000);
       } else {
         setTimeout(tick, 100);
       }
     };
-    setTimeout(tick, 200);
+    preloadImages(CERT_PRINT_IMAGES).then(() => setTimeout(tick, 200));
   }
 
   function copyLink() {
