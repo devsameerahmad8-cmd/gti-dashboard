@@ -12,6 +12,8 @@ export function Qr({ text, size = 120 }) {
   return <img src={src} alt={'QR code for ' + text} width={size} height={size} />;
 }
 
+  // Error correction 'H' (30%): the GTI shield sits in the centre of the
+  // code, so the QR must survive a hole in the middle and still scan.
 function QrWithLogo({ text, size = 200 }) {
   // QR with the GTI shield in the centre, like the card in the photo
   // Sameer sent. The shield sits on a small white patch so the code
@@ -19,7 +21,7 @@ function QrWithLogo({ text, size = 200 }) {
   // link) — scanning just opens the verification page.
   const [qrSrc, setQrSrc] = useState('');
   useEffect(() => {
-    QRCode.toDataURL(text, { width: size, margin: 1 }).then(setQrSrc).catch(() => setQrSrc(''));
+    QRCode.toDataURL(text, { width: size, margin: 1, errorCorrectionLevel: 'H' }).then(setQrSrc).catch(() => setQrSrc(''));
   }, [text, size]);
   if (!qrSrc) return <div className="ih-qr-wrap ih-qr-missing">QR</div>;
   return (
