@@ -56,15 +56,13 @@ export default function RecordPage({ params }) {
   // (complete AND naturalWidth > 0). Falls back after 10s so a missing
   // file can never block printing forever.
   const CERT_PRINT_IMAGES = [
-    '/card-logos/cert-photo-crane.png',
-    '/card-logos/cert-photo-refinery.png',
-    '/card-logos/cert-photo-globe.png',
-    '/card-logos/cert-photo-bulldozer.png',
-    '/card-logos/cert-logo-oshas.png',
-    '/card-logos/cert-logo-osha.png',
-    '/card-logos/cert-logo-star.png',
-    '/card-logos/cert-logo-iosh.png',
-    '/card-logos/gti-shield-white.png',
+    '/card-logos/cert-premium-shield.png',
+    '/card-logos/cert-premium-oshas.png',
+    '/card-logos/cert-premium-osha.png',
+    '/card-logos/cert-premium-star.png',
+    '/card-logos/cert-premium-iosh.png',
+    '/card-logos/examiner-signature-mehtab.png',
+    '/card-logos/examiner-signature-ziad.png',
   ];
   function preloadImages(srcs) {
     return Promise.all(srcs.map((src) => new Promise((resolve) => {
