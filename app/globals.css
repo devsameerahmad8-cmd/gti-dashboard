@@ -481,9 +481,9 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .dash-scope .cert-head-title { position: absolute; left: 48.6mm; top: 8.9mm; color: #fff; font-weight: 800; font-size: 11mm; line-height: 1; letter-spacing: .02em; white-space: nowrap; z-index: 2; transform: scaleX(.74); transform-origin: left center; }
 .dash-scope .cert-head-sub { position: absolute; left: 48.6mm; top: 21.6mm; color: #B9C9D9; font-weight: 400; font-size: 3.5mm; line-height: 1; letter-spacing: .06em; white-space: nowrap; z-index: 2; }
 .dash-scope .cert-ribbon { position: absolute; left: 6.4mm; top: 44.2mm; width: 81.6mm; height: 1.6mm; background: #00A9DC; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); z-index: 2; }
-.dash-scope .cert-tower { position: absolute; top: 54mm; height: 98mm; z-index: 0; }
-.dash-scope .cert-tower-l { left: 25mm; width: 24.4mm; }
-.dash-scope .cert-tower-r { right: 25.1mm; width: 21.5mm; }
+.dash-scope .cert-tower { position: absolute; top: 52.8mm; height: 93.6mm; z-index: 0; overflow: visible; }
+.dash-scope .cert-tower-l { left: 10.5mm; width: 38.9mm; }
+.dash-scope .cert-tower-r { left: 250.4mm; width: 38.9mm; }
 .dash-scope .cert-body { position: absolute; left: 0; right: 0; top: 0; padding: 49.8mm 16mm 0; z-index: 2; }
 .dash-scope .cert h2.cert-title { display: block; font-size: 10mm; line-height: 1; font-weight: 800; letter-spacing: .015em; color: #08274C; margin: 0; }
 .dash-scope .cert-title-rule { width: 112.8mm; height: 0.4mm; background: #00A9DC; margin: 2.9mm auto 0; }

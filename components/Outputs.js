@@ -351,21 +351,27 @@ export function CardPrint({ rec }) {
    QR points to the verification page, like the card QR. --- */
 
 function CertTower({ className }) {
-  // Lattice tower, like the faint line-art towers at the sides of the PDF.
-  const braces = [];
-  for (let i = 0; i < 7; i++) {
-    const y0 = 14 + i * 12, y1 = y0 + 12;
-    braces.push(<line key={'a' + i} x1="7" y1={y0} x2="17" y2={y1} />);
-    braces.push(<line key={'b' + i} x1="17" y1={y0} x2="7" y2={y1} />);
-    braces.push(<line key={'c' + i} x1="7" y1={y0} x2="17" y2={y0} />);
+  // Lattice tower measured from the premium PDF at 300 dpi (mm):
+  // wide flat roof — apex (16.2, 0) sits above the LEFT upright, base
+  // y 12.45 spans x 0-38.9 (roof 38.9 wide x 12.45 high); uprights
+  // x 15.9 / 23.65 from y 7.28 to 93.6; 10 square X-braces, pitch 7.75,
+  // first cell top y 13.7; no horizontal rungs. Stroke is the PDF's own
+  // pale blue #E4EFF6, 0.35mm. The same drawing is used on both sides —
+  // the PDF's two towers are identical, just translated.
+  const cells = [];
+  for (let i = 0; i < 10; i++) {
+    const y0 = 13.7 + i * 7.75, y1 = y0 + 7.75;
+    cells.push(<line key={'a' + i} x1="15.9" y1={y0} x2="23.65" y2={y1} />);
+    cells.push(<line key={'b' + i} x1="23.65" y1={y0} x2="15.9" y2={y1} />);
   }
   return (
-    <svg className={className} viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#DCE8F2" strokeWidth="0.7">
-        <path d="M12 1 L2 14 L22 14 Z" />
-        <line x1="7" y1="14" x2="7" y2="99" />
-        <line x1="17" y1="14" x2="17" y2="99" />
-        {braces}
+    <svg className={className} viewBox="0 0 38.9 93.6" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#E4EFF6" strokeWidth="0.35">
+        <path d="M0 12.45 L16.2 0 L38.9 12.45" />
+        <line x1="0" y1="12.45" x2="38.9" y2="12.45" />
+        <line x1="15.9" y1="7.28" x2="15.9" y2="93.6" />
+        <line x1="23.65" y1="7.28" x2="23.65" y2="93.6" />
+        {cells}
       </g>
     </svg>
   );
