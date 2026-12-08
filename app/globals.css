@@ -462,47 +462,76 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
      may drop the statement box fill and other pale backgrounds. */
   .card-print .idcard-haris, .card-print .idcard-haris * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-/* --- GTI certificate rebuilt 2026-12-07 to the reference layout Sameer sent
-   (landscape 220 x 154 mm, gold double frame, teal corner ribbons, serif
-   title, trainer signature, gold rosette, QR top-right). Appended after the
-   old plain .cert rules so these win. Print: fits one Letter-landscape page;
-   all fills are SVG/borders (not CSS backgrounds) so they survive print
-   with "background graphics" off. --- */
- .cert { width: 220mm; height: 154mm; max-width: none; padding: 0; border: 0; border-radius: 0; background: #f4f5f6; position: relative; overflow: hidden; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
- .cert-frame { position: absolute; left: 7mm; top: 7mm; right: 7mm; bottom: 7mm; border: 1.1mm solid #c9a227; pointer-events: none; z-index: 1; }
- .cert-frame2 { position: absolute; left: 10.5mm; top: 10.5mm; right: 10.5mm; bottom: 10.5mm; border: 0.45mm solid #d4af37; pointer-events: none; z-index: 1; }
- .cert-corner { position: absolute; left: 0; top: 0; width: 64mm; height: 42mm; z-index: 0; }
- .cert-corner-br { left: auto; right: 0; top: auto; bottom: 0; transform: rotate(180deg); }
- .cert-top { position: absolute; left: 17mm; right: 17mm; top: 12mm; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; }
- .cert-brand { text-align: center; width: 42mm; }
- .cert-brand img { width: 23mm; height: auto; display: block; margin: 0 auto; }
- .cert-brand-name { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 4mm; line-height: 1.3; letter-spacing: 0.05em; color: #0f2a44; margin-top: 1mm; }
- .cert-topright { display: flex; flex-direction: column; align-items: flex-end; gap: 1.2mm; width: 52mm; }
- .cert-leea { width: 21mm; height: auto; display: block; }
- .cert-email { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 2.9mm; color: #16233a; white-space: nowrap; }
- .cert-qr { text-align: center; }
- .cert-qr .ih-qr-wrap { width: 20mm; height: 20mm; margin: 0 auto; }
- .cert-qr .ih-qr-wrap img { width: 100%; height: 100%; }
- .cert-qr .ih-qr-centre img { width: 6mm !important; height: 6mm !important; }
- .cert-verify { font-size: 2.6mm; color: #667085; margin-top: 0.8mm; }
- .cert-title { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 9.5mm; font-weight: 700; letter-spacing: 0.03em; color: #14202e; margin: 25mm 0 0; }
- .cert-award { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 4mm; font-family: Georgia, 'Times New Roman', serif; font-size: 6mm; color: #16233a; margin-top: 2.5mm; }
- .cert-flourish { display: inline-block; width: 22mm; height: 2.4mm; border-top: 0.45mm solid #c9a227; border-bottom: 0.45mm solid #c9a227; }
- .cert-name { position: relative; z-index: 2; display: inline-block; font-family: Georgia, 'Times New Roman', serif; font-size: 8.5mm; font-weight: 700; text-transform: uppercase; color: #111111; border-bottom: 0.5mm solid #b08d2e; padding: 0 8mm 1mm; margin: 5mm auto 0; max-width: 150mm; }
- .cert-line { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 5.5mm; color: #16233a; margin: 2.5mm 0 0; }
- .cert-trade { position: relative; z-index: 2; font-family: Georgia, 'Times New Roman', serif; font-size: 7mm; font-weight: 700; letter-spacing: 0.04em; color: #16233a; margin: 2mm 0 0; }
- .cert-bottom { position: absolute; left: 17mm; right: 17mm; bottom: 12mm; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
- .cert-sign { width: 54mm; text-align: center; flex-shrink: 0; }
- .cert-sign-img { height: 11mm; width: auto; max-width: 54mm; display: block; margin: 0 auto; }
- .cert-sign-script { font-family: Georgia, serif; font-style: italic; font-size: 8mm; color: #16233a; }
- .cert-sign-line { border-bottom: 0.4mm solid #16233a; margin-top: 1mm; }
- .cert-sign-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 4.6mm; color: #111111; margin-top: 1.5mm; }
- .cert-sign-role { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 4.6mm; color: #16233a; margin-top: 0.5mm; }
- .cert-seal { width: 16mm; flex-shrink: 0; }
- .cert-seal-svg { width: 16mm; height: auto; display: block; }
- .cert-details { border-collapse: collapse; text-align: left; flex-shrink: 0; }
- .cert-details td { padding: 1.1mm 3mm; font-family: Georgia, 'Times New Roman', serif; font-size: 4.4mm; color: #16233a; white-space: nowrap; }
- .cert-details td:first-child { font-weight: 700; letter-spacing: 0.02em; }
+/* --- GTI certificate rebuilt 2026-12-08 to the design Sameer sent
+   (GTI_Certificate_Logo_QR.pdf): A4 landscape 297 x 210 mm, navy header
+   band with crane/refinery photos, GTI shield, gold-edged navy ribbon,
+   navy trade banner, ID / Cert / Issue / Expiry row, trainer signature,
+   OSHAS / OSHA / star / IOSH logos, QR bottom-right, navy contact
+   footer. Appended after the old plain .cert rules so these win. All
+   artwork is <img>/inline SVG (never a CSS background) so it survives
+   print with "background graphics" off; the navy/gold fills are forced
+   with print-color-adjust. Named @page "cert" prints exactly one
+   A4-landscape page; the card print keeps its own @page "card". --- */
+.cert { width: 297mm; height: 210mm; max-width: none; padding: 0; border: 0.8mm solid #002855; border-radius: 0; background: #fff; position: relative; overflow: hidden; text-align: center; font-family: Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; page: cert; }
+.cert, .cert * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cert-frame { position: absolute; left: 2.4mm; top: 2.4mm; right: 2.4mm; bottom: 2.4mm; border: 0.4mm solid #c9a227; pointer-events: none; z-index: 4; }
+.cert-head { position: absolute; left: 0; top: 0; right: 0; height: 48mm; background: linear-gradient(115deg, #001c40 0%, #002855 45%, #00407a 100%); overflow: hidden; z-index: 1; }
+.cert-head-photo { position: absolute; top: 0; height: 100%; width: 78mm; object-fit: cover; opacity: .92; }
+.cert-head-fade { position: absolute; top: 0; height: 100%; width: 78mm; z-index: 2; }
+.cert-head-fade-l { left: 0; background: linear-gradient(90deg, rgba(0,28,64,0) 25%, #001c40 92%); }
+.cert-head-fade-r { right: 0; background: linear-gradient(270deg, rgba(0,28,64,0) 25%, #001c40 92%); }
+.cert-head-photo-l { left: 0; }
+.cert-head-photo-r { right: 0; }
+.cert-head-swoosh { position: absolute; left: 0; top: 0; width: 100%; height: 20mm; z-index: 2; }
+.cert-head-inner { position: relative; z-index: 3; padding-top: 2.5mm; }
+.cert-head-shield { height: 24mm; width: auto; display: block; margin: 0 auto; }
+.cert-head-title { color: #fff; font-weight: 800; font-size: 7.2mm; letter-spacing: .04em; margin-top: 1.5mm; }
+.cert-head-sub { color: #dbeafe; font-weight: 700; font-size: 3.6mm; letter-spacing: .32em; margin-top: 1.2mm; }
+.cert-head-sub span { color: #19b9f5; }
+.cert-side { position: absolute; z-index: 0; opacity: .38; pointer-events: none; }
+.cert-side-l { left: -8mm; top: 84mm; width: 64mm; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 35%, #000 75%, transparent); }
+.cert-side-r { right: -6mm; top: 80mm; width: 80mm; -webkit-mask-image: linear-gradient(270deg, transparent, #000 35%, #000 75%, transparent); mask-image: linear-gradient(270deg, transparent, #000 35%, #000 75%, transparent); }
+.cert-body { position: relative; z-index: 2; padding: 52mm 16mm 0; }
+.cert-title-wrap { display: inline-block; background: linear-gradient(90deg, #19b9f5, #7dd3fc); padding: 0 0 0.8mm; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+.cert-title { display: block; font-size: 8mm; font-weight: 800; letter-spacing: .06em; color: #fff; background: linear-gradient(90deg, #001c40, #003a77 50%, #001c40); padding: 2.6mm 16mm; margin: 0; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+.cert-award { display: flex; align-items: center; justify-content: center; gap: 4mm; font-size: 5.6mm; font-weight: 600; color: #16233a; margin-top: 3mm; }
+.cert-flourish { display: inline-block; width: 24mm; height: 2.2mm; border-top: 0.4mm solid #c9a227; border-bottom: 0.4mm solid #c9a227; }
+.cert-name { display: inline-block; font-size: 11mm; font-weight: 800; letter-spacing: .02em; color: #0f2a44; border-bottom: 0.5mm solid #c9a227; padding: 0 10mm 1.2mm; margin: 3mm auto 0; max-width: 230mm; }
+.cert-line { font-size: 5.6mm; color: #16233a; margin: 2.5mm 0 0; }
+.cert-trade { display: block; max-width: 200mm; margin: 3.5mm auto 0; background: linear-gradient(90deg, #001c40, #0057b8 50%, #001c40); color: #fff; font-size: 7.5mm; font-weight: 800; letter-spacing: .05em; padding: 3mm 12mm; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,40,85,.35); }
+.cert-fields { display: flex; justify-content: center; margin-top: 7mm; }
+.cert-field { text-align: center; padding: 0 9mm; }
+.cert-field + .cert-field { border-left: 0.35mm solid #cbd5e1; }
+.cert-field-icon { display: block; width: 7mm; height: 7mm; margin: 0 auto 1.2mm; }
+.cert-field-label { font-size: 3.4mm; font-weight: 800; letter-spacing: .08em; color: #0f2a44; text-transform: uppercase; }
+.cert-field-value { font-size: 5mm; font-weight: 800; color: #0f2a44; margin-top: 1mm; white-space: nowrap; }
+.cert-details-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm 8mm; max-width: 230mm; margin: 6mm auto 0; text-align: left; }
+.cert-detail-label { font-size: 3mm; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #667085; }
+.cert-detail-value { font-size: 4.4mm; font-weight: 800; color: #0f2a44; margin-top: 0.8mm; }
+.cert-bottom { position: absolute; left: 14mm; right: 14mm; bottom: 12mm; height: 46mm; z-index: 2; }
+.cert-sign { position: absolute; left: 50%; transform: translateX(-50%); top: 0; width: 105mm; text-align: center; }
+.cert-sign-img { height: 10mm; width: auto; max-width: 100mm; display: block; margin: 0 auto; }
+.cert-sign-script { font-family: Georgia, serif; font-style: italic; font-size: 8mm; color: #16233a; }
+.cert-sign-line { border-bottom: 0.4mm solid #16233a; margin-top: 1mm; }
+.cert-sign-name { font-weight: 700; font-size: 4.6mm; color: #111111; margin-top: 1.5mm; }
+.cert-sign-role { font-weight: 800; font-size: 4.2mm; color: #16233a; margin-top: 0.6mm; }
+.cert-logos { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 138mm; background: #fff; border: 0.5mm solid #0f2a44; border-radius: 3mm; padding: 2.2mm 5mm; display: flex; align-items: center; justify-content: space-between; }
+.cert-logos img { height: 13mm; width: auto; max-width: 30mm; object-fit: contain; }
+.cert-logos img:nth-child(3) { height: 15mm; }
+.cert-qrbox { position: absolute; right: 0; top: 0; width: 31mm; background: #fff; border: 0.5mm solid #0f2a44; border-radius: 2mm; padding: 1.6mm 1.6mm 1.2mm; text-align: center; }
+.cert-qrbox .ih-qr-wrap { width: 26mm; height: 26mm; margin: 0 auto; position: relative; }
+.cert-qrbox .ih-qr-wrap img { width: 100%; height: 100%; }
+.cert-qrbox .ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #fff; padding: 0.8mm; }
+.cert-qrbox .ih-qr-centre img { width: 7mm !important; height: 7mm !important; }
+.cert-qr-cap { font-size: 3mm; font-weight: 800; color: #0f2a44; margin-top: 1mm; }
+.cert-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 9.5mm; background: linear-gradient(90deg, #001c40, #002855); color: #fff; display: flex; justify-content: center; align-items: center; gap: 6mm; font-size: 3.9mm; font-weight: 700; z-index: 2; }
+.cert-foot-item { display: inline-flex; align-items: center; gap: 2mm; }
+.cert-foot-item svg { width: 3.6mm; height: 3.6mm; }
+.cert-foot i { color: #c9a227; font-style: normal; }
+@page cert { size: A4 landscape; margin: 0; }
+@media print { .cert { width: 297mm; height: 210mm; page-break-inside: avoid; break-inside: avoid; } }
+@media screen and (max-width: 1250px) { .cert { zoom: .85; } }
+@media screen and (max-width: 1050px) { .cert { zoom: .68; } }
 @media print {  .cert { width: 220mm; height: 154mm; page-break-inside: avoid; break-inside: avoid; } }
 
 /* --- Employee view: coloured tiles (blue top bar, breadcrumb, stat tiles,

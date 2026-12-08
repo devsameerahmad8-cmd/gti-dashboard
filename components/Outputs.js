@@ -322,44 +322,34 @@ export function CardPrint({ rec }) {
   );
 }
 
-/* --- GTI certificate, rebuilt 2026-12-07 to the layout Sameer sent
-   (Adil Ahmad Janat Gul, Bulldozer Operator certificate): landscape
-   220 x 154 mm, gold double frame, teal corner ribbons, serif
-   CERTIFICATE title, awarded-to line, underlined name, trade, trainer
-   signature bottom-left, gold rosette seal centre, ID / CERT NO /
-   ISSUE DATE / EXPIRY DATE block bottom-right, QR top-right.
-   GTI branding only — GTI shield, LEEA accreditation logo, GTI email.
-   NOTHING from the other company's certificate is copied: no
-   Inspectify name/logo, no OSHAS logo, no inspectify-sa.com email.
-   Every value comes from the record; nothing is hard-coded. --- */
-function CertCorner({ flip }) {
-  return (
-    <svg className={'cert-corner' + (flip ? ' cert-corner-br' : '')} viewBox="0 0 240 160" preserveAspectRatio="none" aria-hidden="true">
-      <polygon points="0,0 240,0 0,160" fill="#dfe3e6" />
-      <polygon points="0,0 218,0 0,146" fill="#0fd3a8" />
-      <polygon points="0,0 196,0 0,132" fill="#12b5a0" />
-      <polygon points="0,0 178,0 0,120" fill="#0a2a5e" />
-      <polygon points="0,0 168,0 0,113" fill="#0fd3a8" />
-    </svg>
-  );
-}
-
-function CertRosette() {
-  const pts = [];
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    const r = i % 2 === 0 ? 48 : 40;
-    pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1));
+/* --- GTI certificate, rebuilt 2026-12-08 to the design Sameer sent
+   (GTI_Certificate_Logo_QR.pdf): A4 landscape 297 x 210 mm,
+   "CERTIFICATE OF TRAINING", navy header band with the crane and
+   refinery photos, GTI shield, gold-edged navy ribbon title, navy
+   trade banner, ID / Cert / Issue / Expiry row, trainer signature,
+   OSHAS / OSHA / star / IOSH logos row, QR bottom-right, navy contact
+   footer. The header/side photos and the four logos are crops from the
+   PDF Sameer sent. Every value comes from the record — the PDF's demo
+   name (ALEX MORGAN) and demo numbers are NOT used. Two deliberate
+   differences from the PDF: the PDF's trade banner is blank, so the
+   record's trade fills it; the PDF shows Issue Date only, but the
+   record's Expiry Date is kept as a fourth field. The PDF's QR points
+   to the GTI homepage; ours points to the verification page, like the
+   card QR. All artwork is <img>/inline SVG (never a CSS background),
+   so it prints even with "background graphics" off. --- */
+function CertFieldIcon({ kind }) {
+  if (kind === 'id') {
+    return (
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#0f2a44" strokeWidth="1.8" /><circle cx="8.5" cy="10.5" r="2.6" fill="#0f2a44" /><path d="M4.5 17.5c.6-2.4 2.2-3.6 4-3.6s3.4 1.2 4 3.6" fill="none" stroke="#0f2a44" strokeWidth="1.8" /><path d="M14.5 9.5h5M14.5 13h5" stroke="#0f2a44" strokeWidth="1.8" /></svg>
+    );
+  }
+  if (kind === 'cert') {
+    return (
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="#0f2a44" strokeWidth="1.8" /><path d="M12 6.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9.1 8.4l2-.3z" fill="#c9a227" /><path d="M9 14.5L7.5 20l2-1.2L12 20l2.5-1.2 2 1.2L15 14.5" fill="none" stroke="#0f2a44" strokeWidth="1.8" /></svg>
+    );
   }
   return (
-    <svg className="cert-seal-svg" viewBox="0 0 100 118" aria-hidden="true">
-      <polygon points={pts.join(' ')} fill="#c9a227" />
-      <circle cx="50" cy="50" r="34" fill="#d9b45b" />
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#a8842a" strokeWidth="1" />
-      <path d="M50 34 L54.5 45.5 L66.5 46 L57 53.5 L60 65 L50 58.5 L40 65 L43 53.5 L33.5 46 L45.5 45.5 Z" fill="#fdf3c4" />
-      <path d="M38 84 L50 108 L62 84 L56 92 L50 84 L44 92 Z" fill="#c9a227" />
-      <path d="M38 84 L50 108 L62 84 L56 92 L50 84 L44 92 Z" fill="none" stroke="#a8842a" strokeWidth="0.7" />
-    </svg>
+    <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="#0f2a44" strokeWidth="1.8" /><path d="M3 9.5h18M8 3v4M16 3v4" stroke="#0f2a44" strokeWidth="1.8" /><rect x="7" y="12.5" width="2.6" height="2.6" fill="#0f2a44" /><rect x="11" y="12.5" width="2.6" height="2.6" fill="#0f2a44" /><rect x="15" y="12.5" width="2.6" height="2.6" fill="#0f2a44" /></svg>
   );
 }
 
@@ -377,41 +367,90 @@ function CertSignature({ rec }) {
         : <div className="cert-sign-script">{name || '\u2014'}</div>}
       <div className="cert-sign-line" />
       <div className="cert-sign-name">{name || '\u2014'}</div>
-      <div className="cert-sign-role">Trainer</div>
+      <div className="cert-sign-role">Trainer / Authorized Signature</div>
     </>
   );
 }
 
 function CertShell({ rec, title, tradeLine, details }) {
+  const grid = details.length > 4;
   return (
     <div className="cert">
-      <CertCorner />
-      <CertCorner flip />
       <div className="cert-frame" />
-      <div className="cert-frame2" />
-      <div className="cert-top">
-        <div className="cert-brand">
-          <img src="/card-logos/gti-shield-ref.png" alt="Gulf Technical Inspection" />
-          <div className="cert-brand-name">GULF TECHNICAL<br />INSPECTION</div>
-        </div>
-        <div className="cert-topright">
-          <img src="/card-logos/leea-trans.png" alt="LEEA" className="cert-leea" />
-          <div className="cert-email">Email: info@gulftechnicalinspection.com</div>
-          <div className="cert-qr">
-            <QrWithLogo text={verificationUrl(rec)} size={120} />
-            <div className="cert-verify">Verify at gulftechnicalinspection.com</div>
-          </div>
+      <div className="cert-head">
+        <img src="/card-logos/cert-photo-crane.png" className="cert-head-photo cert-head-photo-l" alt="" aria-hidden="true" />
+        <img src="/card-logos/cert-photo-refinery.png" className="cert-head-photo cert-head-photo-r" alt="" aria-hidden="true" />
+        <div className="cert-head-fade cert-head-fade-l" aria-hidden="true" />
+        <div className="cert-head-fade cert-head-fade-r" aria-hidden="true" />
+        <svg className="cert-head-swoosh" viewBox="0 0 297 20" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="92,0 106,0 74,20 60,20" fill="#19b9f5" opacity="0.9" />
+          <polygon points="106,0 118,0 86,20 74,20" fill="#dfe7ef" opacity="0.85" />
+          <polygon points="179,0 191,0 223,20 211,20" fill="#dfe7ef" opacity="0.85" />
+          <polygon points="191,0 205,0 237,20 223,20" fill="#19b9f5" opacity="0.9" />
+        </svg>
+        <div className="cert-head-inner">
+          <img src="/card-logos/gti-shield-white.png" className="cert-head-shield" alt="Gulf Technical Inspection" />
+          <div className="cert-head-title">GULF TECHNICAL INSPECTION (GTI)</div>
+          <div className="cert-head-sub">INSPECTION <span>|</span> TRAINING <span>|</span> CERTIFICATION</div>
         </div>
       </div>
-      <h2 className="cert-title">{title}</h2>
-      <div className="cert-award"><span className="cert-flourish" />This is awarded to<span className="cert-flourish" /></div>
-      <p className="cert-name">{(rec.name || '').toUpperCase()}</p>
-      <p className="cert-line">has completed the training as</p>
-      <p className="cert-trade">{tradeLine}</p>
+      <img src="/card-logos/cert-photo-globe.png" className="cert-side cert-side-l" alt="" aria-hidden="true" />
+      <img src="/card-logos/cert-photo-bulldozer.png" className="cert-side cert-side-r" alt="" aria-hidden="true" />
+      <div className="cert-body">
+        <div className="cert-title-wrap"><h2 className="cert-title">{title}</h2></div>
+        <div className="cert-award"><span className="cert-flourish" />This is awarded to<span className="cert-flourish" /></div>
+        <p className="cert-name">{(rec.name || '').toUpperCase()}</p>
+        <p className="cert-line">has completed the training as</p>
+        <p className="cert-trade">{tradeLine}</p>
+        {grid ? (
+          <div className="cert-details-grid">
+            {details.map((d) => (
+              <div className="cert-detail-cell" key={d.label}>
+                <div className="cert-detail-label">{d.label}</div>
+                <div className="cert-detail-value">{d.value || '\u2014'}</div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="cert-fields">
+            {details.map((d) => (
+              <div className="cert-field" key={d.label}>
+                <span className="cert-field-icon"><CertFieldIcon kind={d.icon} /></span>
+                <div className="cert-field-label">{d.label}</div>
+                <div className="cert-field-value">{d.value || '\u2014'}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       <div className="cert-bottom">
         <div className="cert-sign"><CertSignature rec={rec} /></div>
-        <div className="cert-seal"><CertRosette /></div>
-        <table className="cert-details"><tbody>{details}</tbody></table>
+        <div className="cert-logos">
+          <img src="/card-logos/cert-logo-oshas.png" alt="OSHAS" />
+          <img src="/card-logos/cert-logo-osha.png" alt="OSHA" />
+          <img src="/card-logos/cert-logo-star.png" alt="" aria-hidden="true" />
+          <img src="/card-logos/cert-logo-iosh.png" alt="IOSH" />
+        </div>
+        <div className="cert-qrbox">
+          <QrWithLogo text={verificationUrl(rec)} size={120} />
+          <div className="cert-qr-cap">GTI website</div>
+        </div>
+      </div>
+      <div className="cert-foot">
+        <span className="cert-foot-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" strokeWidth="1.8" /><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" fill="none" stroke="#fff" strokeWidth="1.4" /></svg>
+          gulftechnicalinspection.com
+        </span>
+        <i>|</i>
+        <span className="cert-foot-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="#fff" strokeWidth="1.8" /></svg>
+          +966 50 962 4697
+        </span>
+        <i>|</i>
+        <span className="cert-foot-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" strokeWidth="1.8" /><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="#fff" strokeWidth="1.8" /></svg>
+          info@gulftechnicalinspection.com
+        </span>
       </div>
     </div>
   );
@@ -419,42 +458,38 @@ function CertShell({ rec, title, tradeLine, details }) {
 
 export function CertificateView({ rec }) {
   const details = [
-    ['ID No', rec.iqama],
-    ['Cert No:', rec.certNo],
-    ['Issue Date:', fmtDate(rec.issueDate).replaceAll('/', '-')],
-    ['Expiry Date:', fmtDate(rec.expiryDate).replaceAll('/', '-')],
+    { icon: 'id', label: 'ID No.:', value: rec.iqama },
+    { icon: 'cert', label: 'Cert No.:', value: rec.certNo },
+    { icon: 'cal', label: 'Issue Date:', value: fmtDate(rec.issueDate).replaceAll('/', '-') },
+    { icon: 'cal', label: 'Expiry Date:', value: fmtDate(rec.expiryDate).replaceAll('/', '-') },
   ];
   return (
     <CertShell
       rec={rec}
-      title="CERTIFICATE"
+      title="CERTIFICATE OF TRAINING"
       tradeLine={(rec.trade || '').toUpperCase()}
-      details={details.map(([label, value]) => (
-        <tr key={label}><td>{label}</td><td>{value || '\u2014'}</td></tr>
-      ))}
+      details={details}
     />
   );
 }
 
 export function WelderCertificateView({ rec }) {
   const details = [
-    ['Card No.', verificationCode(rec)],
-    ['Symbol / I.D No.', rec.symbolId],
-    ['Welding Process', rec.weldingProcess],
-    ['WPS No.', rec.wpsNo],
-    ['Test Position', rec.testPosition],
-    ['Electrode Class', rec.electrodeClass],
-    ['Issue Date:', fmtDate(rec.issueDate).replaceAll('/', '-')],
-    ['Expiry Date:', fmtDate(rec.expiryDate).replaceAll('/', '-')],
+    { label: 'Card No.', value: verificationCode(rec) },
+    { label: 'Symbol / I.D No.', value: rec.symbolId },
+    { label: 'Welding Process', value: rec.weldingProcess },
+    { label: 'WPS No.', value: rec.wpsNo },
+    { label: 'Test Position', value: rec.testPosition },
+    { label: 'Electrode Class', value: rec.electrodeClass },
+    { label: 'Issue Date:', value: fmtDate(rec.issueDate).replaceAll('/', '-') },
+    { label: 'Expiry Date:', value: fmtDate(rec.expiryDate).replaceAll('/', '-') },
   ];
   return (
     <CertShell
       rec={rec}
-      title="CERTIFICATE"
+      title="CERTIFICATE OF TRAINING"
       tradeLine={'Welder \u2014 ' + (rec.weldingProcess || '\u2014')}
-      details={details.map(([label, value]) => (
-        <tr key={label}><td>{label}</td><td>{value || '\u2014'}</td></tr>
-      ))}
+      details={details}
     />
   );
 }

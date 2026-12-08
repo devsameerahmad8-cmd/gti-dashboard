@@ -150,7 +150,7 @@ export default function RecordPage({ params }) {
 
       {printTarget && (
         <div className="print-only">
-          {printTarget === 'card' ? <CardPrint rec={rec} /> : <CertificateView rec={rec} />}
+          {printTarget === 'card' ? <CardPrint rec={rec} /> : (isWelder(rec) ? <WelderCertificateView rec={rec} /> : <CertificateView rec={rec} />)}
         </div>
       )}
     </div>
