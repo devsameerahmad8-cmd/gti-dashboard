@@ -8,6 +8,6 @@ export async function GET() {
   const store = await cookies();
   const session = verifySessionCookie(store.get('gti_session')?.value);
   if (!session) return NextResponse.json({ error: 'Not signed in.' }, { status: 401 });
-  if (session.role === 'ceo') return NextResponse.json({ role: 'ceo' });
+  if (session.role === 'ceo') return NextResponse.json({ role: 'ceo', email: session.email });
   return NextResponse.json({ role: 'employee', email: session.email, name: session.name });
 }

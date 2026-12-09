@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { verifyCeoCookie, hashPassword } from '../../../lib/auth';
+import { verifyAdminCookie, hashPassword } from '../../../lib/auth';
 import {
   RULES_NEEDED,
   getEmployee,
@@ -10,7 +10,8 @@ import {
 } from '../../../lib/firestore-rest';
 import { EMPLOYEES_RULES_SNIPPET } from '../../../lib/employee-setup';
 
-// Team & accounts — CEO only. This is where the CEO creates employee
+// Team & accounts — ONLY info@gulftechnicalinspection.com (the admin).
+// This is where the admin creates employee
 // logins. No account is created anywhere else, and no account is created
 // by this code on its own: every write here comes from the CEO's form.
 //
@@ -19,9 +20,9 @@ import { EMPLOYEES_RULES_SNIPPET } from '../../../lib/employee-setup';
 // and the exact snippet to paste — the Team page shows it.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function ceoOnly() {
+async function adminOnly() {
   const store = await cookies();
-  return verifyCeoCookie(store.get('gti_session')?.value);
+  return verifyAdminCookie(store.get('gti_session')?.value);
 }
 
 function rulesNeededResponse() {
@@ -41,8 +42,8 @@ function isRulesError(e) {
 }
 
 export async function GET() {
-  if (!(await ceoOnly())) {
-    return NextResponse.json({ error: 'CEO only.' }, { status: 403 });
+  if (!(await adminOnly())) {
+    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
   }
   try {
     const employees = await listEmployees();
@@ -54,8 +55,8 @@ export async function GET() {
 }
 
 export async function POST(req) {
-  if (!(await ceoOnly())) {
-    return NextResponse.json({ error: 'CEO only.' }, { status: 403 });
+  if (!(await adminOnly())) {
+    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
   }
   let body = null;
   try {
@@ -93,8 +94,8 @@ export async function POST(req) {
 }
 
 export async function PATCH(req) {
-  if (!(await ceoOnly())) {
-    return NextResponse.json({ error: 'CEO only.' }, { status: 403 });
+  if (!(await adminOnly())) {
+    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
   }
   let body = null;
   try {

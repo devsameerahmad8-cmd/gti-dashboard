@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { headers, cookies } from 'next/headers';
+import { verifyAdminCookie } from '../lib/auth';
 import './globals.css';
 
 const GROUPS = [
@@ -161,6 +162,7 @@ export default function RootLayout({ children }) {
   const isCeo = pathname.startsWith('/ceo');
   const bare = pathname === '/login' || pathname.startsWith('/verify');
   const signedIn = Boolean(cookies().get('gti_session')?.value);
+  const isAdmin = verifyAdminCookie(cookies().get('gti_session')?.value);
   if (bare) {
     return (
       <html lang="en">
@@ -227,6 +229,12 @@ export default function RootLayout({ children }) {
                   ))}
                 </div>
               ))}
+              {isAdmin && (
+                <div className="nav-group">
+                  <div className="nav-group-label">TEAM</div>
+                  <Link href="/team" className="nav-link">Team &amp; accounts</Link>
+                </div>
+              )}
             </nav>
             <div className="sidebar-foot">
               <div>+966 50 962 4697</div>

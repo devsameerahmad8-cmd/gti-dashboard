@@ -1,7 +1,8 @@
-// CEO — Team & accounts. This is the ONLY place employee logins are
-// created. The CEO (Sameer) creates each login here with the employee's
-// name, email and password — nothing is created by the system itself, and
-// no account exists until the CEO makes it.
+// CEO — Team & accounts (list only). Employee logins are NOT created
+// here — the create control lives in the main dashboard, Team &
+// accounts, and only info@gulftechnicalinspection.com can use it
+// (Sameer's rule, 2026-12-10). This page lists the logins and lets the
+// admin deactivate / reactivate them.
 //
 // What an employee login does:
 // - The employee signs in at /login with their own email and
@@ -16,15 +17,19 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+// Only this account may create employee logins (Sameer's rule):
+// info@gulftechnicalinspection.com. Every other signed-in account sees
+// no create form and no activate/deactivate buttons here, and the
+// server refuses their create calls too.
+const ADMIN_EMAIL = 'info@gulftechnicalinspection.com';
+
 export default function CeoTeam() {
   const [employees, setEmployees] = useState(null);
   const [rulesNeeded, setRulesNeeded] = useState(null);
   const [loadError, setLoadError] = useState('');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
-  const [busy, setBusy] = useState(false);
+  // null = still checking who is signed in; true = the admin account;
+  // false = any other account (form hidden, server refuses anyway).
+  const [canCreate, setCanCreate] = useState(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
 
@@ -36,6 +41,9 @@ export default function CeoTeam() {
       .then((j) => {
         if (j.ok && Array.isArray(j.employees)) {
           setEmployees(j.employees);
+        } else if (j.status === 403) {
+          setCanCreate(false);
+          setEmployees([]);
         } else if (j.rulesNeeded) {
           setRulesNeeded(j.rulesSnippet || '');
           setEmployees([]);
@@ -46,42 +54,15 @@ export default function CeoTeam() {
       .catch(() => setLoadError('Could not load employee accounts. Check your connection and refresh.'));
   }
 
-  useEffect(load, []);
-
-  async function create(e) {
-    e.preventDefault();
-    setErr('');
-    setMsg('');
-    if (password !== confirm) {
-      setErr('The two passwords do not match.');
-      return;
-    }
-    setBusy(true);
-    try {
-      const r = await fetch('/api/employees', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) {
-        if (j.rulesNeeded) setRulesNeeded(j.rulesSnippet || '');
-        setErr(j.error || 'Could not create the login.');
-        setBusy(false);
-        return;
-      }
-      setMsg(`Login created for ${j.employee.name} (${j.employee.email}). They sign in at /login with this email and the password you set.`);
-      setName('');
-      setEmail('');
-      setPassword('');
-      setConfirm('');
-      load();
-    } catch {
-      setErr('Something went wrong. Try again.');
-    }
-    setBusy(false);
-  }
+  useEffect(() => {
+    load();
+    fetch('/api/session', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json().catch(() => null) : null))
+      .then((j) =>
+        setCanCreate(!!j && j.role === 'ceo' && String(j.email || '').toLowerCase() === ADMIN_EMAIL),
+      )
+      .catch(() => setCanCreate(null));
+  }, []);
 
   async function toggle(emp) {
     setErr('');
@@ -109,7 +90,7 @@ export default function CeoTeam() {
   return (
     <div className="ceo-page">
       <h1>Team &amp; accounts</h1>
-      <p className="ceo-note">CEO only — employee logins are created here, and nowhere else.</p>
+      <p className="ceo-note">Employee logins are listed here. They are created in the main dashboard — Team &amp; accounts — only by info@gulftechnicalinspection.com.</p>
 
       {rulesNeeded !== null && (
         <div className="ceo-panel">
@@ -121,7 +102,7 @@ export default function CeoTeam() {
           </p>
           <pre className="ceo-pre">{rulesNeeded}</pre>
           <p className="ceo-note">
-            After publishing, come back here and create the first login. Nothing else changes —
+            After publishing, go to the main dashboard — Team & accounts — and create the first login. Nothing else changes —
             the records and todos rules stay exactly as they are.
           </p>
         </div>
@@ -130,26 +111,9 @@ export default function CeoTeam() {
       <div className="ceo-panel">
         <h2>Create an employee login</h2>
         <p className="ceo-note">
-          Enter the employee’s name, email and password. The password must be at least 8 characters —
-          use 12 or more. Only the CEO can create a login; there is no sign-up page anywhere.
+          Employee logins are not created here. They are created in the main dashboard —
+          Team &amp; accounts — only by info@gulftechnicalinspection.com.
         </p>
-        <form className="ceo-form" onSubmit={create}>
-          <label>Full name
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Ahmed Khan" required />
-          </label>
-          <label>Email (this is their login)
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. ahmed@gulftechnicalinspection.com" required />
-          </label>
-          <label>Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" autoComplete="new-password" required />
-          </label>
-          <label>Repeat password
-            <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat the password" autoComplete="new-password" required />
-          </label>
-          {err && <p className="ceo-form-error">{err}</p>}
-          {msg && <p className="ceo-form-ok">{msg}</p>}
-          <button className="ceo-btn" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create employee login'}</button>
-        </form>
       </div>
 
       <div className="ceo-panel">
@@ -169,7 +133,7 @@ export default function CeoTeam() {
                   <td>{emp.email}</td>
                   <td>{emp.createdAt ? emp.createdAt.slice(0, 10) : '—'}</td>
                   <td>{emp.active ? 'Active' : 'Deactivated'}</td>
-                  <td><button type="button" className="ceo-btn small" onClick={() => toggle(emp)}>{emp.active ? 'Deactivate' : 'Reactivate'}</button></td>
+                  <td>{canCreate !== false && (<button type="button" className="ceo-btn small" onClick={() => toggle(emp)}>{emp.active ? 'Deactivate' : 'Reactivate'}</button>)}</td>
                 </tr>
               ))}
             </tbody>
@@ -178,7 +142,8 @@ export default function CeoTeam() {
         <p className="ceo-note">
           How isolation works: an employee signs in at <Link href="/login">/login</Link> and
           sees only their own cards and certificates, starting from zero. They cannot open this CEO
-          dashboard, and they cannot see another employee’s work. Older records with no “Created by”
+          dashboard, and they cannot see another employee’s work. Only info@gulftechnicalinspection.com
+          can create employee logins. Older records with no “Created by”
           stay visible to the CEO only. The CEO sees every employee’s work in the CEO dashboard —
           counts, Recent records, By employee and the charts.
         </p>
