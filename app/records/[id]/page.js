@@ -2,9 +2,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { loadRecords, updateRecord, deleteRecord, fmtDate, verificationCode, verificationUrl, isWelder, normalizeTodo } from '../../../lib/store';
+import { loadRecords, updateRecord, deleteRecord, fmtDate, verificationCode, verificationUrl, isWelder } from '../../../lib/store';
 import { CardView, CardBackView, CardPrint, CertificateView, WelderCardView, WelderCertificateView } from '../../../components/Outputs';
-import EntryTodoList from '../../../components/EntryTodoList';
 
 export default function RecordPage({ params }) {
   const search = useSearchParams();
@@ -24,16 +23,6 @@ export default function RecordPage({ params }) {
   if (!rec) return <div><h1>Not found</h1><p>No saved record with this ID in the system.</p><Link href="/cards">Back to Cards</Link></div>;
 
   function refresh() { loadRecords().then((list) => setRec(list.find((r) => r.id === params.id) || null)); }
-
-  // Per-entry to-do list: ticking saves straight onto the record
-  // (Firestore when configured, browser localStorage otherwise), so
-  // ticks survive a refresh and a return visit. Update the screen
-  // at once, then persist in the background.
-  function onTodoToggle(i) {
-    const next = normalizeTodo(rec.todo).map((v, idx) => (idx === i ? !v : v));
-    setRec({ ...rec, todo: next });
-    updateRecord(rec.id, { todo: next }).then((saved) => { if (saved) setRec(saved); });
-  }
 
   function onDelete() {
     if (!window.confirm('Delete this record — ' + rec.name + ' (' + rec.certNo + ')? The Card and Certificate will be removed too.')) return;
@@ -83,9 +72,6 @@ export default function RecordPage({ params }) {
     })));
   }
   function doPrint(which) {
-    // Card only — the card print keeps the proven window.print() path:
-    // the print-only block mounts <CardPrint> (front + back) and the
-    // print stylesheet hides the screen view. Callers must pass 'card'.
     setPrintTarget(which);
     const started = Date.now();
     const tick = () => {
@@ -94,85 +80,6 @@ export default function RecordPage({ params }) {
       if (ready || Date.now() - started > 10000) {
         window.print();
         setTimeout(() => setPrintTarget(null), 2000);
-      } else {
-        setTimeout(tick, 100);
-      }
-    };
-    preloadImages(CERT_PRINT_IMAGES).then(() => setTimeout(tick, 200));
-  }
-
-  // Certificate print — DIRECT, certificate only, via a hidden same-origin
-  // iframe (same pattern as the verification-result print, proven live
-  // 2026-12-08). Why not window.print() here: window.print() prints the
-  // whole page through the shared print stylesheet, and Chrome's print()
-  // returns while the dialog is still open — so the 2s setPrintTarget(null)
-  // clear could unmount the certificate mid-print, and anything the
-  // stylesheet failed to hide (the card / dashboard page) could leak into
-  // the output. The iframe document contains ONLY the certificate plus
-  // the page stylesheets, so the printer can only ever see the certificate:
-  // exactly one A4-landscape page, no card, no dashboard, no blanks.
-  function printCertIframe(node) {
-    if (!node) {
-      window.print();
-      setTimeout(() => setPrintTarget(null), 2000);
-      return;
-    }
-    const iframe = document.createElement('iframe');
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-    document.body.appendChild(iframe);
-    const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-    const win = iframe.contentWindow;
-    if (!doc || !win) {
-      iframe.remove();
-      window.print();
-      setTimeout(() => setPrintTarget(null), 2000);
-      return;
-    }
-    const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
-      .map((el) => el.outerHTML)
-      .join('\n');
-    doc.open();
-    doc.write(
-      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Certificate</title>' +
-        styles +
-        '<style>@page{size:A4 landscape;margin:0}body{margin:0;background:#fff}' +
-        '.dash-scope .cert{zoom:1 !important}</style>' +
-        '</head><body><div class="dash-scope">' +
-        node.outerHTML +
-        '</div></body></html>',
-    );
-    doc.close();
-    // The certificate artwork is same-origin / data URLs and already
-    // cached from the parent page, so wait until the iframe's images
-    // have actually decoded, then print the iframe alone.
-    const started = Date.now();
-    const tick = () => {
-      const imgs = Array.from(doc.querySelectorAll('img'));
-      const ready = imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-      if (ready || Date.now() - started > 10000) {
-        win.focus();
-        win.print();
-        setTimeout(() => { iframe.remove(); setPrintTarget(null); }, 3000);
-      } else {
-        setTimeout(tick, 100);
-      }
-    };
-    setTimeout(tick, 200);
-  }
-
-  function doPrintCertificate() {
-    // Mount the certificate in the print-only block first (exactly as
-    // before), wait until its images — including the generated QR — have
-    // decoded, then hand that node alone to the iframe printer.
-    setPrintTarget('certificate');
-    const started = Date.now();
-    const tick = () => {
-      const node = document.querySelector('.print-only .cert');
-      const imgs = node ? Array.from(node.querySelectorAll('img')) : [];
-      const ready = node && imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-      if (ready || Date.now() - started > 10000) {
-        printCertIframe(node);
       } else {
         setTimeout(tick, 100);
       }
@@ -217,21 +124,11 @@ export default function RecordPage({ params }) {
           </div>
         )}
 
-        <EntryTodoList
-          rec={rec}
-          onToggle={onTodoToggle}
-          onPreviewCard={() => setView('card')}
-          onPrintCard={() => doPrint('card')}
-          onPreviewCertificate={() => setView('certificate')}
-          onPrintCertificate={() => doPrint('certificate')}
-          verificationUrl={verificationUrl(rec)}
-        />
-
         <div className="btn-row no-print">
           <button className={view === 'card' ? 'btn' : 'btn ghost'} onClick={() => setView('card')}>Card</button>
           <button className={view === 'certificate' ? 'btn' : 'btn ghost'} onClick={() => setView('certificate')}>Certificate</button>
           <button className="btn ghost" onClick={() => doPrint('card')}>Print Card — front &amp; back</button>
-          <button className="btn ghost" onClick={doPrintCertificate}>Download / Print Certificate</button>
+          <button className="btn ghost" onClick={() => doPrint('certificate')}>Download / Print Certificate</button>
           <Link className="btn ghost" href={'/records/' + rec.id + '/edit'}>Edit</Link>
           <button className="btn danger" onClick={onDelete}>Delete</button>
           <Link className="btn ghost" href="/cards">All Cards</Link>
