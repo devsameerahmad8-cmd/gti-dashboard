@@ -33,7 +33,7 @@ export default function CityPage() {
             {list.map((r) => (
               <tr key={r.id}>
                 <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{fmtDate(r.expiryDate)}</td>
-                <td><Link href={'/records/' + r.id}>View card</Link></td>
+                <td><Link className="btn" href={'/records/' + r.id}>View card</Link></td>
               </tr>
             ))}
           </tbody>
