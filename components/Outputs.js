@@ -326,11 +326,12 @@ export function CardPrint({ rec }) {
 
 /* --- GTI certificate, "better look" premium design approved by Sameer
    2026-12-09 (preview ~/workspace/gti-card-print-fix/cert-better-look/
-   logos-bigger/better.html). Gold triple frame, teal corner ribbons, big
+   cert-card-blue/better.html). Gold triple frame, card-blue corner
+   ribbons (#0F5CE8 -> #22AAFE, matching the ID card wave/banner), big
    serif title, gold flourish around the name, navy trade ribbon, gold
    seal, QR in a gold frame, "Scan to verify" + verification URL under
-   it. Header GTI shield enlarged (30.5mm) in a white tile with a gold
-   ring + halo; OSHAS/OSHA/star/IOSH enlarged (16mm) in white tiles
+   it. Header GTI shield enlarged (30.5mm), transparent — no white tile,
+   no gold ring, just a soft light halo behind it; OSHAS/OSHA/star/IOSH enlarged (16mm) in white tiles
    with gold borders. Details include Expiry Date. Side lattice towers
    shortened (68mm, 7 X-braces) so they end above the QR — no lattice
    floats beside it. All artwork is <img>/inline SVG (never a CSS
@@ -427,21 +428,21 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
     <div className={'cert' + (compact ? ' cert-compact' : '')}>
       <svg className="cert-ribbons" viewBox="0 0 297 210" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="certTeal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#00c9b7" />
-            <stop offset="1" stopColor="#0077b6" />
+          <linearGradient id="certCardBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#0F5CE8" />
+            <stop offset="1" stopColor="#22AAFE" />
           </linearGradient>
-          <linearGradient id="certTeal2" x1="1" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#00c9b7" />
-            <stop offset="1" stopColor="#0077b6" />
+          <linearGradient id="certCardBlue2" x1="1" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#0F5CE8" />
+            <stop offset="1" stopColor="#22AAFE" />
           </linearGradient>
         </defs>
-        <polygon points="0,0 62,0 0,62" fill="url(#certTeal)" />
-        <polygon points="0,0 54,0 0,54" fill="#e8f6f5" opacity="0.35" />
+        <polygon points="0,0 62,0 0,62" fill="url(#certCardBlue)" />
+        <polygon points="0,0 54,0 0,54" fill="#e8f1fb" opacity="0.35" />
         <line x1="0" y1="58" x2="58" y2="0" stroke="#c0c8d0" strokeWidth="1.4" />
         <line x1="0" y1="62" x2="62" y2="0" stroke="#08274c" strokeWidth="0.8" />
-        <polygon points="297,210 235,210 297,148" fill="url(#certTeal2)" />
-        <polygon points="297,210 243,210 297,156" fill="#e8f6f5" opacity="0.35" />
+        <polygon points="297,210 235,210 297,148" fill="url(#certCardBlue2)" />
+        <polygon points="297,210 243,210 297,156" fill="#e8f1fb" opacity="0.35" />
         <line x1="297" y1="152" x2="239" y2="210" stroke="#c0c8d0" strokeWidth="1.4" />
         <line x1="297" y1="148" x2="235" y2="210" stroke="#08274c" strokeWidth="0.8" />
       </svg>
@@ -454,8 +455,8 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
       <div className="cert-corner" style={{ right: '6.6mm', bottom: '6.6mm' }} aria-hidden="true" />
       <div className="cert-head">
         <svg className="cert-head-swoosh" viewBox="0 0 278.6 36" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="190,0 240,0 215,36 165,36" fill="#125796" />
-          <polygon points="240,0 250,0 225,36 215,36" fill="#00A9DC" />
+          <polygon points="190,0 240,0 215,36 165,36" fill="#0F5CE8" />
+          <polygon points="240,0 250,0 225,36 215,36" fill="#22AAFE" />
         </svg>
         <div className="cert-head-tile"><img src="/card-logos/cert-premium-shield.png" alt="Gulf Technical Inspection" /></div>
         <div className="cert-head-title">GULF TECHNICAL INSPECTION (GTI)</div>
@@ -504,8 +505,8 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
       </div>
       <div className="cert-foot">
         <svg className="cert-foot-swoosh" viewBox="0 0 60 15.5" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="14,0 34,0 26,15.5 6,15.5" fill="#125796" />
-          <polygon points="8,0 14,0 6,15.5 0,15.5" fill="#00A9DC" />
+          <polygon points="14,0 34,0 26,15.5 6,15.5" fill="#0F5CE8" />
+          <polygon points="8,0 14,0 6,15.5 0,15.5" fill="#22AAFE" />
         </svg>
         <span>gulftechnicalinspection.com <i>|</i> +966 50 962 4697 <i>|</i> info@gulftechnicalinspection.com</span>
       </div>
