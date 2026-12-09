@@ -743,3 +743,23 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ceo-count { display: inline-block; background: #0e8a6d; color: #fff; border-radius: 20px; padding: 1px 9px; font-size: 12px; margin-left: 6px; }
 .ceo-badge { display: inline-block; background: #f2c94c; color: #1a1a1a; border-radius: 20px; padding: 1px 8px; font-size: 11px; font-weight: 800; margin-left: 8px; }
 @media (max-width: 700px) { .ceo-form { grid-template-columns: 1fr; } }
+
+/* --- Per-entry to-do list (record page) --- */
+.entry-todo { border-left: 4px solid var(--sand); margin-bottom: 20px; }
+.entry-todo h2 { margin-bottom: 6px; }
+.entry-todo-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.entry-todo-track { flex: 1; height: 10px; background: #e4e8ee; border-radius: 6px; overflow: hidden; }
+.entry-todo-fill { display: block; height: 100%; background: var(--sand); border-radius: 6px; transition: width .2s; }
+.entry-todo-count { font-size: 13px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.entry-todo-alldone { color: #067647; font-weight: 700; font-size: 14px; margin: 0 0 12px; }
+.entry-todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.entry-todo-list li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.entry-todo-list li.done { background: #f8fafc; }
+.entry-todo-item { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; font-size: 14px; }
+.entry-todo-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--navy); flex-shrink: 0; cursor: pointer; }
+.entry-todo-num { width: 22px; height: 22px; border-radius: 50%; background: #eef2f6; color: var(--navy); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.entry-todo-list li.done .entry-todo-num { background: var(--navy); color: #fff; }
+.entry-todo-label { line-height: 1.4; }
+.entry-todo-list li.done .entry-todo-label { color: var(--muted); text-decoration: line-through; }
+.entry-todo-go { padding: 7px 12px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 700px) { .entry-todo-list li { flex-wrap: wrap; } }
