@@ -17,6 +17,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import PasswordField from '../../components/PasswordField';
 
 // Only this account may create employee logins (Sameer's rule):
 // info@gulftechnicalinspection.com. Every other signed-in account sees
@@ -201,10 +202,10 @@ export default function TeamPage() {
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. ahmed@gulftechnicalinspection.com" required />
           </label>
           <label>Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" autoComplete="new-password" required />
+            <PasswordField value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" autoComplete="new-password" required />
           </label>
           <label>Repeat password
-            <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat the password" autoComplete="new-password" required />
+            <PasswordField value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat the password" autoComplete="new-password" required />
           </label>
           {err && <p className="ceo-form-error">{err}</p>}
           {msg && <p className="ceo-form-ok">{msg}</p>}

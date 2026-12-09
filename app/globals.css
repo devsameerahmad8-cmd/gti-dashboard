@@ -744,3 +744,14 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ceo-count { display: inline-block; background: #0e8a6d; color: #fff; border-radius: 20px; padding: 1px 9px; font-size: 12px; margin-left: 6px; }
 .ceo-badge { display: inline-block; background: #f2c94c; color: #1a1a1a; border-radius: 20px; padding: 1px 8px; font-size: 11px; font-weight: 800; margin-left: 8px; }
 @media (max-width: 700px) { .ceo-form { grid-template-columns: 1fr; } }
+
+/* Password show/hide (eye) toggle — used by the login page and the
+   Team & accounts create-employee form. The wrapper keeps the input's
+   existing styling; the button sits inside the field at the right end. */
+.pw-wrap { position: relative; display: block; width: 100%; }
+.pw-wrap input { width: 100%; padding-right: 42px; }
+.pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 6px; cursor: pointer; color: #667085; line-height: 0; border-radius: 6px; }
+.pw-toggle:hover { color: #0f2a44; }
+.pw-toggle:focus-visible { outline: 2px solid var(--sand); }
+.ceo-form .pw-toggle { color: #8fa3b8; }
+.ceo-form .pw-toggle:hover { color: #fff; }
