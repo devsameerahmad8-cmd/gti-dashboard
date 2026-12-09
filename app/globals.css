@@ -541,9 +541,9 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .dash-scope .cert-logo-tile { background: #fff; border: 0.8mm solid #c9a227; outline: 0.4mm solid #c9a227; outline-offset: 1mm; border-radius: 1.5mm; padding: 1.8mm 4.5mm; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5mm rgba(201,162,39,.18); }
 .dash-scope .cert-logo-tile img { height: 16mm; object-fit: contain; display: block; }
 .dash-scope .cert-logo-dot { width: 2mm; height: 2mm; background: #c9a227; transform: rotate(45deg); flex: none; }
-.dash-scope .cert-foot { position: absolute; left: 9.2mm; right: 9.2mm; bottom: 9.2mm; height: 15.5mm; background: linear-gradient(90deg,#f2f7fc,#e8f1fb 55%,#f2f7fc); border-top: 0.8mm solid #c9a227; overflow: hidden; z-index: 5; display: flex; align-items: center; justify-content: center; }
+.dash-scope .cert-foot { position: absolute; left: 9.2mm; right: 9.2mm; bottom: 9.2mm; height: 15.5mm; background: linear-gradient(90deg,#0a2f57 0%,#08274c 55%,#0a2f57 100%); border-top: 0.8mm solid #c9a227; overflow: hidden; z-index: 5; display: flex; align-items: center; justify-content: center; }
 .dash-scope .cert-foot-swoosh { position: absolute; left: 0; top: 0; width: auto; height: 100%; }
-.dash-scope .cert-foot span { position: relative; z-index: 2; color: #08274c; font-size: 3.4mm; line-height: 1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.dash-scope .cert-foot span { position: relative; z-index: 2; color: #fff; font-size: 3.4mm; line-height: 1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 .dash-scope .cert-foot i { color: #c9a227; font-style: normal; margin: 0 2.5mm; }
 @page cert { size: A4 landscape; margin: 0; }
 @media print { .dash-scope .cert { width: 297mm; height: 210mm; page-break-inside: avoid; break-inside: avoid; } }

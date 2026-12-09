@@ -181,7 +181,7 @@ export default function RecordPage({ params }) {
             </p>
             <div className="btn-row" style={{ marginBottom: 0 }}>
               <button className="btn" type="button" onClick={() => setView('card')}>View Card</button>
-              <button className="btn ghost" type="button" onClick={() => setView('certificate')}>View Certificate</button>
+              <button className="btn ghost" type="button" onClick={doPrintCertificate}>Print Certificate</button>
               <button className="btn ghost" type="button" onClick={() => doPrint('card')}>Print Card — front &amp; back</button>
               <Link className="btn ghost" href="/cards">All Cards</Link>
             </div>
