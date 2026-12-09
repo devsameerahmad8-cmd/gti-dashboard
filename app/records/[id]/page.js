@@ -87,6 +87,70 @@ export default function RecordPage({ params }) {
     preloadImages(CERT_PRINT_IMAGES).then(() => setTimeout(tick, 200));
   }
 
+  // Certificate print goes through a hidden same-origin iframe containing
+  // ONLY the certificate node (same pattern as printVerificationResult):
+  // window.print() is non-blocking in Chrome, so the old path could clear
+  // the print-only block while the print dialog was still open, and the
+  // print preview re-renders from the live DOM - which is how the card
+  // could end up printing instead of the certificate. The iframe's
+  // document never changes after print() is called, so what prints is
+  // exactly what was handed to it: the certificate, one page A4 landscape.
+  function printCertIframe(node) {
+    try {
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+      document.body.appendChild(iframe);
+      const doc = iframe.contentDocument;
+      const links = Array.from(document.styleSheets)
+        .map((s) => s.href)
+        .filter(Boolean)
+        .map((href) => '<link rel="stylesheet" href="' + href + '">')
+        .join('');
+      doc.open();
+      doc.write('<!DOCTYPE html><html><head><meta charset="utf-8">' + links
+        + '<style>@page{size:A4 landscape;margin:0}body{margin:0;background:#fff}.dash-scope.cert{zoom:1!important}</style></head><body>'
+        + '<div class="dash-scope">' + node.outerHTML + '</div></body></html>');
+      doc.close();
+      const imgs = Array.from(doc.images);
+      const started = Date.now();
+      const fire = () => {
+        try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) { /* nothing printed; old path is the fallback, see doPrintCertificate */ }
+        setTimeout(() => { iframe.remove(); setPrintTarget(null); }, 3000);
+      };
+      if (imgs.length === 0) { setTimeout(fire, 100); return true; }
+      let done = false;
+      const check = () => {
+        if (done) return;
+        const ready = imgs.every((img) => img.complete && img.naturalWidth > 0);
+        if (ready || Date.now() - started > 10000) { done = true; fire(); }
+        else setTimeout(check, 100);
+      };
+      Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()))).then(() => setTimeout(check, 100));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function doPrintCertificate() {
+    setPrintTarget('certificate');
+    const started = Date.now();
+    const tick = () => {
+      const node = document.querySelector('.print-only .cert');
+      const imgs = Array.from(document.querySelectorAll('.print-only img'));
+      const ready = node && imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+      if (ready || Date.now() - started > 10000) {
+        if (!node || !printCertIframe(node)) {
+          window.print();
+          setTimeout(() => setPrintTarget(null), 2000);
+        }
+      } else {
+        setTimeout(tick, 100);
+      }
+    };
+    preloadImages(CERT_PRINT_IMAGES).then(() => setTimeout(tick, 200));
+  }
+
   function copyLink() {
     if (navigator.clipboard) navigator.clipboard.writeText(verificationUrl(rec));
     setCopied(true);
@@ -128,7 +192,7 @@ export default function RecordPage({ params }) {
           <button className={view === 'card' ? 'btn' : 'btn ghost'} onClick={() => setView('card')}>Card</button>
           <button className={view === 'certificate' ? 'btn' : 'btn ghost'} onClick={() => setView('certificate')}>Certificate</button>
           <button className="btn ghost" onClick={() => doPrint('card')}>Print Card — front &amp; back</button>
-          <button className="btn ghost" onClick={() => doPrint('certificate')}>Download / Print Certificate</button>
+          <button className="btn ghost" onClick={doPrintCertificate}>Download / Print Certificate</button>
           <Link className="btn ghost" href={'/records/' + rec.id + '/edit'}>Edit</Link>
           <button className="btn danger" onClick={onDelete}>Delete</button>
           <Link className="btn ghost" href="/cards">All Cards</Link>
