@@ -57,6 +57,7 @@ export default function RecordPage({ params }) {
   // file can never block printing forever.
   const CERT_PRINT_IMAGES = [
     '/card-logos/cert-premium-shield.png',
+    '/card-logos/gti-shield.png',
     '/card-logos/cert-premium-oshas.png',
     '/card-logos/cert-premium-osha.png',
     '/card-logos/cert-premium-star.png',

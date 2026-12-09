@@ -324,55 +324,83 @@ export function CardPrint({ rec }) {
   );
 }
 
-/* --- GTI certificate, rebuilt 2026-12-08 to the premium design Sameer sent
-   (GTI_Premium_Corporate_Certificate.pdf), measured from the PDF at 300 dpi:
-   A4 landscape 297 x 210 mm. Navy #08274C frame inset 6.4mm, stroke 0.5mm,
-   radius 4mm. Header navy band y 6.4-44 with steel-blue #125796 diagonal
-   band and bright-cyan #00A9DC diagonal stripe at the right, white shield
-   tile x 16-45.1 / y 11-39.2, title 11mm bold white left x=55, subtitle
-   3.5mm letterspaced #B9C9D9. Cyan ribbon strip under the header
-   y 44.2-45.8, x 6.4-88, diagonal cut end. Title "CERTIFICATE OF
-   TRAINING" navy 10mm bold, cyan underline 112.8 x 0.4mm at y 62.7.
-   Name 13mm bold navy, no underline. Trade in a pale #EAF4FA box
-   x 76.2-220.8 / y 104-115 with a navy rule at y 111.1. Details in a
-   pale #F0F6FA box x 45.9-251.1 / y 124-139, three columns, grey labels,
-   navy values, light dividers — the design shows ID / Cert No. / Issue
-   Date only, so Expiry is NOT printed on the certificate face (it stays
-   in the record and on the verification result). Signature image over a
-   light-grey rule at y 155.5, "Trainer / Authorized Signature" below —
-   the design prints no examiner name. The four logos are the exact crops
-   from this PDF (cert-premium-*.png) at their measured sizes/positions.
-   QR 19.1mm at x 258.5 / y 160, "GTI website" below. Footer navy band
-   y 187-203.4 with diagonal swooshes bottom-left, plain white contact
-   text. Faint lattice towers at the sides (inline SVG). All artwork is
-   <img>/inline SVG (never a CSS background) so it prints with
-   "background graphics" off. Every value comes from the record — the
-   PDF's demo name (ALEX MORGAN) and demo numbers are NOT used. The
-   QR points to the verification page, like the card QR. --- */
+/* --- GTI certificate, "better look" premium design approved by Sameer
+   2026-12-09 (preview ~/workspace/gti-card-print-fix/cert-better-look/
+   logos-bigger/better.html). Gold triple frame, teal corner ribbons, big
+   serif title, gold flourish around the name, navy trade ribbon, gold
+   seal, QR in a gold frame, "Scan to verify" + verification URL under
+   it. Header GTI shield enlarged (30.5mm) in a white tile with a gold
+   ring + halo; OSHAS/OSHA/star/IOSH enlarged (16mm) in white tiles
+   with gold borders. Details include Expiry Date. Side lattice towers
+   shortened (68mm, 7 X-braces) so they end above the QR — no lattice
+   floats beside it. All artwork is <img>/inline SVG (never a CSS
+   background) so it survives print with "background graphics" off.
+   Named @page "cert" prints exactly one A4-landscape page. Every value
+   comes from the record — no demo data. The QR points to the
+   verification page, like the card QR. --- */
 
 function CertTower({ className }) {
   // Lattice tower measured from the premium PDF at 300 dpi (mm):
   // wide flat roof — apex (16.2, 0) sits above the LEFT upright, base
-  // y 12.45 spans x 0-38.9 (roof 38.9 wide x 12.45 high); uprights
-  // x 15.9 / 23.65 from y 7.28 to 93.6; 10 square X-braces, pitch 7.75,
-  // first cell top y 13.7; no horizontal rungs. Stroke is the PDF's own
-  // pale blue #E4EFF6, 0.35mm. The same drawing is used on both sides —
-  // the PDF's two towers are identical, just translated.
+  // y 12.45 spans x 0-38.9; uprights x 15.9 / 23.65 from y 7.28 to 68;
+  // 7 square X-braces, pitch 7.75, first cell top y 13.7; no
+  // horizontal rungs. Stroke is the PDF's own pale blue #E4EFF6, 0.35mm.
+  // Shortened from 93.6mm so the towers end above the QR (bottom-right
+  // fix, 2026-12-09) — no lattice beside the QR or the logos row.
   const cells = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 7; i++) {
     const y0 = 13.7 + i * 7.75, y1 = y0 + 7.75;
     cells.push(<line key={'a' + i} x1="15.9" y1={y0} x2="23.65" y2={y1} />);
     cells.push(<line key={'b' + i} x1="23.65" y1={y0} x2="15.9" y2={y1} />);
   }
   return (
-    <svg className={className} viewBox="0 0 38.9 93.6" preserveAspectRatio="none" aria-hidden="true">
+    <svg className={className} viewBox="0 0 38.9 68" preserveAspectRatio="none" aria-hidden="true">
       <g fill="none" stroke="#E4EFF6" strokeWidth="0.35">
         <path d="M0 12.45 L16.2 0 L38.9 12.45" />
         <line x1="0" y1="12.45" x2="38.9" y2="12.45" />
-        <line x1="15.9" y1="7.28" x2="15.9" y2="93.6" />
-        <line x1="23.65" y1="7.28" x2="23.65" y2="93.6" />
+        <line x1="15.9" y1="7.28" x2="15.9" y2="68" />
+        <line x1="23.65" y1="7.28" x2="23.65" y2="68" />
         {cells}
       </g>
+    </svg>
+  );
+}
+
+function CertFlourish() {
+  return (
+    <svg className="cert-flourish" viewBox="0 0 120 14" aria-hidden="true">
+      <g stroke="#c9a227" strokeWidth="1.4" fill="none">
+        <line x1="0" y1="5" x2="46" y2="5" />
+        <line x1="0" y1="9" x2="46" y2="9" />
+        <line x1="74" y1="5" x2="120" y2="5" />
+        <line x1="74" y1="9" x2="120" y2="9" />
+      </g>
+      <g fill="#c9a227">
+        <rect x="56" y="3" width="8" height="8" transform="rotate(45 60 7)" />
+        <circle cx="50" cy="7" r="1.6" />
+        <circle cx="70" cy="7" r="1.6" />
+      </g>
+    </svg>
+  );
+}
+
+function CertSeal() {
+  return (
+    <svg width="24mm" height="27.6mm" viewBox="0 0 100 115" aria-hidden="true">
+      <defs>
+        <linearGradient id="certGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6e27a" />
+          <stop offset=".5" stopColor="#c9a227" />
+          <stop offset="1" stopColor="#f6e27a" />
+        </linearGradient>
+      </defs>
+      <polygon points="50,78 40,112 50,104 60,112" fill="url(#certGold)" />
+      <polygon points="50,78 28,110 42,100 50,104" fill="#b8860b" />
+      <polygon points="50,78 72,110 58,100 50,104" fill="#b8860b" />
+      <circle cx="50" cy="42" r="34" fill="url(#certGold)" />
+      <circle cx="50" cy="42" r="34" fill="none" stroke="#8a6d1f" strokeWidth="1.5" strokeDasharray="3 3" />
+      <circle cx="50" cy="42" r="26" fill="#fdf6d8" stroke="#8a6d1f" strokeWidth="1" />
+      <polygon points="50,22 55,36 70,36 58,45 62,60 50,51 38,60 42,45 30,36 45,36" fill="#c9a227" />
     </svg>
   );
 }
@@ -388,7 +416,8 @@ function CertSignature({ rec }) {
     <>
       <div className="cert-sign-imgwrap">{sigSrc ? <img src={sigSrc} alt={'Signature of ' + name} className="cert-sign-img" /> : null}</div>
       <div className="cert-sign-line" />
-      <div className="cert-sign-role">Trainer / Authorized Signature</div>
+      {name ? <div className="cert-sign-name">{name}</div> : null}
+      <div className="cert-sign-role">Trainer</div>
     </>
   );
 }
@@ -396,26 +425,56 @@ function CertSignature({ rec }) {
 function CertShell({ rec, title, tradeLine, details, compact }) {
   return (
     <div className={'cert' + (compact ? ' cert-compact' : '')}>
-      <div className="cert-frame" />
+      <svg className="cert-ribbons" viewBox="0 0 297 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="certTeal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#00c9b7" />
+            <stop offset="1" stopColor="#0077b6" />
+          </linearGradient>
+          <linearGradient id="certTeal2" x1="1" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#00c9b7" />
+            <stop offset="1" stopColor="#0077b6" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,0 62,0 0,62" fill="url(#certTeal)" />
+        <polygon points="0,0 54,0 0,54" fill="#e8f6f5" opacity="0.35" />
+        <line x1="0" y1="58" x2="58" y2="0" stroke="#c0c8d0" strokeWidth="1.4" />
+        <line x1="0" y1="62" x2="62" y2="0" stroke="#08274c" strokeWidth="0.8" />
+        <polygon points="297,210 235,210 297,148" fill="url(#certTeal2)" />
+        <polygon points="297,210 243,210 297,156" fill="#e8f6f5" opacity="0.35" />
+        <line x1="297" y1="152" x2="239" y2="210" stroke="#c0c8d0" strokeWidth="1.4" />
+        <line x1="297" y1="148" x2="235" y2="210" stroke="#08274c" strokeWidth="0.8" />
+      </svg>
+      <div className="cert-f1" aria-hidden="true" />
+      <div className="cert-f2" aria-hidden="true" />
+      <div className="cert-f3" aria-hidden="true" />
+      <div className="cert-corner" style={{ left: '6.6mm', top: '6.6mm' }} aria-hidden="true" />
+      <div className="cert-corner" style={{ right: '6.6mm', top: '6.6mm' }} aria-hidden="true" />
+      <div className="cert-corner" style={{ left: '6.6mm', bottom: '6.6mm' }} aria-hidden="true" />
+      <div className="cert-corner" style={{ right: '6.6mm', bottom: '6.6mm' }} aria-hidden="true" />
       <div className="cert-head">
-        <svg className="cert-head-swoosh" viewBox="0 0 284.1 37.6" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="207.6,0 284.1,0 284.1,37.6 187.6,37.6" fill="#125796" />
-          <polygon points="231.5,0 239.5,0 211.3,37.6 203.3,37.6" fill="#00A9DC" />
+        <svg className="cert-head-swoosh" viewBox="0 0 278.6 36" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="190,0 240,0 215,36 165,36" fill="#125796" />
+          <polygon points="240,0 250,0 225,36 215,36" fill="#00A9DC" />
         </svg>
         <div className="cert-head-tile"><img src="/card-logos/cert-premium-shield.png" alt="Gulf Technical Inspection" /></div>
         <div className="cert-head-title">GULF TECHNICAL INSPECTION (GTI)</div>
-        <div className="cert-head-sub">INSPECTION / TRAINING / CERTIFICATION</div>
+        <div className="cert-head-sub">INSPECTION&nbsp;/&nbsp;TRAINING&nbsp;/&nbsp;CERTIFICATION</div>
       </div>
-      <div className="cert-ribbon" aria-hidden="true" />
+      <div className="cert-head-rule" aria-hidden="true" />
+      <img className="cert-wm" src="/card-logos/gti-shield.png" alt="" aria-hidden="true" />
       <CertTower className="cert-tower cert-tower-l" />
       <CertTower className="cert-tower cert-tower-r" />
       <div className="cert-body">
         <h2 className="cert-title">{title}</h2>
-        <div className="cert-title-rule" aria-hidden="true" />
-        <p className="cert-award">This is awarded to</p>
+        <div className="cert-award-row">
+          <CertFlourish />
+          <span className="cert-award">This is awarded to</span>
+          <CertFlourish />
+        </div>
         <p className="cert-name">{(rec.name || '').toUpperCase()}</p>
         <p className="cert-line">has completed the training as</p>
-        <div className="cert-trade"><span>{tradeLine}</span><div className="cert-trade-rule" aria-hidden="true" /></div>
+        <div className="cert-trade"><span>{tradeLine}</span></div>
         <div className={compact ? 'cert-details-grid' : 'cert-details'}>
           {details.map((d) => (
             <div className="cert-detail-cell" key={d.label}>
@@ -424,24 +483,29 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
             </div>
           ))}
         </div>
-      </div>
-      <div className="cert-bottom">
-        <div className="cert-sign"><CertSignature rec={rec} /></div>
-        <div className="cert-logos">
-          <img src="/card-logos/cert-premium-oshas.png" className="cert-logo-oshas" alt="OSHAS" />
-          <img src="/card-logos/cert-premium-osha.png" className="cert-logo-osha" alt="OSHA" />
-          <img src="/card-logos/cert-premium-star.png" className="cert-logo-star" alt="" aria-hidden="true" />
-          <img src="/card-logos/cert-premium-iosh.png" className="cert-logo-iosh" alt="IOSH" />
+        <div className="cert-bottom">
+          <div className="cert-sign"><CertSignature rec={rec} /></div>
+          <div className="cert-seal"><CertSeal /></div>
+          <div className="cert-qrbox">
+            <div className="cert-qrframe"><QrWithLogo text={verificationUrl(rec)} size={120} /></div>
+            <div className="cert-qr-cap">Scan to verify</div>
+            <div className="cert-qr-url">gulftechnicalinspection.com/verification</div>
+          </div>
         </div>
-        <div className="cert-qrbox">
-          <QrWithLogo text={verificationUrl(rec)} size={120} />
-          <div className="cert-qr-cap">GTI website</div>
+        <div className="cert-logos">
+          <div className="cert-logo-tile"><img src="/card-logos/cert-premium-oshas.png" alt="OSHAS" /></div>
+          <span className="cert-logo-dot" aria-hidden="true" />
+          <div className="cert-logo-tile"><img src="/card-logos/cert-premium-osha.png" alt="OSHA" /></div>
+          <span className="cert-logo-dot" aria-hidden="true" />
+          <div className="cert-logo-tile"><img src="/card-logos/cert-premium-star.png" alt="" aria-hidden="true" /></div>
+          <span className="cert-logo-dot" aria-hidden="true" />
+          <div className="cert-logo-tile"><img src="/card-logos/cert-premium-iosh.png" alt="IOSH" /></div>
         </div>
       </div>
       <div className="cert-foot">
-        <svg className="cert-foot-swoosh" viewBox="0 0 284.1 16.4" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="25.6,0 85,0 75,16.4 14.2,16.4" fill="#125796" />
-          <polygon points="18.6,0 25.6,0 14.2,16.4 7.6,16.4" fill="#00A9DC" />
+        <svg className="cert-foot-swoosh" viewBox="0 0 60 15.5" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="14,0 34,0 26,15.5 6,15.5" fill="#125796" />
+          <polygon points="8,0 14,0 6,15.5 0,15.5" fill="#00A9DC" />
         </svg>
         <span>gulftechnicalinspection.com <i>|</i> +966 50 962 4697 <i>|</i> info@gulftechnicalinspection.com</span>
       </div>
@@ -454,6 +518,7 @@ export function CertificateView({ rec }) {
     { label: 'ID NO.', value: rec.iqama },
     { label: 'CERTIFICATE NO.', value: rec.certNo },
     { label: 'ISSUE DATE', value: fmtDate(rec.issueDate).replaceAll('/', '-') },
+    { label: 'EXPIRY DATE', value: fmtDate(rec.expiryDate).replaceAll('/', '-') },
   ];
   return (
     <CertShell
