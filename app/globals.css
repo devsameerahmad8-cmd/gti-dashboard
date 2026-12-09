@@ -499,6 +499,8 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .dash-scope .cert-award { font-family: Georgia,'Times New Roman',serif; font-size: 4.6mm; color: #3d4b5c; }
 .dash-scope .cert-name { font-family: Georgia,'Times New Roman','Liberation Serif',serif; font-weight: 700; font-size: 13mm; line-height: 1.15; letter-spacing: .01em; color: #08274c; margin-top: 1.5mm; display: inline-block; border-bottom: 0.9mm solid #c9a227; padding: 0 10mm 1.2mm; }
 .dash-scope .cert-line { font-family: Georgia,'Times New Roman',serif; font-size: 4.5mm; line-height: 1; color: #5a6b7d; margin-top: 2mm; }
+.dash-scope .cert .cert-name { margin-bottom: 0; } /* 2026-12-09: dashboard app has no Tailwind preflight — without this the name/line <p> margins push the logos onto the footer (bigger QR exposed it) */
+.dash-scope .cert .cert-line { margin-bottom: 0; }
 .dash-scope .cert-trade { margin: 2mm auto 0; width: 150mm; background: linear-gradient(90deg,#0a2f57,#08274c,#0a2f57); border-top: 0.8mm solid #c9a227; border-bottom: 0.8mm solid #c9a227; color: #fff; font-weight: 800; font-size: 6.2mm; letter-spacing: .12em; padding: 2.6mm 0; }
 .dash-scope .cert-trade span { display: block; font-size: 6.2mm; line-height: 1.15; font-weight: 800; color: #fff; letter-spacing: .12em; padding: 0; white-space: nowrap; overflow: hidden; }
 .dash-scope .cert-details { display: flex; width: 212mm; height: auto; margin: 2mm auto 0; background: #fbf8ef; border-top: 0.7mm solid #c9a227; border-bottom: 0.7mm solid #c9a227; border-radius: 0; padding: 3mm 0; }
@@ -528,13 +530,13 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .dash-scope .cert-sign-role { font-size: 3.9mm; line-height: 1.2; font-weight: 700; color: #08274c; margin-top: 0.6mm; }
 .dash-scope .cert-seal { width: 26mm; text-align: center; padding-top: 1mm; }
 .dash-scope .cert-qrbox { position: static; width: 72mm; text-align: center; }
-.dash-scope .cert-qrframe { display: block; width: fit-content; margin: 0 auto; background: #fff; border: 0.6mm solid #c9a227; padding: 1.2mm; position: relative; }
-.dash-scope .cert-qrframe .ih-qr-wrap { width: 17mm; height: 17mm; margin: 0 auto; position: relative; }
+.dash-scope .cert-qrframe { display: block; width: fit-content; margin: 0 auto; background: #fff; border: 0.6mm solid #c9a227; padding: 1.4mm; position: relative; }
+.dash-scope .cert-qrframe .ih-qr-wrap { width: 23mm; height: 23mm; margin: 0 auto; position: relative; }
 .dash-scope .cert-qrframe .ih-qr-wrap img { width: 100%; height: 100%; }
 .dash-scope .cert-qrframe .ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #fff; padding: 0.4mm; border-radius: 50%; }
-.dash-scope .cert-qrframe .ih-qr-centre img { width: 6mm !important; height: 6mm !important; }
-.dash-scope .cert-qr-cap { font-size: 2.9mm; font-weight: 800; color: #08274c; margin-top: 1mm; }
-.dash-scope .cert-qr-url { font-size: 2mm; color: #5a6b7d; margin-top: 0.4mm; }
+.dash-scope .cert-qrframe .ih-qr-centre img { width: 7.5mm !important; height: 7.5mm !important; }
+.dash-scope .cert-qr-cap { font-size: 2.9mm; font-weight: 800; color: #08274c; margin-top: 0.8mm; }
+.dash-scope .cert-qr-url { font-size: 2mm; color: #5a6b7d; margin-top: 0.3mm; }
 .dash-scope .cert-logos { position: static; left: auto; top: auto; display: flex; align-items: center; justify-content: center; gap: 8mm; margin-top: 1mm; }
 .dash-scope .cert-logo-tile { background: #fff; border: 0.8mm solid #c9a227; outline: 0.4mm solid #c9a227; outline-offset: 1mm; border-radius: 1.5mm; padding: 1.8mm 4.5mm; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5mm rgba(201,162,39,.18); }
 .dash-scope .cert-logo-tile img { height: 16mm; object-fit: contain; display: block; }
