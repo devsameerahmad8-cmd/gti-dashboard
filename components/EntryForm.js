@@ -162,9 +162,6 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       <label>Certificate / IRC No. *
         <input type="text" required value={form.certNo} onChange={(e) => set('certNo', e.target.value)} />
       </label>
-      <label>Sticker Number *
-        <input type="text" required value={form.stickerNo} placeholder="e.g. STK-2633456" onChange={(e) => set('stickerNo', e.target.value)} />
-      </label>
       <label>Reference ID *
         <input type="text" required value={form.referenceId} placeholder="e.g. IRC2633456" onChange={(e) => set('referenceId', e.target.value)} />
       </label>

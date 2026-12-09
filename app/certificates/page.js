@@ -23,7 +23,7 @@ export default function CertificatesPage() {
     (!city || r.city === city) &&
     (!company || r.company === company) &&
     (!examiner || r.examiner === examiner) &&
-    (!query || [r.name, r.iqama, r.certNo, r.stickerNo, r.referenceId, r.company, r.trade, r.examiner].join(' ').toLowerCase().includes(query))
+    (!query || [r.name, r.iqama, r.certNo, r.referenceId, r.company, r.trade, r.examiner].join(' ').toLowerCase().includes(query))
   );
   return (
     <div>
@@ -33,7 +33,7 @@ export default function CertificatesPage() {
       <div className="panel" style={{ marginBottom: 16 }}>
         <div className="form" style={{ border: 0, padding: 0, maxWidth: 'none' }}>
           <label>Search
-            <input type="search" value={q} placeholder="Name, ID, certificate, sticker…" onChange={(e) => setQ(e.target.value)} />
+            <input type="search" value={q} placeholder="Name, ID, certificate…" onChange={(e) => setQ(e.target.value)} />
           </label>
           <label>City
             <select value={city} onChange={(e) => setCity(e.target.value)}>
@@ -57,11 +57,11 @@ export default function CertificatesPage() {
         <p style={{ marginTop: 10 }}>{filtered.length} of {records.length} certificates shown.</p>
       </div>
       <table className="list">
-        <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Sticker</th><th>Issued</th><th>Expiry</th><th>PDF</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Issued</th><th>Expiry</th><th>PDF</th><th></th></tr></thead>
         <tbody>
           {filtered.map((r) => (
             <tr key={r.id}>
-              <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{r.stickerNo || '—'}</td><td>{fmtDate(r.issueDate)}</td><td>{fmtDate(r.expiryDate)}</td>
+              <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{fmtDate(r.issueDate)}</td><td>{fmtDate(r.expiryDate)}</td>
               <td>{r.certificatePdf ? <a href={r.certificatePdf.dataUrl} download={r.certificatePdf.name}>PDF</a> : '—'}</td>
               <td>
                 <Link href={'/records/' + r.id + '?view=certificate'}>View certificate</Link>

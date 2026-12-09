@@ -10,7 +10,7 @@ export default function NewEntry() {
       <h1>New Entry</h1>
       <p className="lead">Enter the person&rsquo;s data once and save it. The Card and the Certificate are both generated from this saved information.</p>
       <EntryForm
-        initial={{ name: '', iqama: '', employeeNo: 'NA', company: '', trade: '', certNo: '', stickerNo: '', referenceId: '', issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam' }}
+        initial={{ name: '', iqama: '', employeeNo: 'NA', company: '', trade: '', certNo: '', referenceId: '', issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam' }}
         submitLabel="Save — create Card & Certificate"
         onSubmit={(form) => addRecord(form).then((rec) => router.push('/records/' + rec.id + '?new=1'))}
       />

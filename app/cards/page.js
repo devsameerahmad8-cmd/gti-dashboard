@@ -25,7 +25,7 @@ export default function CardsPage() {
     (!city || r.city === city) &&
     (!company || r.company === company) &&
     (!examiner || r.examiner === examiner) &&
-    (!query || [r.name, r.iqama, r.certNo, r.stickerNo, r.referenceId, r.company, r.trade, r.examiner].join(' ').toLowerCase().includes(query))
+    (!query || [r.name, r.iqama, r.certNo, r.referenceId, r.company, r.trade, r.examiner].join(' ').toLowerCase().includes(query))
   );
   return (
     <div className="cards-page">
@@ -46,7 +46,7 @@ export default function CardsPage() {
       <section className="panel filters-panel" aria-label="Filter cards">
         <div className="filters-grid">
           <label>Search
-            <input type="search" value={q} placeholder="Name, ID, certificate, sticker…" onChange={(e) => setQ(e.target.value)} />
+            <input type="search" value={q} placeholder="Name, ID, certificate…" onChange={(e) => setQ(e.target.value)} />
           </label>
           <label>City
             <select value={city} onChange={(e) => setCity(e.target.value)}>
@@ -72,7 +72,7 @@ export default function CardsPage() {
 
       <div className="table-card">
         <table className="list cards-table">
-          <thead><tr><th className="name-col">Name</th><th className="company-col">Company</th><th>Certificate No.</th><th>Sticker</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
+          <thead><tr><th className="name-col">Name</th><th className="company-col">Company</th><th>Certificate No.</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
           <tbody>
             {filtered.map((r) => {
               const initials = r.name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -91,7 +91,7 @@ export default function CardsPage() {
                 </td>
                 <td className="cell-company"><span className="company-name">{r.company}</span></td>
                 <td className="cell-code">{r.certNo}</td>
-                <td className="cell-code">{r.stickerNo || '—'}</td>
+                
                 <td className="cell-expiry"><span className="expiry-date">{fmtDate(r.expiryDate)}</span><span className={expired ? 'pill pill-expired' : 'pill pill-valid'}>{expired ? 'Expired' : 'Valid'}</span></td>
                 <td className="actions-cell">
                   <div className="row-actions">
