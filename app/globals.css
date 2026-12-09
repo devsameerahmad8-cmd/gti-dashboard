@@ -731,6 +731,7 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ceo-btn { background: #0e8a6d; color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 700; font-size: 14px; cursor: pointer; }
 .ceo-btn:disabled { opacity: .6; cursor: default; }
 .ceo-btn.small { padding: 7px 12px; font-size: 13px; }
+.ceo-btn.danger { background: #b42318; }
 .ceo-pre { background: #0f141a; border: 1px solid #232b34; border-radius: 8px; padding: 14px; font-size: 12px; line-height: 1.6; color: #d7f0e8; overflow-x: auto; white-space: pre; }
 .ceo-empty { text-align: center; padding: 28px 12px 12px; }
 .ceo-empty b { display: block; font-size: 56px; color: #f0f6fc; }

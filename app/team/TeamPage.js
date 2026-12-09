@@ -128,6 +128,33 @@ export default function TeamPage() {
     }
   }
 
+  // Delete the login only — the cards and certificates this employee
+  // made stay in the records, with their name still on them. Asks first:
+  // a delete cannot be undone.
+  async function removeEmployee(emp) {
+    if (!window.confirm(`Delete the employee login for ${emp.name} (${emp.email})? They will no longer be able to sign in. This cannot be undone — but the cards and certificates they created will stay.`)) return;
+    setErr('');
+    setMsg('');
+    try {
+      const r = await fetch('/api/employees', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emp.email }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (j.rulesNeeded) setRulesNeeded(j.rulesSnippet || '');
+        setErr(j.error || 'Could not delete the login.');
+        return;
+      }
+      setMsg(`Login deleted for ${emp.name} (${emp.email}). Their cards and certificates stay as they are.`);
+      load();
+    } catch {
+      setErr('Something went wrong. Try again.');
+    }
+  }
+
   return (
     <div className="ceo-page">
       <h1>Team &amp; accounts</h1>
@@ -203,7 +230,7 @@ export default function TeamPage() {
                   <td>{emp.email}</td>
                   <td>{emp.createdAt ? emp.createdAt.slice(0, 10) : '—'}</td>
                   <td>{emp.active ? 'Active' : 'Deactivated'}</td>
-                  <td>{canCreate !== false && (<button type="button" className="ceo-btn small" onClick={() => toggle(emp)}>{emp.active ? 'Deactivate' : 'Reactivate'}</button>)}</td>
+                  <td>{canCreate !== false && (<span style={{ display: 'inline-flex', gap: '8px' }}><button type="button" className="ceo-btn small" onClick={() => toggle(emp)}>{emp.active ? 'Deactivate' : 'Reactivate'}</button><button type="button" className="ceo-btn small danger" onClick={() => removeEmployee(emp)}>Delete</button></span>)}</td>
                 </tr>
               ))}
             </tbody>
@@ -215,7 +242,8 @@ export default function TeamPage() {
           dashboard, and they cannot see another employee’s work. Only info@gulftechnicalinspection.com
           can create employee logins. Older records with no “Created by”
           stay visible to the CEO only. The CEO sees every employee’s work in the CEO dashboard —
-          counts, Recent records, By employee and the charts.
+          counts, Recent records, By employee and the charts. Delete removes only the sign-in —
+          the cards and certificates that employee made stay, with their name still on them.
         </p>
       </div>
     </div>

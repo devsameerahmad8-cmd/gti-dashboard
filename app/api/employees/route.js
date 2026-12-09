@@ -7,6 +7,7 @@ import {
   createEmployee,
   listEmployees,
   setEmployeeActive,
+  deleteEmployee,
 } from '../../../lib/firestore-rest';
 import { EMPLOYEES_RULES_SNIPPET } from '../../../lib/employee-setup';
 
@@ -114,5 +115,40 @@ export async function PATCH(req) {
   } catch (e) {
     if (isRulesError(e)) return rulesNeededResponse();
     return NextResponse.json({ error: 'Could not update the login. Try again.' }, { status: 500 });
+  }
+}
+
+// Delete an employee login — admin only, same rule as creating one.
+// This removes ONLY the login document in `employees`, so the person
+// can no longer sign in. The cards and certificates they created live
+// in `records` and are not touched. The admin account itself can never
+// be deleted through here.
+export async function DELETE(req) {
+  if (!(await adminOnly())) {
+    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
+  }
+  let email = '';
+  try {
+    const body = await req.json();
+    email = String((body && body.email) || '').trim().toLowerCase();
+  } catch {
+    return NextResponse.json({ error: 'Send the email of the login to delete.' }, { status: 400 });
+  }
+  if (!EMAIL_RE.test(email)) {
+    return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+  }
+  if (email === 'info@gulftechnicalinspection.com') {
+    return NextResponse.json({ error: 'The admin account cannot be deleted.' }, { status: 400 });
+  }
+  try {
+    const existing = await getEmployee(email);
+    if (!existing) {
+      return NextResponse.json({ error: 'No employee login with this email.' }, { status: 404 });
+    }
+    await deleteEmployee(email);
+    return NextResponse.json({ deleted: email });
+  } catch (e) {
+    if (isRulesError(e)) return rulesNeededResponse();
+    return NextResponse.json({ error: 'Could not delete the login. Try again.' }, { status: 500 });
   }
 }
