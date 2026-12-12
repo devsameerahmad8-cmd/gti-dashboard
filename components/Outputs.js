@@ -455,8 +455,8 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
       <div className="cert-corner" style={{ right: '6.6mm', bottom: '6.6mm' }} aria-hidden="true" />
       <div className="cert-head">
         <svg className="cert-head-swoosh" viewBox="0 0 278.6 36" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="190,0 240,0 215,36 165,36" fill="#0F5CE8" />
-          <polygon points="240,0 250,0 225,36 215,36" fill="#22AAFE" />
+          <polygon points="190,0 240,0 215,36 165,36" fill="#0a2f57" />
+          <polygon points="240,0 250,0 225,36 215,36" fill="#08274c" />
         </svg>
         <div className="cert-head-tile"><img src="/card-logos/cert-premium-shield.png" alt="Gulf Technical Inspection" /></div>
         <div className="cert-head-title">GULF TECHNICAL INSPECTION (GTI)</div>
@@ -505,8 +505,8 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
       </div>
       <div className="cert-foot">
         <svg className="cert-foot-swoosh" viewBox="0 0 60 15.5" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="14,0 34,0 26,15.5 6,15.5" fill="#0F5CE8" />
-          <polygon points="8,0 14,0 6,15.5 0,15.5" fill="#22AAFE" />
+          <polygon points="14,0 34,0 26,15.5 6,15.5" fill="#0a2f57" />
+          <polygon points="8,0 14,0 6,15.5 0,15.5" fill="#08274c" />
         </svg>
         <span>gulftechnicalinspection.com <i>|</i> +966 50 962 4697 <i>|</i> info@gulftechnicalinspection.com</span>
       </div>
