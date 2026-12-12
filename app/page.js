@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { loadRecords, fmtDate, isExpired, hasCertificate } from '../lib/store';
 import { loadTodos } from '../lib/todos';
+import { getSession } from '../lib/session';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -29,10 +30,15 @@ export default function Dashboard() {
   const [todos, setTodos] = useState([]);
   const [loadError, setLoadError] = useState(false);
   const [period, setPeriod] = useState('month');
+  // Who is signed in — the name comes from the account itself (the name
+  // entered when the login was created), so the dashboard always shows
+  // the name of the account that is signed in. CEO logins have no stored
+  // name, so their email shows instead.
+  const [session, setSession] = useState(null);
 
   useEffect(() => {
-    Promise.all([loadRecords(), loadTodos().catch(() => [])])
-      .then(([recs, tds]) => { setRecords(recs || []); setTodos(tds || []); })
+    Promise.all([loadRecords(), loadTodos().catch(() => []), getSession().catch(() => null)])
+      .then(([recs, tds, sess]) => { setRecords(recs || []); setTodos(tds || []); setSession(sess || null); })
       .catch(() => { setRecords([]); setLoadError(true); });
   }, []);
 
@@ -104,6 +110,12 @@ export default function Dashboard() {
       ? 'Monday ' + fmtDate(weekStartStr) + ' \u2013 Sunday ' + fmtDate(weekEndStr)
       : new Date(todayStr + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+  // Name of the signed-in account, for the header. Falls back to the
+  // generic line when nobody is signed in (or the session cannot be read).
+  const accountName = session
+    ? (session.role === 'employee' ? (session.name || session.email) : session.email)
+    : '';
+
   const soonest = [...expiringSoon].sort((a, b) => (a.expiryDate || '').localeCompare(b.expiryDate || '')).slice(0, 5);
   const recent = [...records].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 5);
   const openTodos = todos.filter((t) => !t.done).length;
@@ -118,7 +130,7 @@ export default function Dashboard() {
         <div>
           <h1>Dashboard</h1>
           <p>Gulf Technical Inspection — cards and certificates, at a glance.</p>
-          <p className="tiles-role">Employee view — generate cards and certificates, and see your own result below.</p>
+          <p className="tiles-role">{accountName ? `Signed in as ${accountName} — generate cards and certificates, and see your own result below.` : 'Employee view — generate cards and certificates, and see your own result below.'}</p>
         </div>
         <div className="crumb">Home &gt; Dashboard</div>
       </div>
