@@ -128,9 +128,9 @@ export default function Dashboard() {
     <div className="dash-home">
       <div className="tiles-topbar">
         <div>
-          <h1>Dashboard</h1>
-          <p>Gulf Technical Inspection — cards and certificates, at a glance.</p>
-          <p className="tiles-role">{accountName ? `Signed in as ${accountName} — generate cards and certificates, and see your own result below.` : 'Employee view — generate cards and certificates, and see your own result below.'}</p>
+          <h1>{accountName || 'Dashboard'}</h1>
+          <p>Dashboard — Gulf Technical Inspection, cards and certificates at a glance.</p>
+          <p className="tiles-role">{accountName ? 'Generate cards and certificates, and see your own result below.' : 'Employee view — generate cards and certificates, and see your own result below.'}</p>
         </div>
         <div className="crumb">Home &gt; Dashboard</div>
       </div>
