@@ -2,20 +2,17 @@
 import { Qr } from './Outputs';
 import { fmtDate, isWelder, verificationCode, verificationUrl } from '../lib/store';
 
-// Public verification result — rebuilt 2026-12-08 to look like the
-// certificate-style validation result Sameer sent: a thin dark frame with
-// teal/dark corner accents, GTI logo centred at the top, photo, underlined
-// name, trade, certification number and expiry, two signatures at the
-// bottom with the QR in the centre and the accreditation logos below it, plus a faint repeated
-// GTI shield watermark across the background behind all content.
+// Public verification result — redesigned 2026-12-14 at Sameer's request:
+// NOT like Inspectify. GTI's own premium look — deep navy header band with
+// the shield in a gold ring, a clear VALID / EXPIRED status pill, gold
+// frame, photo in a gold frame, trade ribbon, detail boxes, signature +
+// QR, accreditation logos and a navy contact footer. No teal corners.
 //
-// GTI branding only — GTI shield and GTI contacts throughout. It is NOT
-// a copy of Inspectify's validation card: no Inspectify name, logo or
-// watermark anywhere. The sticker number is a lookup key only and is
-// NEVER shown in the result; the GTI contact number (+966 50 962 4697)
-// stays visible in the result, as Sameer asked.
-// Same display as the main site's /verification page, written with
-// inline styles because this repo uses plain CSS, not Tailwind.
+// GTI branding only — GTI shield and GTI contacts throughout. The sticker
+// number is a lookup key only and is NEVER shown in the result; the GTI
+// contact number (+966 50 962 4697) stays visible, as Sameer asked.
+// Same display on both sites, written with inline styles so the print
+// iframe (which copies stylesheets) renders it identically.
 function dashDate(iso) {
   const d = fmtDate(iso);
   return d === '—' ? d : d.replaceAll('/', '-');
@@ -52,19 +49,6 @@ function examinerSigSrc(rec) {
   if (plain === 'mehtab ur rahman') return '/card-logos/examiner-signature-mehtab.png';
   if (plain === 'ziad') return '/card-logos/examiner-signature-ziad.png';
   return '';
-}
-
-// Teal + dark-navy diagonal corner accent, like the framed validation
-// result Sameer sent (teal band with a dark corner triangle). Flip it
-// for the bottom-right corner.
-function Corner({ flip }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 110 110" style={{ position: 'absolute', width: 110, height: 110, pointerEvents: 'none', ...(flip ? { right: 0, bottom: 0, transform: 'rotate(180deg)' } : { top: 0, left: 0 }) }}>
-      <polygon points="0,0 46,0 0,46" fill="#16233a" />
-      <polygon points="0,64 64,0 86,0 0,86" fill="#1fbfa5" />
-      <polygon points="0,86 86,0 92,0 0,92" fill="#16233a" opacity="0.25" />
-    </svg>
-  );
 }
 
 // Print ONLY the verification result card (never the whole page).
@@ -126,6 +110,14 @@ export function VerificationCertificate({ record: rec }) {
   const url = verificationUrl(rec);
   const tradeLine = welder ? 'Welder — ' + (rec.weldingProcess || '—') : (rec.trade || '').toUpperCase();
   const sigSrc = examinerSigSrc(rec);
+  const statusStyle = {
+    Valid: { bg: '#12805c', label: 'VALID' },
+    Expired: { bg: '#b42318', label: 'EXPIRED' },
+    'Expiring soon': { bg: '#b54708', label: 'EXPIRING SOON' },
+  }[status];
+  const detailBox = { background: '#f2f6fc', border: '1px solid #dce7f5', borderRadius: 12, padding: '13px 16px' };
+  const detailLabel = { fontSize: 10, fontWeight: 800, letterSpacing: '.2em', color: '#7a8aa3' };
+  const detailValue = { marginTop: 5, fontSize: 17, fontWeight: 900, color: '#08274c', overflowWrap: 'anywhere' };
 
   return (
     <>
@@ -136,76 +128,136 @@ export function VerificationCertificate({ record: rec }) {
   body * { visibility: hidden !important; }
   .verification-print-area, .verification-print-area * { visibility: visible !important; }
   .verification-print-area { position: absolute !important; left: 0; right: 0; top: 0; width: 100%; max-width: 170mm; margin: 0 auto !important; }
-  .verification-print-watermark { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .verification-print-area * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }`}</style>
-    <div className="verification-print-area" style={{ position: 'relative', overflow: 'hidden', border: '1.5px solid #16233a', borderRadius: 6, background: '#fff', boxShadow: '0 1px 3px rgba(15,42,68,.08)' }}>
-      <Corner />
-      <Corner flip />
+    <div className="verification-print-area" style={{ position: 'relative', overflow: 'hidden', borderRadius: 18, background: '#fff', border: '1px solid #d9c27a', boxShadow: '0 18px 44px rgba(8,39,76,.16)', fontFamily: 'Arial, Helvetica, sans-serif', color: '#10233f' }}>
+      {/* Navy header band: shield in a gold ring, company name, status pill */}
+      <div style={{ position: 'relative', background: 'linear-gradient(115deg,#061d3a 0%,#08274c 45%,#0a3a73 78%,#0f5ce8 130%)', padding: '22px 28px 20px', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+        <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#fff', border: '2px solid #c9a227', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+          <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" style={{ width: 46, height: 46, objectFit: 'contain' }} />
+        </div>
+        <div style={{ flex: 1, minWidth: 220 }}>
+          <div style={{ fontSize: 23, fontWeight: 900, letterSpacing: '.03em', color: '#fff', lineHeight: 1.15 }}>GULF TECHNICAL INSPECTION</div>
+          <div style={{ marginTop: 5, fontSize: 11, fontWeight: 700, letterSpacing: '.32em', color: '#e3c565' }}>INSPECTION&nbsp;|&nbsp;TRAINING&nbsp;|&nbsp;CERTIFICATION</div>
+        </div>
+        <div style={{ textAlign: 'right' }}>
+          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.28em', color: '#bcd8f5' }}>CERTIFICATE VERIFICATION</div>
+          <div style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 7, background: statusStyle.bg, color: '#fff', fontSize: 14, fontWeight: 900, letterSpacing: '.08em', padding: '7px 16px', borderRadius: 999 }}>
+            {status === 'Expired' ? (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" /></svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            )}
+            {statusStyle.label}
+          </div>
+        </div>
+      </div>
+      <div style={{ height: 4, background: 'linear-gradient(90deg,#c9a227,#e3c565 45%,#c9a227)' }} />
 
-      {/* Faint GTI shield watermark, repeated across the background behind
-          all content — low opacity so no text is hidden. */}
-      <div aria-hidden="true" className="verification-print-watermark" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.03, backgroundImage: 'url(/card-logos/gti-shield.png)', backgroundRepeat: 'repeat', backgroundSize: '120px 120px', WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} />
+      {/* One faint shield watermark behind the body */}
+      <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" className="verification-print-watermark" style={{ position: 'absolute', left: '50%', top: '56%', transform: 'translate(-50%,-50%)', width: 340, opacity: 0.045, pointerEvents: 'none' }} />
 
-      {/* GTI header, centred like the reference */}
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '28px 40px 0', textAlign: 'center' }}>
-        <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" style={{ height: 48, width: 48, objectFit: 'contain' }} />
-        <div style={{ marginTop: 8, fontSize: 20, fontWeight: 800, letterSpacing: '.04em', color: 'var(--navy)' }}>GULF TECHNICAL INSPECTION</div>
-        <div style={{ marginTop: 4, fontSize: 11, fontWeight: 700, letterSpacing: '.3em', color: '#3ba8d8' }}>INSPECTION&nbsp;|&nbsp;TRAINING&nbsp;|&nbsp;CERTIFICATION</div>
+      {/* Holder: photo in a gold frame, name, trade ribbon */}
+      <div style={{ position: 'relative', padding: '28px 32px 8px', display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div style={{ padding: 5, borderRadius: 16, background: 'linear-gradient(160deg,#e3c565,#c9a227)', flexShrink: 0, margin: '0 auto' }}>
+          {rec.photo ? (
+            <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ display: 'block', width: 132, height: 152, borderRadius: 12, objectFit: 'cover' }} />
+          ) : (
+            <div style={{ width: 132, height: 152, borderRadius: 12, background: '#0a2f57', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 40, fontWeight: 900 }}>{initials(rec.name)}</div>
+          )}
+        </div>
+        <div style={{ flex: 1, minWidth: 260 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.26em', color: '#c9a227' }}>CERTIFICATE HOLDER</div>
+          <div style={{ marginTop: 6, fontSize: 30, fontWeight: 900, letterSpacing: '.02em', color: '#08274c', textTransform: 'uppercase', lineHeight: 1.15 }}>{rec.name}</div>
+          <div style={{ marginTop: 8, fontSize: 14, color: '#5b6b82' }}>has successfully completed the training session in</div>
+          <div style={{ marginTop: 12, display: 'inline-block', background: 'linear-gradient(90deg,#08274c,#0a3a73)', color: '#fff', fontSize: 17, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', padding: '10px 20px', borderRadius: 10, borderBottom: '3px solid #c9a227' }}>{tradeLine}</div>
+        </div>
       </div>
 
-      {/* Certificate body */}
-      <div style={{ position: 'relative', zIndex: 1, padding: '24px 32px 32px', textAlign: 'center' }}>
-        {rec.photo ? (
-          <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ margin: '0 auto', height: 132, width: 112, borderRadius: 8, border: '1px solid var(--border)', objectFit: 'cover' }} />
-        ) : (
-          <div style={{ margin: '0 auto', height: 132, width: 112, borderRadius: 8, background: 'var(--navy)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 32, fontWeight: 800, WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}>{initials(rec.name)}</div>
-        )}
-        <p style={{ display: 'inline-block', margin: '20px 0 0', borderBottom: '2px solid var(--navy)', paddingBottom: 4, fontSize: 22, fontWeight: 800, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--navy)' }}>{rec.name}</p>
-        <p style={{ margin: '12px 0 0', fontSize: 14, color: 'var(--muted)' }}>has completed training session in</p>
-        <p style={{ margin: '4px 0 0', fontSize: 18, fontWeight: 800, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--navy)' }}>{tradeLine}</p>
-        <p style={{ margin: '16px 0 0', fontSize: 14, color: 'var(--muted)' }}>Certification number <strong style={{ color: 'var(--navy)' }}>{rec.certNo || code}</strong></p>
-        <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--muted)' }}>will be expired on <strong style={{ color: status === 'Expired' ? '#b42318' : 'var(--navy)' }}>{dashDate(rec.expiryDate)}</strong>.</p>
-        <p style={{ margin: '8px 0 0', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>GTI Contact <strong style={{ color: 'var(--navy)' }}>+966 50 962 4697</strong></p>
+      {/* Detail boxes */}
+      <div style={{ position: 'relative', padding: '20px 32px 4px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12 }}>
+        <div style={detailBox}>
+          <div style={detailLabel}>CERTIFICATE NO.</div>
+          <div style={detailValue}>{rec.certNo || code}</div>
+        </div>
+        <div style={detailBox}>
+          <div style={detailLabel}>DATE OF ISSUE</div>
+          <div style={detailValue}>{dashDate(rec.issueDate)}</div>
+        </div>
+        <div style={detailBox}>
+          <div style={detailLabel}>EXPIRY DATE</div>
+          <div style={{ ...detailValue, color: status === 'Expired' ? '#b42318' : '#08274c' }}>{dashDate(rec.expiryDate)}</div>
+        </div>
+        <div style={detailBox}>
+          <div style={detailLabel}>COMPANY</div>
+          <div style={detailValue}>{rec.company || '—'}</div>
+        </div>
         {welder ? (
-          <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--muted)' }}>Welding Process: <strong style={{ color: 'var(--navy)' }}>{rec.weldingProcess || '—'}</strong>&nbsp;•&nbsp; WPS No.: <strong style={{ color: 'var(--navy)' }}>{rec.wpsNo || '—'}</strong></p>
-        ) : null}
-        {status === 'Expired' ? (
-          <p style={{ maxWidth: 480, margin: '12px auto 0', border: '1px solid #f5c66b', background: '#fffbeb', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>This certificate has passed its expiry date. Contact the duty desk to check its current status.</p>
-        ) : null}
-
-        {/* One signature only — the record's examiner (Cluster Director). */}
-        <div style={{ maxWidth: 560, margin: '28px auto 0', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, borderTop: '1px solid var(--border)', paddingTop: 20 }}>
-          <div style={{ textAlign: 'left' }}>
-            {sigSrc ? (
-              <img src={sigSrc} alt={'Signature of ' + rec.examiner} style={{ height: 36, objectFit: 'contain' }} />
-            ) : (
-              <div style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 24, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
-            )}
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 4, marginTop: 4 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{rec.examiner || '—'}</div>
-              <div style={{ fontSize: 11, color: 'var(--muted)' }}>Cluster Director</div>
+          <>
+            <div style={detailBox}>
+              <div style={detailLabel}>WELDING PROCESS</div>
+              <div style={detailValue}>{rec.weldingProcess || '—'}</div>
             </div>
-          </div>
-          <div style={{ flexShrink: 0, textAlign: 'center' }}>
-            <Qr text={url} size={104} />
-            <div style={{ marginTop: 8, fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>{code}</div>
-            <div style={{ fontSize: 11, color: 'var(--muted)' }}>Scan to verify</div>
-          </div>
-        </div>
+            <div style={detailBox}>
+              <div style={detailLabel}>WPS NO.</div>
+              <div style={detailValue}>{rec.wpsNo || '—'}</div>
+            </div>
+          </>
+        ) : null}
+      </div>
 
-        {/* Accreditation logos */}
-        <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 20 }}>
-          {[
-            ['/card-logos/iadc-trans.png', 'IADC'],
-            ['/card-logos/ias-trans.png', 'IAS Accredited'],
-            ['/card-logos/iaf-trans.png', 'IAF — International Accreditation Forum'],
-            ['/card-logos/leea-trans.png', 'LEEA'],
-            ['/card-logos/vision-2030-trans.png', 'Vision 2030'],
-          ].map(([src, alt]) => (
-            <img key={src} src={src} alt={alt} style={{ height: 32, objectFit: 'contain' }} />
-          ))}
+      {/* Status note */}
+      {status === 'Expired' ? (
+        <div style={{ position: 'relative', margin: '16px 32px 0', background: '#fdecea', border: '1px solid #f5c6c0', borderRadius: 12, padding: '12px 16px', fontSize: 13.5, color: '#8a1f16', fontWeight: 600 }}>
+          This certificate expired on <strong>{dashDate(rec.expiryDate)}</strong>. Contact Gulf Technical Inspection at <strong>+966 50 962 4697</strong> to check its current status.
         </div>
-        <p style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 11, color: 'var(--muted)' }}>gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;info@gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;+966 50 962 4697</p>
+      ) : status === 'Expiring soon' ? (
+        <div style={{ position: 'relative', margin: '16px 32px 0', background: '#fffaeb', border: '1px solid #f5d9a8', borderRadius: 12, padding: '12px 16px', fontSize: 13.5, color: '#7a3a06', fontWeight: 600 }}>
+          This certificate is <strong>valid</strong> but expires soon, on <strong>{dashDate(rec.expiryDate)}</strong>. GTI Contact <strong>+966 50 962 4697</strong>
+        </div>
+      ) : (
+        <div style={{ position: 'relative', margin: '16px 32px 0', background: '#e6f4ee', border: '1px solid #bfe3d2', borderRadius: 12, padding: '12px 16px', display: 'flex', gap: 10, alignItems: 'center' }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" fill="#12805c" /><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <div style={{ fontSize: 13.5, color: '#0c5c40', fontWeight: 600 }}>This certificate is <strong>valid</strong> and recorded with Gulf Technical Inspection. GTI Contact <strong>+966 50 962 4697</strong></div>
+        </div>
+      )}
+
+      {/* Signature + QR */}
+      <div style={{ position: 'relative', margin: '22px 32px 0', paddingTop: 20, borderTop: '1px solid #e3ebf5', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
+        <div>
+          {sigSrc ? (
+            <img src={sigSrc} alt={'Signature of ' + rec.examiner} style={{ height: 42, objectFit: 'contain' }} />
+          ) : (
+            <div style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 26, color: '#08274c' }}>{rec.examiner || '—'}</div>
+          )}
+          <div style={{ marginTop: 6, borderTop: '2px solid #c9a227', paddingTop: 6, minWidth: 190 }}>
+            <div style={{ fontSize: 13, fontWeight: 900, color: '#08274c' }}>{rec.examiner || '—'}</div>
+            <div style={{ fontSize: 11.5, color: '#5b6b82', marginTop: 2 }}>Examiner — Cluster Director</div>
+          </div>
+        </div>
+        <div style={{ textAlign: 'center', border: '1px solid #dce7f5', borderRadius: 14, padding: '12px 14px', background: '#fff' }}>
+          <Qr text={url} size={104} />
+          <div style={{ marginTop: 8, fontSize: 12.5, fontWeight: 900, color: '#08274c' }}>{code}</div>
+          <div style={{ fontSize: 11, color: '#5b6b82', marginTop: 2 }}>Scan to verify</div>
+        </div>
+      </div>
+
+      {/* Accreditation logos */}
+      <div style={{ position: 'relative', margin: '24px 32px 0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
+        {[
+          ['/card-logos/iadc-trans.png', 'IADC'],
+          ['/card-logos/ias-trans.png', 'IAS Accredited'],
+          ['/card-logos/iaf-trans.png', 'IAF — International Accreditation Forum'],
+          ['/card-logos/leea-trans.png', 'LEEA'],
+          ['/card-logos/vision-2030-trans.png', 'Vision 2030'],
+        ].map(([src, alt]) => (
+          <img key={src} src={src} alt={alt} style={{ height: 34, objectFit: 'contain' }} />
+        ))}
+      </div>
+
+      {/* Navy contact footer */}
+      <div style={{ position: 'relative', marginTop: 24, background: 'linear-gradient(90deg,#061d3a,#08274c 55%,#0a3a73)', padding: '14px 28px', textAlign: 'center', fontSize: 12.5, color: '#dbe7f5' }}>
+        <strong style={{ color: '#e3c565' }}>gulftechnicalinspection.com</strong>&nbsp;&nbsp;•&nbsp;&nbsp;info@gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;+966 50 962 4697
       </div>
     </div>
     </>
