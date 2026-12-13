@@ -173,12 +173,32 @@ export function VerificationCertificate({ record: rec }) {
 
       {/* Holder: arch photo in a gold frame, serif name, trade */}
       <div style={{ position: 'relative', padding: '30px 48px 0', textAlign: 'center' }}>
-        <div style={{ width: 138, margin: '0 auto', padding: 5, borderRadius: '74px 74px 16px 16px', background: 'linear-gradient(170deg,#e9d18a,#c9a227 55%,#a9871f)', boxShadow: '0 14px 28px rgba(8,39,76,.20)' }}>
-          {rec.photo ? (
-            <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ display: 'block', width: 128, height: 154, borderRadius: '70px 70px 12px 12px', objectFit: 'cover' }} />
-          ) : (
-            <div style={{ width: 128, height: 154, borderRadius: '70px 70px 12px 12px', background: 'linear-gradient(180deg,#0d3a73,#08274c)', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 42, fontWeight: 900, fontFamily: 'Georgia, serif' }}>{initials(rec.name)}</div>
-          )}
+        {/* Holder photo: layered gold arch frame, white mat, golden halo,
+            shine — the hero image of the result (2026-12-14). */}
+        <div style={{ position: 'relative', width: 196, margin: '0 auto' }}>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%,-50%)', width: 250, height: 250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(227,197,101,.38) 0%,rgba(227,197,101,.14) 45%,rgba(227,197,101,0) 70%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'relative', padding: 6, borderRadius: '88px 88px 18px 18px', background: 'linear-gradient(165deg,#f2dd9a 0%,#d9b64a 38%,#a9871f 72%,#e3c565 100%)', boxShadow: '0 22px 40px rgba(8,39,76,.28),inset 0 1px 0 rgba(255,255,255,.7)' }}>
+            <div style={{ padding: 5, borderRadius: '82px 82px 14px 14px', background: '#fff', boxShadow: 'inset 0 0 0 1px #e7d194' }}>
+              <div style={{ position: 'relative', width: 174, height: 204, borderRadius: '78px 78px 11px 11px', overflow: 'hidden', background: 'linear-gradient(180deg,#0d3a73,#08274c)', boxShadow: 'inset 0 0 0 1.5px rgba(201,162,39,.65)' }}>
+                {rec.photo ? (
+                  <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <>
+                    <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 120, opacity: 0.14 }} />
+                    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 54, fontWeight: 900, fontFamily: 'Georgia, serif', textShadow: '0 3px 14px rgba(0,0,0,.35)' }}>{initials(rec.name)}</div>
+                  </>
+                )}
+                <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,0) 55%)', pointerEvents: 'none' }} />
+              </div>
+            </div>
+          </div>
+          <div aria-hidden="true" style={{ position: 'relative', margin: '14px auto 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+            <div style={{ width: 44, height: 1.5, background: 'linear-gradient(90deg,transparent,#c9a227)' }} />
+            <div style={{ width: 7, height: 7, background: '#c9a227', transform: 'rotate(45deg)' }} />
+            <div style={{ width: 9, height: 9, background: '#0a2f57', transform: 'rotate(45deg)', border: '1.5px solid #c9a227' }} />
+            <div style={{ width: 7, height: 7, background: '#c9a227', transform: 'rotate(45deg)' }} />
+            <div style={{ width: 44, height: 1.5, background: 'linear-gradient(90deg,#c9a227,transparent)' }} />
+          </div>
         </div>
         <div style={{ marginTop: 22, fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 16, color: '#5b6b82' }}>This is to certify that</div>
         <div style={{ marginTop: 8, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 36, fontWeight: 700, letterSpacing: '.04em', color: '#08274c', textTransform: 'uppercase', lineHeight: 1.15 }}>{rec.name}</div>
