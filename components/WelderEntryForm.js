@@ -59,6 +59,8 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
   const [sigMsg, setSigMsg] = useState('');
+  // Signature upload stays hidden until '+ Add new inspector' is clicked (Sameer, 2026-12-14).
+  const [showSigUpload, setShowSigUpload] = useState(false);
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
@@ -189,7 +191,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
 
       <label>Examiner / Inspector Name *
         <select required value={form.examiner} onChange={(e) => {
-          if (e.target.value === '__add__') { setShowInspector(true); return; }
+          if (e.target.value === '__add__') { setShowInspector(true); setShowSigUpload(true); return; }
           setShowInspector(false); set('examiner', e.target.value); set('examinerSignature', loadInspectorSignature(e.target.value));
         }}>
           <option value="">— Select inspector —</option>
@@ -287,17 +289,24 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
         {!form.photo && <span style={{ fontWeight: 400, color: '#667085' }}>If no photo is added, the card shows the silhouette placeholder.</span>}
       </label>
 
-<label className="full">Inspector signature (optional)
-        <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+{(showInspector || showSigUpload || form.examinerSignature) && (
+      <div className="full">
+        <div style={{ fontWeight: 700, marginBottom: 8 }}>Inspector signature</div>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 9, background: 'linear-gradient(90deg,#08274c,#0a3a73)', color: '#fff', borderBottom: '3px solid #c9a227', borderRadius: 10, padding: '13px 24px', fontSize: 15, fontWeight: 900, letterSpacing: '.03em', cursor: 'pointer', boxShadow: '0 8px 18px rgba(8,39,76,.22)' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" stroke="#e3c565" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {form.examinerSignature ? 'Change signature' : 'Upload signature'}
+            <input type="file" accept="image/*" onChange={onSignature} style={{ display: 'none' }} />
+          </label>
           {form.examinerSignature
-            ? <img src={form.examinerSignature} alt="Inspector signature preview" style={{ height: 52, maxWidth: 220, objectFit: 'contain', background: '#fff', border: '1px solid #cbd5e1', borderRadius: 8, padding: 4 }} />
+            ? <img src={form.examinerSignature} alt="Inspector signature preview" style={{ height: 56, maxWidth: 230, objectFit: 'contain', background: '#fff', border: '1px solid #cbd5e1', borderRadius: 8, padding: 4 }} />
             : null}
-          <input type="file" accept="image/*" onChange={onSignature} style={{ border: 0, padding: 0 }} />
-          {form.examinerSignature && <button type="button" className="btn ghost" onClick={() => { set('examinerSignature', ''); saveInspectorSignature(form.examiner, ''); setSigMsg(''); }}>Remove signature</button>}
-        </span>
-        <span style={{ fontWeight: 400, color: '#667085' }}>For a new inspector: upload a photo of his signature (dark pen on white paper). The white background is removed automatically, and it is saved for this inspector — next time you select him, it fills in by itself. Mehtab, Ziad and Muhammad already have signatures built in.</span>
-        {sigMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{sigMsg}</span>}
-      </label>
+          {form.examinerSignature && <button type="button" className="btn ghost" onClick={() => { set('examinerSignature', ''); saveInspectorSignature(form.examiner, ''); setSigMsg(''); }}>Remove</button>}
+        </div>
+        <div style={{ fontWeight: 400, color: '#667085', marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>Upload a photo of the new inspector&apos;s signature (dark pen on white paper). The white background is removed automatically, and it is saved for this inspector — next time you select him, it fills in by itself.</div>
+        {sigMsg && <div style={{ fontWeight: 400, color: '#667085', marginTop: 4, fontSize: 13.5 }}>{sigMsg}</div>}
+      </div>
+      )}
 
       <label>Created by (your name)
         <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
