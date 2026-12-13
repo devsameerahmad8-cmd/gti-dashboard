@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { headers, cookies } from 'next/headers';
 import { verifyAdminCookie, verifySessionCookie } from '../lib/auth';
+import SwRegister from './sw-register';
 import './globals.css';
 
 const GROUPS = [
@@ -155,7 +156,23 @@ const CEO_GROUPS = [
   },
 ];
 
-export const metadata = { title: 'GTI Dashboard — Gulf Technical Inspection', description: 'Enter data once, get a Card and a Certificate.' };
+export const metadata = {
+  title: 'GTI Dashboard — Gulf Technical Inspection',
+  description: 'Enter data once, get a Card and a Certificate.',
+  // Installable on a phone home screen (PWA): manifest + navy theme + icons.
+  manifest: '/manifest.json',
+  themeColor: '#08274c',
+  appleWebApp: { capable: true, title: 'GTI Dashboard', statusBarStyle: 'default' },
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+};
+
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   const pathname = headers().get('x-pathname') || '';
@@ -174,7 +191,7 @@ export default function RootLayout({ children }) {
   if (bare) {
     return (
       <html lang="en">
-        <body>{children}</body>
+        <body><SwRegister />{children}</body>
       </html>
     );
   }
@@ -182,6 +199,7 @@ export default function RootLayout({ children }) {
     return (
       <html lang="en">
         <body>
+          <SwRegister />
           <div className="ceo-scope">
             <div className="ceo-shell">
               <aside className="ceo-sidebar">
@@ -221,6 +239,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <SwRegister />
         <div className="shell">
           <aside className="sidebar">
             <div className="brand">
