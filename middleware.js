@@ -8,6 +8,9 @@ function isPublic(pathname) {
   // Card/logo images used by the public verification result — the
   // result page is public, so its images must load without signing in.
   if (pathname.startsWith('/card-logos')) return true;
+  // PWA install files — the browser fetches these without signing in,
+  // so they must load for the dashboard to install as a phone app.
+  if (pathname === '/manifest.json' || pathname === '/sw.js' || pathname.startsWith('/icons/')) return true;
   if (pathname.startsWith('/api/login') || pathname.startsWith('/api/logout')) return true;
   if (pathname.startsWith('/_next/') || pathname === '/favicon.ico') return true;
   return false;
