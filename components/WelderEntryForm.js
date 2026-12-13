@@ -129,9 +129,30 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     if (!file.type.startsWith('image/')) { setSigMsg('Please choose an image file.'); return; }
     processSignatureImage(file).then((dataUrl) => {
       set('examinerSignature', dataUrl);
-      saveInspectorSignature(form.examiner, dataUrl);
-      setSigMsg('Signature added for ' + (form.examiner || 'this inspector') + '.');
+      const targetName = (showInspector && newInspector.trim()) ? newInspector.trim() : form.examiner;
+      saveInspectorSignature(targetName, dataUrl);
+      setSigMsg('Signature added for ' + (targetName || 'this inspector') + '.');
     }).catch(() => setSigMsg('Could not read that image.'));
+  }
+
+  // Rotate the uploaded signature 90 degrees (phone photos are
+  // often sideways).
+  function rotateSignature() {
+    if (!form.examinerSignature) return;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.height; canvas.height = img.width;
+      const ctx = canvas.getContext('2d');
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(img, -img.width / 2, -img.height / 2);
+      const dataUrl = canvas.toDataURL('image/png');
+      set('examinerSignature', dataUrl);
+      const targetName = (showInspector && newInspector.trim()) ? newInspector.trim() : form.examiner;
+      saveInspectorSignature(targetName, dataUrl);
+    };
+    img.src = form.examinerSignature;
   }
 
   function submit(e) {
@@ -205,7 +226,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
             <input type="text" value={newInspector} placeholder="Inspector name" onChange={(e) => setNewInspector(e.target.value)} />
             <button type="button" className="btn ghost" onClick={() => {
               if (!newInspector.trim()) return;
-              addInspector(newInspector).then((list) => { setInspectors(list); }); set('examiner', newInspector.trim()); set('examinerSignature', loadInspectorSignature(newInspector.trim()));
+              addInspector(newInspector).then((list) => { setInspectors(list); }); set('examiner', newInspector.trim()); if (form.examinerSignature) { saveInspectorSignature(newInspector.trim(), form.examinerSignature); } else { set('examinerSignature', loadInspectorSignature(newInspector.trim())); }
               setNewInspector(''); setShowInspector(false);
             }}>Add</button>
           </span>
@@ -301,6 +322,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
           {form.examinerSignature
             ? <img src={form.examinerSignature} alt="Inspector signature preview" style={{ height: 56, maxWidth: 230, objectFit: 'contain', background: '#fff', border: '1px solid #cbd5e1', borderRadius: 8, padding: 4 }} />
             : null}
+          {form.examinerSignature && <button type="button" className="btn ghost" onClick={rotateSignature}>Rotate</button>}
           {form.examinerSignature && <button type="button" className="btn ghost" onClick={() => { set('examinerSignature', ''); saveInspectorSignature(form.examiner, ''); setSigMsg(''); }}>Remove</button>}
         </div>
         <div style={{ fontWeight: 400, color: '#667085', marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>Upload a photo of the new inspector&apos;s signature (dark pen on white paper). The white background is removed automatically, and it is saved for this inspector — next time you select him, it fills in by itself.</div>
