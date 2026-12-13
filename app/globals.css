@@ -755,3 +755,109 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .pw-toggle:focus-visible { outline: 2px solid var(--sand); }
 .ceo-form .pw-toggle { color: #8fa3b8; }
 .ceo-form .pw-toggle:hover { color: #fff; }
+
+/* --- Mobile UI pass, 2026-12-13 (Sameer: check the UI in the phone app,
+   make it easy to use and more beautiful) ---
+   Audit at 390px found: the full sidebar stacked above every page (staff
+   scrolled past ~20 links before any content), no active-page highlight
+   in the employee menu, 32px icon buttons, 14px inputs (iOS zooms on
+   focus below 16px), and the Cards table cut off sideways. Fixes below
+   are phone-only (max-width 800px / 700px); desktop is unchanged. Card
+   and certificate designs are NOT touched. --- */
+
+/* Active page in the sidebar (employee menu had none; CEO already had it). */
+.nav-link.active { background: var(--navy-2); color: #fff; box-shadow: inset 3px 0 0 var(--sand); }
+
+/* Phone chrome: hidden on desktop, shown below 800px. */
+.mobile-topbar, .mobile-backdrop, .mobile-bottomnav { display: none; }
+
+@media (max-width: 800px) {
+  /* --- Top bar + slide-in drawer + bottom bar --- */
+  .mobile-topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 61; background: var(--navy); color: #fff; padding: 8px 12px; min-height: 56px; box-shadow: 0 2px 10px rgba(6, 20, 38, .25); }
+  .mobile-menu-btn { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; background: transparent; border: 0; border-radius: 10px; color: #fff; cursor: pointer; }
+  .mobile-menu-btn:active { background: var(--navy-2); }
+  .mobile-topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.01em; min-width: 0; }
+  .mobile-topbar-brand img { height: 32px; width: auto; display: block; }
+  .mobile-topbar-spacer { flex: 1; }
+  .mobile-backdrop { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(6, 20, 38, .55); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  body.mobile-nav-open .mobile-backdrop { opacity: 1; pointer-events: auto; }
+  body.mobile-nav-open { overflow: hidden; }
+
+  /* Sidebar becomes a drawer instead of a wall of links above content.
+     It slides in under the top bar, so the X button stays visible to
+     close it; its own brand sits below the bar (56px top padding). */
+  .sidebar, .ceo-sidebar { position: fixed; top: 0; left: 0; bottom: 0; height: 100dvh; width: 288px; max-width: 86vw; z-index: 60; transform: translateX(-105%); transition: transform .25s ease; box-shadow: 0 0 40px rgba(6, 20, 38, .45); padding: 56px 16px 24px; }
+  body.mobile-nav-open .sidebar, body.mobile-nav-open .ceo-sidebar { transform: translateX(0); }
+  .sidebar .brand, .ceo-sidebar .ceo-brand { padding-top: 12px; }
+  .nav-link, .ceo-nav-link { padding: 13px 12px; }
+
+  /* Sticky bottom bar: the five daily actions, thumb-friendly. */
+  .mobile-bottomnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15, 42, 68, .10); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bottomnav-link { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 4px; min-height: 52px; justify-content: center; text-decoration: none; color: var(--muted); font-size: 11px; font-weight: 700; border-radius: 10px; }
+  .mobile-bottomnav-link.active { color: var(--navy); }
+  .mobile-bottomnav-link.active svg { color: var(--navy); }
+  .mobile-bottomnav-new { color: var(--navy); }
+  .mobile-bottomnav-plus { width: 48px; height: 36px; border-radius: 999px; background: var(--sand); color: var(--navy); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(15, 42, 68, .25); }
+  .mobile-bottomnav-new.active .mobile-bottomnav-plus { background: var(--navy); color: #fff; }
+
+  /* Content clears the top bar and bottom bar. */
+  .main { padding: 16px 16px 96px; }
+  .ceo-main { padding: 16px 16px 96px; }
+  h1 { font-size: 24px; }
+  .tiles-topbar { padding: 18px; }
+  .dash-home .tiles-topbar { padding: 18px; }
+
+  /* Two-column stat tiles on phones (was one narrow column). */
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 14px; }
+  .stat b { font-size: 26px; }
+
+  /* Touch targets: 44px minimum, and 16px inputs so iOS won't zoom. */
+  .btn { min-height: 48px; padding: 13px 20px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-icon { width: 44px; height: 44px; }
+  .ceo-btn { min-height: 48px; }
+  .ceo-btn.small { min-height: 44px; padding: 10px 14px; }
+  .link-btn { padding: 10px 4px; }
+  .period-tabs button, .ceo-tabs button { min-height: 44px; }
+  .pw-toggle { padding: 12px; }
+  .form input, .form select,
+  .filters-grid input, .filters-grid select,
+  .login-form input, .ceo-form input,
+  .ceo-controls select, .ceo-ask input,
+  .inline-add input { font-size: 16px; padding: 12px 14px; }
+}
+@media (max-width: 360px) { .stats { grid-template-columns: 1fr; } }
+
+/* CEO five-column grids kept five columns on phones: ".five" (two
+   classes) outranks the 1000px media query's one-class rule, so the
+   "Needs attention" row squeezed five cards into 390px. Two columns
+   on phones, same as the other CEO grids. */
+@media (max-width: 1000px) { .ceo-attention.five, .ceo-cards.five { grid-template-columns: 1fr 1fr; } }
+
+/* --- Wide tables become stacked cards on phones (≤700px). Tables with
+   class "stack-table" need a data-label on every <td> (Cards and
+   Certificates pages). Other .list / .ceo-table tables keep horizontal
+   scroll inside themselves instead of pushing the whole page sideways. --- */
+@media (max-width: 700px) {
+  .table-card { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+  table.stack-table { display: block; width: 100%; min-width: 0; border: 0; background: transparent; }
+  table.stack-table thead { display: none; }
+  table.stack-table tbody, table.stack-table tr, table.stack-table td { display: block; width: 100%; }
+  table.stack-table tr { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; padding: 8px 16px 12px; box-shadow: 0 1px 3px rgba(15, 42, 68, .06); }
+  table.stack-table td { border: 0; border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 15px; }
+  table.stack-table td:last-child { border-bottom: 0; padding-bottom: 2px; }
+  table.stack-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  table.stack-table td.cell-person::before { display: none; }
+  table.stack-table td.cell-person { padding-top: 12px; }
+  table.stack-table .row-actions { justify-content: flex-start; gap: 10px; }
+  table.stack-table td:last-child a, table.stack-table td:last-child .link-btn { padding: 10px 6px; }
+  table.stack-table .cell-code { font-size: 14px; }
+
+  table.list:not(.stack-table) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.ceo-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+@media print {
+  .mobile-topbar, .mobile-backdrop, .mobile-bottomnav { display: none !important; }
+  body { overflow: visible !important; }
+}

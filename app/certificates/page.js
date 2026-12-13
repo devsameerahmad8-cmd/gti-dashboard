@@ -56,14 +56,14 @@ export default function CertificatesPage() {
         </div>
         <p style={{ marginTop: 10 }}>{filtered.length} of {records.length} certificates shown.</p>
       </div>
-      <table className="list">
+      <table className="list stack-table">
         <thead><tr><th>Name</th><th>Trade</th><th>Company</th><th>Certificate No.</th><th>Issued</th><th>Expiry</th><th>PDF</th><th></th></tr></thead>
         <tbody>
           {filtered.map((r) => (
             <tr key={r.id}>
-              <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{fmtDate(r.issueDate)}</td><td>{fmtDate(r.expiryDate)}</td>
-              <td>{r.certificatePdf ? <a href={r.certificatePdf.dataUrl} download={r.certificatePdf.name}>PDF</a> : '—'}</td>
-              <td>
+              <td data-label="Name">{r.name}</td><td data-label="Trade">{r.trade}</td><td data-label="Company">{r.company}</td><td data-label="Certificate No.">{r.certNo}</td><td data-label="Issued">{fmtDate(r.issueDate)}</td><td data-label="Expiry">{fmtDate(r.expiryDate)}</td>
+              <td data-label="PDF">{r.certificatePdf ? <a href={r.certificatePdf.dataUrl} download={r.certificatePdf.name}>PDF</a> : '—'}</td>
+              <td data-label="Actions">
                 <Link href={'/records/' + r.id + '?view=certificate'}>View certificate</Link>
                 {' · '}<Link href={'/records/' + r.id + '/edit'}>Edit</Link>
                 {' · '}<button type="button" className="link-btn" onClick={() => onDelete(r)}>Delete</button>

@@ -12,9 +12,9 @@ export default function Team() {
   const isAdmin = verifyAdminCookie(cookieStore.get('gti_session')?.value);
   if (!isAdmin) {
     return (
-      <div className="ceo-page">
+      <div>
         <h1>Team &amp; accounts</h1>
-        <p className="ceo-note">
+        <p className="lead">
           Only info@gulftechnicalinspection.com can create employee logins. You are signed in
           with a different account, so there is no create option here.
         </p>

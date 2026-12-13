@@ -71,7 +71,7 @@ export default function CardsPage() {
       </section>
 
       <div className="table-card">
-        <table className="list cards-table">
+        <table className="list cards-table stack-table">
           <thead><tr><th className="name-col">Name</th><th className="company-col">Company</th><th>Certificate No.</th><th>Expiry</th><th className="actions-col">Actions</th></tr></thead>
           <tbody>
             {filtered.map((r) => {
@@ -79,7 +79,7 @@ export default function CardsPage() {
               const expired = isExpired(r);
               return (
               <tr key={r.id}>
-                <td className="cell-person">
+                <td className="cell-person" data-label="Name">
                   <div className="person-cell">
                   <span className="person-avatar" aria-hidden="true">{initials || '—'}</span>
                   <span className="person-text">
@@ -89,11 +89,11 @@ export default function CardsPage() {
                   </span>
                   </div>
                 </td>
-                <td className="cell-company"><span className="company-name">{r.company}</span></td>
-                <td className="cell-code">{r.certNo}</td>
+                <td className="cell-company" data-label="Company"><span className="company-name">{r.company}</span></td>
+                <td className="cell-code" data-label="Certificate No.">{r.certNo}</td>
                 
-                <td className="cell-expiry"><span className="expiry-date">{fmtDate(r.expiryDate)}</span><span className={expired ? 'pill pill-expired' : 'pill pill-valid'}>{expired ? 'Expired' : 'Valid'}</span></td>
-                <td className="actions-cell">
+                <td className="cell-expiry" data-label="Expiry"><span className="expiry-date">{fmtDate(r.expiryDate)}</span><span className={expired ? 'pill pill-expired' : 'pill pill-valid'}>{expired ? 'Expired' : 'Valid'}</span></td>
+                <td className="actions-cell" data-label="Actions">
                   <div className="row-actions">
                     <Link className="btn-icon btn-icon-view" href={'/records/' + r.id} title="View card" aria-label="View card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg></Link>
                     <Link className="btn-icon btn-icon-print" href={'/records/' + r.id + '?print=card'} title="Print card" aria-label="Print card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg></Link>

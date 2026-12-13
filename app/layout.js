@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { headers, cookies } from 'next/headers';
 import { verifyAdminCookie, verifySessionCookie } from '../lib/auth';
 import SwRegister from './sw-register';
+import MobileNav from '../components/MobileNav';
 import './globals.css';
 
 const GROUPS = [
@@ -161,7 +162,6 @@ export const metadata = {
   description: 'Enter data once, get a Card and a Certificate.',
   // Installable on a phone home screen (PWA): manifest + navy theme + icons.
   manifest: '/manifest.json',
-  themeColor: '#08274c',
   appleWebApp: { capable: true, title: 'GTI Dashboard', statusBarStyle: 'default' },
   icons: {
     icon: [
@@ -172,7 +172,7 @@ export const metadata = {
   },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#08274c' };
 
 export default function RootLayout({ children }) {
   const pathname = headers().get('x-pathname') || '';
@@ -202,6 +202,7 @@ export default function RootLayout({ children }) {
           <SwRegister />
           <div className="ceo-scope">
             <div className="ceo-shell">
+              <MobileNav />
               <aside className="ceo-sidebar">
                 <div className="ceo-brand">
                   <img src="/card-logos/gti-shield-white.png" alt="GTI shield" />
@@ -241,6 +242,7 @@ export default function RootLayout({ children }) {
       <body>
         <SwRegister />
         <div className="shell">
+          <MobileNav />
           <aside className="sidebar">
             <div className="brand">
               <img src="/card-logos/gti-shield-white.png" alt="GTI shield" className="brand-logo brand-logo-shield" />
@@ -249,18 +251,23 @@ export default function RootLayout({ children }) {
               {GROUPS.map((g, i) => (
                 <div key={i} className="nav-group">
                   {g.label && <div className="nav-group-label">{g.label}</div>}
-                  {g.links.map((n) => (
-                    <Link key={n.href} href={n.href} className={'nav-link' + (n.href === '/todos' ? ' nav-todo' : '')}>
-                      {n.href === '/todos' && <span className="nav-todo-check">✓</span>}
-                      {n.label}
-                    </Link>
-                  ))}
+                  {g.links.map((n) => {
+                    const active = n.href === '/'
+                      ? pathname === '/'
+                      : pathname === n.href || pathname.startsWith(n.href + '/');
+                    return (
+                      <Link key={n.href} href={n.href} className={'nav-link' + (active ? ' active' : '') + (n.href === '/todos' ? ' nav-todo' : '')}>
+                        {n.href === '/todos' && <span className="nav-todo-check">✓</span>}
+                        {n.label}
+                      </Link>
+                    );
+                  })}
                 </div>
               ))}
               {isAdmin && (
                 <div className="nav-group">
                   <div className="nav-group-label">TEAM</div>
-                  <Link href="/team" className="nav-link">Team &amp; accounts</Link>
+                  <Link href="/team" className={'nav-link' + (pathname === '/team' || pathname.startsWith('/team/') ? ' active' : '')}>Team &amp; accounts</Link>
                 </div>
               )}
             </nav>
