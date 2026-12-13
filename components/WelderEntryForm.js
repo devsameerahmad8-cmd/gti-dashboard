@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { loadCompanies, loadInspectors, addCompany, addInspector, loadInspectorSignature, saveInspectorSignature, processSignatureImage } from '../lib/store';
+import { loadCompanies, loadInspectors, addCompany, addInspector, deleteInspector, loadInspectorSignature, saveInspectorSignature, processSignatureImage } from '../lib/store';
 import { getSession } from '../lib/session';
 
 /**
@@ -220,6 +220,16 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
           <option value="__add__">+ Add new inspector…</option>
         </select>
       </label>
+      {form.examiner && form.examiner !== 'Mehtab Ur Rahman' && !showInspector && (
+        <div className="full">
+          <button type="button" className="btn ghost" style={{ color: '#b42318', borderColor: '#f0b8b2' }} onClick={() => {
+            const name = form.examiner;
+            deleteInspector(name).then((list) => { setInspectors(list); });
+            saveInspectorSignature(name, '');
+            set('examiner', ''); set('examinerSignature', ''); setShowSigUpload(false);
+          }}>Delete inspector “{form.examiner}”</button>
+        </div>
+      )}
       {showInspector && (
         <label>Add new inspector
           <span className="inline-add">
