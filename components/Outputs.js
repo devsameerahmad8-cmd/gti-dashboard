@@ -65,9 +65,11 @@ function ExaminerSignature({ rec }) {
   const plain = name.toLowerCase().replace(/^engr\.?\s*/, '').trim();
   const isMehtab = plain === 'mehtab ur rahman';
   const isZiad = plain === 'ziad';
+  const isMuhammad = plain === 'muhammad'; // signature added 2026-12-14
   const sigSrc = uploaded
     || (isMehtab ? '/card-logos/examiner-signature-mehtab.png' : '')
-    || (isZiad ? '/card-logos/examiner-signature-ziad.png' : '');
+    || (isZiad ? '/card-logos/examiner-signature-ziad.png' : '')
+    || (isMuhammad ? '/card-logos/examiner-signature-muhammad.png' : '');
   return (
     <>
       {sigSrc
@@ -422,7 +424,8 @@ function CertSignature({ rec }) {
   const plain = name.toLowerCase().replace(/^engr\.?\s*/, '').trim();
   const sigSrc = uploaded
     || (plain === 'mehtab ur rahman' ? '/card-logos/examiner-signature-mehtab.png' : '')
-    || (plain === 'ziad' ? '/card-logos/examiner-signature-ziad.png' : '');
+    || (plain === 'ziad' ? '/card-logos/examiner-signature-ziad.png' : '')
+    || (plain === 'muhammad' ? '/card-logos/examiner-signature-muhammad.png' : '');
   return (
     <>
       <div className="cert-sign-imgwrap">{sigSrc ? <img src={sigSrc} alt={'Signature of ' + name} className="cert-sign-img" /> : null}</div>

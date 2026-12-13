@@ -48,6 +48,7 @@ function examinerSigSrc(rec) {
   if (uploaded) return uploaded;
   if (plain === 'mehtab ur rahman') return '/card-logos/examiner-signature-mehtab.png';
   if (plain === 'ziad') return '/card-logos/examiner-signature-ziad.png';
+  if (plain === 'muhammad') return '/card-logos/examiner-signature-muhammad.png'; // added 2026-12-14, cleaned from Sameer's image
   return '';
 }
 
