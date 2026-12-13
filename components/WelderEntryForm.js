@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/store';
+import { loadCompanies, loadInspectors, addCompany, addInspector, loadInspectorSignature, saveInspectorSignature, processSignatureImage } from '../lib/store';
 import { getSession } from '../lib/session';
 
 /**
@@ -45,7 +45,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     positionsQualified: 'F.H OH - FILLET', electrodeClass: 'E7018 R',
     fNo: '4', jointType: 'T (Plate To Pipe)', testMethod: 'Mechanical',
     placeOfIssue: '', issueDate: todayStr(), expiryDate: expiryFromIssue(todayStr(), 6),
-    status: 'Enabled', photo: null, createdBy: '',
+    status: 'Enabled', photo: null, examinerSignature: '', createdBy: '',
   };
   const [form, setForm] = useState(() => {
     const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
@@ -58,6 +58,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
+  const [sigMsg, setSigMsg] = useState('');
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
@@ -115,6 +116,20 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     };
     reader.onerror = () => setPhotoMsg('Could not read that image.');
     reader.readAsDataURL(file);
+  }
+
+
+  // Inspector signature upload: cleaned to a transparent PNG in the
+  // browser, saved on the record and remembered for this inspector.
+  function onSignature(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { setSigMsg('Please choose an image file.'); return; }
+    processSignatureImage(file).then((dataUrl) => {
+      set('examinerSignature', dataUrl);
+      saveInspectorSignature(form.examiner, dataUrl);
+      setSigMsg('Signature added for ' + (form.examiner || 'this inspector') + '.');
+    }).catch(() => setSigMsg('Could not read that image.'));
   }
 
   function submit(e) {
@@ -175,7 +190,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
       <label>Examiner / Inspector Name *
         <select required value={form.examiner} onChange={(e) => {
           if (e.target.value === '__add__') { setShowInspector(true); return; }
-          setShowInspector(false); set('examiner', e.target.value);
+          setShowInspector(false); set('examiner', e.target.value); set('examinerSignature', loadInspectorSignature(e.target.value));
         }}>
           <option value="">— Select inspector —</option>
           {inspectors.map((n) => <option key={n} value={n}>{n}</option>)}
@@ -188,7 +203,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
             <input type="text" value={newInspector} placeholder="Inspector name" onChange={(e) => setNewInspector(e.target.value)} />
             <button type="button" className="btn ghost" onClick={() => {
               if (!newInspector.trim()) return;
-              addInspector(newInspector).then((list) => { setInspectors(list); }); set('examiner', newInspector.trim());
+              addInspector(newInspector).then((list) => { setInspectors(list); }); set('examiner', newInspector.trim()); set('examinerSignature', loadInspectorSignature(newInspector.trim()));
               setNewInspector(''); setShowInspector(false);
             }}>Add</button>
           </span>
@@ -270,6 +285,18 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
         </span>
         {photoMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{photoMsg}</span>}
         {!form.photo && <span style={{ fontWeight: 400, color: '#667085' }}>If no photo is added, the card shows the silhouette placeholder.</span>}
+      </label>
+
+<label className="full">Inspector signature (optional)
+        <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          {form.examinerSignature
+            ? <img src={form.examinerSignature} alt="Inspector signature preview" style={{ height: 52, maxWidth: 220, objectFit: 'contain', background: '#fff', border: '1px solid #cbd5e1', borderRadius: 8, padding: 4 }} />
+            : null}
+          <input type="file" accept="image/*" onChange={onSignature} style={{ border: 0, padding: 0 }} />
+          {form.examinerSignature && <button type="button" className="btn ghost" onClick={() => { set('examinerSignature', ''); saveInspectorSignature(form.examiner, ''); setSigMsg(''); }}>Remove signature</button>}
+        </span>
+        <span style={{ fontWeight: 400, color: '#667085' }}>For a new inspector: upload a photo of his signature (dark pen on white paper). The white background is removed automatically, and it is saved for this inspector — next time you select him, it fills in by itself. Mehtab, Ziad and Muhammad already have signatures built in.</span>
+        {sigMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{sigMsg}</span>}
       </label>
 
       <label>Created by (your name)
