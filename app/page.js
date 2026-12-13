@@ -112,8 +112,10 @@ export default function Dashboard() {
 
   // Name of the signed-in account, for the header. Falls back to the
   // generic line when nobody is signed in (or the session cannot be read).
+  // The CEO account's name is Mehtab; employees show the name entered
+  // when their login was created.
   const accountName = session
-    ? (session.role === 'employee' ? (session.name || session.email) : session.email)
+    ? (session.name || session.email)
     : '';
 
   const soonest = [...expiringSoon].sort((a, b) => (a.expiryDate || '').localeCompare(b.expiryDate || '')).slice(0, 5);
