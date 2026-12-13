@@ -3,6 +3,32 @@ import { useEffect, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../lib/store';
 import { getSession } from '../lib/session';
 
+
+function todayStr() {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+
+// Expiry is automatic, never typed (Sameer, 2026-12-14): operator
+// 1 year, welder 6 months from the issue date, valid through the day
+// before the anniversary — issue 13-12-2026 expires 12-12-2027, the
+// same as the cards already printed.
+function expiryFromIssue(iso, months) {
+  if (!iso) return '';
+  const parts = iso.split('-').map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const day = d.getDate();
+  d.setMonth(d.getMonth() + months);
+  // Clamp month-end overflow (e.g. 31 Aug + 6 months -> 28 Feb, not 3 Mar).
+  if (d.getDate() < day) d.setDate(0);
+  d.setDate(d.getDate() - 1);
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + dd;
+}
+
 const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea'];
 
 // Trade / operator options researched from the reference system's
@@ -38,7 +64,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const defaults = {
     name: '', iqama: '', employeeNo: 'NA', company: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
-    issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
+    issueDate: todayStr(), expiryDate: expiryFromIssue(todayStr(), 12), examiner: 'Mehtab Ur Rahman', city: 'Dammam',
     modelLevel: '', photo: null, createdBy: '',
   };
   const [form, setForm] = useState(() => {
@@ -74,6 +100,12 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     const t = (initial || {}).trade || '';
     return t !== '' && !TRADES.includes(t);
   });
+
+  // Expiry sets itself from the issue date (+ 1 year) — never typed.
+  useEffect(() => {
+    if (form.issueDate) set('expiryDate', expiryFromIssue(form.issueDate, 12));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.issueDate]);
 
   useEffect(() => {
     loadCompanies().then(setCompanies);
@@ -169,7 +201,8 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
         <input type="date" required value={form.issueDate} onChange={(e) => set('issueDate', e.target.value)} />
       </label>
       <label>Expiry Date *
-        <input type="date" required value={form.expiryDate} onChange={(e) => set('expiryDate', e.target.value)} />
+        <input type="date" required readOnly value={form.expiryDate} style={{ background: '#f2f6fc', color: '#475467' }} />
+        <span style={{ fontWeight: 400, color: '#667085' }}>Auto — Issue date + 1 year. Sets itself, no need to type.</span>
       </label>
       <label>City
         <select value={form.city} onChange={(e) => set('city', e.target.value)}>

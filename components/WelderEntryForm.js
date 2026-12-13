@@ -18,7 +18,10 @@ function todayStr() {
   return d.getFullYear() + '-' + m + '-' + day;
 }
 
-function addMonthsStr(iso, months) {
+// Expiry is automatic, never typed (Sameer, 2026-12-14): welder
+// 6 months from the issue date, valid through the day before the
+// anniversary — issue 13-12-2026 expires 12-06-2027.
+function expiryFromIssue(iso, months) {
   if (!iso) return '';
   const parts = iso.split('-').map(Number);
   const d = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -26,6 +29,7 @@ function addMonthsStr(iso, months) {
   d.setMonth(d.getMonth() + months);
   // Clamp month-end overflow (e.g. 31 Aug + 6 months -> 28 Feb, not 3 Mar).
   if (d.getDate() < day) d.setDate(0);
+  d.setDate(d.getDate() - 1);
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   return d.getFullYear() + '-' + m + '-' + dd;
@@ -40,7 +44,7 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     rangeQualified: '3mm to unlimited thick max', testPosition: '4F-OVER HEAD',
     positionsQualified: 'F.H OH - FILLET', electrodeClass: 'E7018 R',
     fNo: '4', jointType: 'T (Plate To Pipe)', testMethod: 'Mechanical',
-    placeOfIssue: '', issueDate: todayStr(), expiryDate: addMonthsStr(todayStr(), 6),
+    placeOfIssue: '', issueDate: todayStr(), expiryDate: expiryFromIssue(todayStr(), 6),
     status: 'Enabled', photo: null, createdBy: '',
   };
   const [form, setForm] = useState(() => {
@@ -54,7 +58,6 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
-  const [expiryTouched, setExpiryTouched] = useState(false);
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
@@ -79,9 +82,9 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
 
   function set(key, v) { setForm((f) => ({ ...f, [key]: v })); }
 
-  // Expiry auto-follows Issue date (+ 6 months) until the user edits it.
+  // Expiry sets itself from the issue date (+ 6 months) — never typed.
   useEffect(() => {
-    if (!expiryTouched && form.issueDate) set('expiryDate', addMonthsStr(form.issueDate, 6));
+    if (form.issueDate) set('expiryDate', expiryFromIssue(form.issueDate, 6));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form.issueDate]);
 
@@ -255,8 +258,8 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
         <input type="date" required value={form.issueDate} onChange={(e) => set('issueDate', e.target.value)} />
       </label>
       <label>Expiry Date *
-        <input type="date" required value={form.expiryDate} onChange={(e) => { setExpiryTouched(true); set('expiryDate', e.target.value); }} />
-        <span style={{ fontWeight: 400, color: '#667085' }}>Auto — Issue date + 6 months. You can change it.</span>
+        <input type="date" required readOnly value={form.expiryDate} style={{ background: '#f2f6fc', color: '#475467' }} />
+        <span style={{ fontWeight: 400, color: '#667085' }}>Auto — Issue date + 6 months. Sets itself, no need to type.</span>
       </label>
 
       <label className="full">Welder photo (optional)
