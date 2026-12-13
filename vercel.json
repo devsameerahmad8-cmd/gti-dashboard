@@ -1,0 +1,6 @@
+{
+  // Speed (2026-12-13): run the dashboard's server functions (login,
+  // session check) from Mumbai, closest to Pakistan / Saudi, instead of
+  // Vercel's default US region — each request was paying a long round trip.
+  "regions": ["bom1"]
+}
