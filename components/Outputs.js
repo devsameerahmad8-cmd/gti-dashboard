@@ -191,8 +191,18 @@ export function CardView({ rec, uid = 'a' }) {
         <div className="ih-qr"><QrWithLogo text={verificationUrl(rec)} size={200} /></div>
         <div className="ih-cert">
           <div className="ih-field"><span className="ih-label">Certificate No.:</span><span className="ih-value">{rec.certNo}</span></div>
-          <div className="ih-field"><span className="ih-label">Date of Issue:</span><span className="ih-value ih-value-date">{fmtDate(rec.issueDate).replaceAll('/', '-')}</span></div>
-          <div className="ih-field"><span className="ih-label">Expiry Date:</span><span className="ih-value ih-value-date">{fmtDate(rec.expiryDate).replaceAll('/', '-')}</span></div>
+          {/* Date style from the reference card Sameer sent 2026-12-14:
+              the two labels side by side, the dates in red below them. */}
+          <div className="ih-dates">
+            <div className="ih-date-col">
+              <div className="ih-label">Date of Issue:</div>
+              <div className="ih-value-date">{fmtDate(rec.issueDate).replaceAll('/', '-')}</div>
+            </div>
+            <div className="ih-date-col">
+              <div className="ih-label">Expiry Date:</div>
+              <div className="ih-value-date">{fmtDate(rec.expiryDate).replaceAll('/', '-')}</div>
+            </div>
+          </div>
         </div>
         <div className="ih-examiner"><ExaminerSignature rec={rec} /></div>
       </div>
