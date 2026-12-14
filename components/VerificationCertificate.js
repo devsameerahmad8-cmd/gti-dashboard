@@ -187,7 +187,7 @@ export function VerificationCertificate({ record: rec }) {
             <div style={{ padding: 5, borderRadius: '82px 82px 14px 14px', background: '#fff', boxShadow: 'inset 0 0 0 1px #e7d194' }}>
               <div style={{ position: 'relative', width: 162, height: 180, borderRadius: '78px 78px 11px 11px', overflow: 'hidden', background: 'linear-gradient(180deg,#0d3a73,#08274c)', boxShadow: 'inset 0 0 0 1.5px rgba(201,162,39,.65)' }}>
                 {rec.photo ? (
-                  <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={rec.photo} alt={'Photo of ' + rec.name} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} />
                 ) : (
                   <>
                     <img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 120, opacity: 0.14 }} />
