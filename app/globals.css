@@ -367,9 +367,9 @@ table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1
 .ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.4mm; height: 4.4mm; background: #fff; border-radius: 0.8mm; display: flex; align-items: center; justify-content: center; }
 .ih-qr-centre img { width: 3.8mm; height: auto; }
 .ih-cert .ih-field, .ih-cert .ih-label, .ih-cert .ih-value { line-height: 1.1; }
-.ih-cert { flex: 1 1 auto; min-width: 38mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.7mm; align-self: stretch; padding-top: 0.8mm; } /* 2026-12-14: date columns side by side need ~38mm (issue label/date + expiry label/date); cert no. must never truncate. */
-.ih-cert .ih-label { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-stretch: condensed; font-size: 6.9pt; }
-.ih-cert .ih-value { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-stretch: condensed; font-size: 7.0pt; overflow: visible; text-overflow: clip; }
+.ih-cert { flex: 1 1 auto; min-width: 38mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.2mm; align-self: stretch; padding-top: 0.4mm; } /* 2026-12-14: date columns side by side need ~38mm (issue label/date + expiry label/date); cert no. must never truncate. */
+.ih-cert .ih-label { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-stretch: condensed; font-size: 6.3pt; }
+.ih-cert .ih-value { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-stretch: condensed; font-size: 6.3pt; overflow: visible; text-overflow: clip; }
 /* Date style from the reference card Sameer sent 2026-12-14: labels side
    by side, dates in red below them (red cap 2.14mm -> 8.5pt). */
 .ih-dates { display: flex; gap: 4mm; }
