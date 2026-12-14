@@ -190,6 +190,9 @@ export function CardView({ rec, uid = 'a' }) {
       <div className="ih-bottom">
         <div className="ih-qr"><QrWithLogo text={verificationUrl(rec)} size={200} /></div>
         <div className="ih-cert">
+          {rec.referenceId && rec.referenceId.startsWith('GR') ? (
+            <div className="ih-field"><span className="ih-label">Card No.:</span><span className="ih-value">{rec.referenceId}</span></div>
+          ) : null}
           <div className="ih-field"><span className="ih-label">Certificate No.:</span><span className="ih-value">{rec.certNo}</span></div>
           {/* Date style from the reference card Sameer sent 2026-12-14:
               the two labels side by side, the dates in red below them. */}
@@ -527,6 +530,7 @@ function CertShell({ rec, title, tradeLine, details, compact }) {
 export function CertificateView({ rec }) {
   const details = [
     { label: 'ID NO.', value: rec.iqama },
+    ...(rec.referenceId && rec.referenceId.startsWith('GR') ? [{ label: 'CARD NO.', value: rec.referenceId }] : []),
     { label: 'CERTIFICATE NO.', value: rec.certNo },
     { label: 'ISSUE DATE', value: fmtDate(rec.issueDate).replaceAll('/', '-') },
     { label: 'EXPIRY DATE', value: fmtDate(rec.expiryDate).replaceAll('/', '-') },
