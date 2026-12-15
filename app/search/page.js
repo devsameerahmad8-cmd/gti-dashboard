@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate } from '../../lib/store';
+import { loadRecordsLite, fmtDate } from '../../lib/store';
 
 export default function SearchPage() {
   const [records, setRecords] = useState([]);
   const [q, setQ] = useState('');
-  useEffect(() => { loadRecords().then(setRecords); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
   // The CEO dashboard 'Ask' box links here with ?q= — pick it up.
   useEffect(() => {
     try {

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { loadRecords, fmtDate } from '../../../lib/store';
+import { loadRecordsLite, fmtDate } from '../../../lib/store';
 
 const CITIES = {
   jeddah: 'Jeddah',
@@ -18,7 +18,7 @@ export default function CityPage() {
   const slug = String(params.city || '').toLowerCase();
   const city = CITIES[slug] || slug;
   const [records, setRecords] = useState([]);
-  useEffect(() => { loadRecords().then(setRecords); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
   const list = records.filter((r) => (r.city || '').toLowerCase().replace(/\s+/g, '') === slug);
   return (
     <div>

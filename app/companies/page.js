@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, loadCompanies, addCompany, fmtDate } from '../../lib/store';
+import { loadRecordsLite, loadCompanies, addCompany, fmtDate } from '../../lib/store';
 
 export default function CompaniesPage() {
   const [records, setRecords] = useState([]);
   const [names, setNames] = useState([]);
   const [newName, setNewName] = useState('');
   const [msg, setMsg] = useState('');
-  useEffect(() => { loadRecords().then(setRecords); loadCompanies().then(setNames); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); loadCompanies().then(setNames); }, []);
   const byCompany = {};
   records.forEach((r) => {
     const k = r.company || '—';

@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate } from '../../lib/store';
+import { loadRecordsLite, fmtDate } from '../../lib/store';
 
 export default function InspectionsPage() {
   const [records, setRecords] = useState([]);
-  useEffect(() => { loadRecords().then(setRecords); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
   const sorted = [...records].sort((a, b) => (b.issueDate || '').localeCompare(a.issueDate || ''));
   return (
     <div>

@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate, isWelder } from '../../lib/store';
+import { loadRecordsLite, fmtDate, isWelder } from '../../lib/store';
 
 export default function WelderCardsPage() {
   const [records, setRecords] = useState([]);
-  useEffect(() => { loadRecords().then(setRecords); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
   const welders = records.filter(isWelder);
   return (
     <div>

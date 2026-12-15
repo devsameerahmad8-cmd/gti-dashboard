@@ -34,7 +34,7 @@ export default function CeoTools() {
   const [records, setRecords] = useState(null);
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {

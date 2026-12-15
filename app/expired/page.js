@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate, isExpired } from '../../lib/store';
+import { loadRecordsLite, fmtDate, isExpired } from '../../lib/store';
 
 export default function ExpiredPage() {
   const [records, setRecords] = useState([]);
-  useEffect(() => { loadRecords().then(setRecords); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
   const expired = records.filter(isExpired);
   return (
     <div>

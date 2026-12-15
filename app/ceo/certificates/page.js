@@ -4,13 +4,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, isWelder, hasCertificate, fmtDate } from '../../../lib/store';
+import { loadRecordsLite, isExpired, isWelder, hasCertificate, fmtDate } from '../../../lib/store';
 
 export default function CeoCertificates() {
   const [records, setRecords] = useState(null);
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {

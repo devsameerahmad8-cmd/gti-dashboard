@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, loadInspectors, addInspector, fmtDate } from '../../lib/store';
+import { loadRecordsLite, loadInspectors, addInspector, fmtDate } from '../../lib/store';
 
 export default function InspectorsPage() {
   const [records, setRecords] = useState([]);
   const [names, setNames] = useState([]);
   const [newName, setNewName] = useState('');
   const [msg, setMsg] = useState('');
-  useEffect(() => { loadRecords().then(setRecords); loadInspectors().then(setNames); }, []);
+  useEffect(() => { loadRecordsLite().then(setRecords); loadInspectors().then(setNames); }, []);
   const byExaminer = {};
   records.forEach((r) => {
     const k = r.examiner || '—';

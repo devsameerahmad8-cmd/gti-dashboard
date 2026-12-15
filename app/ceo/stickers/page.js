@@ -4,7 +4,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired } from '../../../lib/store';
+import { loadRecordsLite, isExpired } from '../../../lib/store';
 
 function statusOf(rec) {
   return isExpired(rec) ? 'Expired' : 'Valid';
@@ -14,7 +14,7 @@ export default function CeoStickers() {
   const [records, setRecords] = useState(null);
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {

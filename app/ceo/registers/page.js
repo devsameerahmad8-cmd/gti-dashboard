@@ -4,7 +4,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, isWelder, hasCertificate } from '../../../lib/store';
+import { loadRecordsLite, isExpired, isWelder, hasCertificate } from '../../../lib/store';
 
 const CITIES = ['Jeddah', 'Riyadh', 'Neom', 'Jizan', 'RedSea', 'Dammam'];
 
@@ -12,7 +12,7 @@ export default function CeoRegisters() {
   const [records, setRecords] = useState(null);
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {

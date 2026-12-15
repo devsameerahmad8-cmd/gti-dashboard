@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, hasCertificate, fmtDate } from '../../lib/store';
+import { loadRecordsLite, isExpired, hasCertificate, fmtDate } from '../../lib/store';
 import { loadTodos } from '../../lib/todos';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -41,7 +41,7 @@ export default function CeoDashboard() {
   const [loadError, setLoadError] = useState(false);
 
   function refresh() {
-    Promise.all([loadRecords(), loadTodos().catch(() => [])])
+    Promise.all([loadRecordsLite(), loadTodos().catch(() => [])])
       .then(([recs, tds]) => { setRecords(recs || []); setTodos(tds || []); })
       .catch(() => { setRecords([]); setLoadError(true); });
   }

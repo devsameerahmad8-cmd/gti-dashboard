@@ -4,7 +4,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, fmtDate } from '../../../lib/store';
+import { loadRecordsLite, isExpired, fmtDate } from '../../../lib/store';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -25,7 +25,7 @@ export default function CeoOrders() {
   const [filter, setFilter] = useState('all');
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {

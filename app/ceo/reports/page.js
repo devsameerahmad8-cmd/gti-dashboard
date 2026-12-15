@@ -3,7 +3,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, isExpired, hasCertificate } from '../../../lib/store';
+import { loadRecordsLite, isExpired, hasCertificate } from '../../../lib/store';
 
 function csvCell(v) {
   const s = String(v == null ? '' : v);
@@ -14,7 +14,7 @@ export default function CeoReports() {
   const [records, setRecords] = useState(null);
 
   useEffect(() => {
-    loadRecords().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
+    loadRecordsLite().then((recs) => setRecords(recs || [])).catch(() => setRecords([]));
   }, []);
 
   if (records === null) {
