@@ -156,7 +156,7 @@ export default function Dashboard() {
       </div>
       <div className="tiles-cities">
         {cityTiles.map((c) => (
-          <Link key={c.slug} className={'tile ' + c.cls} href={ + '/cities/' + c.slug}>
+          <Link key={c.slug} className={'tile ' + c.cls} href={'/cities/' + c.slug}>
             <span className="tile-body"><b>{cityCount(c.name)}</b><span className="tile-label">{c.name} Cards</span><span className="tile-icon">{ICON_ID}</span></span>
             <span className="tile-more">Manage {c.name} ›</span>
           </Link>
