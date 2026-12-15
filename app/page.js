@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate, isExpired, hasCertificate } from '../lib/store';
+import { loadRecordsLite, fmtDate, isExpired, hasCertificate } from '../lib/store';
 import { loadTodos } from '../lib/todos';
 import { getSession } from '../lib/session';
 
@@ -37,16 +37,49 @@ export default function Dashboard() {
   const [session, setSession] = useState(null);
 
   useEffect(() => {
-    Promise.all([loadRecords(), loadTodos().catch(() => []), getSession().catch(() => null)])
+    Promise.all([loadRecordsLite(), loadTodos().catch(() => []), getSession().catch(() => null)])
       .then(([recs, tds, sess]) => { setRecords(recs || []); setTodos(tds || []); setSession(sess || null); })
       .catch(() => { setRecords([]); setLoadError(true); });
   }, []);
 
   if (records === null) {
+    // Shell first: header + city tiles are clickable immediately while
+    // the lite stats load fills in.
     return (
-      <div>
-        <h1>Dashboard</h1>
-        <p className="lead">Gulf Technical Inspection — cards and certificates, at a glance.</p>
+      <div className="dash-home">
+        <div className="tiles-topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Dashboard — Gulf Technical Inspection, cards and certificates at a glance.</p>
+          </div>
+          <div className="crumb">Home &gt; Dashboard</div>
+        </div>
+        <div className="tiles-cities">
+          <Link className="tile tile-grey" href="/cities/jeddah">
+            <span className="tile-body"><b>…</b><span className="tile-label">Jeddah Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage Jeddah ›</span>
+          </Link>
+          <Link className="tile tile-blue" href="/cities/riyadh">
+            <span className="tile-body"><b>…</b><span className="tile-label">Riyadh Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage Riyadh ›</span>
+          </Link>
+          <Link className="tile tile-red" href="/cities/neom">
+            <span className="tile-body"><b>…</b><span className="tile-label">Neom Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage Neom ›</span>
+          </Link>
+          <Link className="tile tile-pink" href="/cities/jizan">
+            <span className="tile-body"><b>…</b><span className="tile-label">Jizan Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage Jizan ›</span>
+          </Link>
+          <Link className="tile tile-cyan" href="/cities/redsea">
+            <span className="tile-body"><b>…</b><span className="tile-label">RedSea Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage RedSea ›</span>
+          </Link>
+          <Link className="tile tile-orangered" href="/cities/dammam">
+            <span className="tile-body"><b>…</b><span className="tile-label">Dammam Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage Dammam ›</span>
+          </Link>
+        </div>
         <p>Loading your dashboard…</p>
       </div>
     );
