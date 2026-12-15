@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { loadRecords, verificationCode } from '../../../lib/store';
 import { VerificationCertificate, printVerificationResult } from '../../../components/VerificationCertificate';
 
 export default function VerifyPage({ params }) {
@@ -9,13 +8,17 @@ export default function VerifyPage({ params }) {
   const [rec, setRec] = useState(undefined); // undefined = loading, null = not found
   const [code, setCode] = useState('');
   useEffect(() => {
-    const wanted = decodeURIComponent(params.code || '').trim().toUpperCase();
-    loadRecords({ publicRead: true }).then((list) => {
-      const found = list.find((r) =>
-        verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
-      ) || null;
-      setRec(found);
-    });
+    const wanted = decodeURIComponent(params.code || '').trim();
+    // Server-side lookup: returns only this record's displayed fields,
+    // never the whole register (audit F3).
+    fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: wanted }),
+    })
+      .then((r) => (r.ok ? r.json().catch(() => null) : null))
+      .then((j) => setRec((j && j.record) || null))
+      .catch(() => setRec(null));
   }, [params.code]);
 
   if (rec === undefined) return (
@@ -33,7 +36,7 @@ export default function VerifyPage({ params }) {
       </div>
       <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) router.push('/verify/' + encodeURIComponent(code.trim().toUpperCase())); }}
         style={{ display: 'flex', gap: 10, flexWrap: 'wrap', background: '#fff', border: '1px solid #dce7f5', borderRadius: 14, padding: 14, boxShadow: '0 8px 24px rgba(8,39,76,.08)', marginBottom: 24 }}>
-        <input type="text" value={code} placeholder="Check a verification code — e.g. GTI-IRC2633456" onChange={(e) => setCode(e.target.value)}
+        <input type="text" value={code} placeholder="Check a verification code — e.g. GTI-IRC2000000" onChange={(e) => setCode(e.target.value)}
           style={{ flex: 1, minWidth: 240, fontSize: 15, padding: '12px 14px', border: '1px solid #c9d8ec', borderRadius: 10, outline: 'none', color: '#10233f' }} />
         <button type="submit" style={{ background: 'linear-gradient(90deg,#08274c,#0a3a73)', color: '#fff', border: 'none', borderBottom: '3px solid #c9a227', borderRadius: 10, padding: '12px 30px', fontSize: 15, fontWeight: 900, letterSpacing: '.04em', cursor: 'pointer' }}>Verify</button>
       </form>

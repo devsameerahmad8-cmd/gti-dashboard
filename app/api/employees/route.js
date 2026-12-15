@@ -1,64 +1,52 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { verifyAdminCookie, hashPassword } from '../../../lib/auth';
+import { ADMIN_EMAIL, hashPassword } from '../../../lib/auth';
 import {
-  RULES_NEEDED,
-  getEmployee,
   createEmployee,
+  deleteEmployee,
+  getEmployee,
+  isAdminConfigError,
   listEmployees,
   setEmployeeActive,
-  deleteEmployee,
-} from '../../../lib/firestore-rest';
-import { EMPLOYEES_RULES_SNIPPET } from '../../../lib/employee-setup';
+} from '../../../lib/server-db';
+import { forgetEmployeeActive, getApiSession, sameOrigin } from '../../../lib/server-auth';
+
 
 // Team & accounts — ONLY info@gulftechnicalinspection.com (the admin).
-// This is where the admin creates employee
-// logins. No account is created anywhere else, and no account is created
-// by this code on its own: every write here comes from the CEO's form.
-//
-// If the Firestore rule for `employees` has not been added yet (Firebase
-// console > Firestore > Rules), every call answers 503 with rulesNeeded
-// and the exact snippet to paste — the Team page shows it.
+// This is where the admin creates employee logins. No account is created
+// anywhere else, and no account is created by this code on its own: every
+// write here comes from the CEO's form. Data access is server-side via
+// the Firebase Admin SDK; the browser never touches Firestore.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ADMIN_ONLY = {
+  error: 'Only info@gulftechnicalinspection.com can manage employee accounts.',
+};
 
 async function adminOnly() {
-  const store = await cookies();
-  return verifyAdminCookie(store.get('gti_session')?.value);
+  const session = await getApiSession();
+  return !!session && session.role === 'ceo' && session.email === ADMIN_EMAIL;
 }
 
-function rulesNeededResponse() {
+function notConfigured() {
   return NextResponse.json(
-    {
-      error:
-        'Employee accounts are not set up yet. Add the rule below in Firebase console > Firestore Database > Rules, then try again.',
-      rulesNeeded: true,
-      rulesSnippet: EMPLOYEES_RULES_SNIPPET,
-    },
+    { error: 'Employee accounts are not set up yet. The server database access must be configured first.' },
     { status: 503 },
   );
 }
 
-function isRulesError(e) {
-  return e && e.code === RULES_NEEDED;
-}
-
 export async function GET() {
-  if (!(await adminOnly())) {
-    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
-  }
+  if (!(await adminOnly())) return NextResponse.json(ADMIN_ONLY, { status: 403 });
   try {
     const employees = await listEmployees();
     return NextResponse.json({ employees });
   } catch (e) {
-    if (isRulesError(e)) return rulesNeededResponse();
+    if (isAdminConfigError(e)) return notConfigured();
     return NextResponse.json({ error: 'Could not load employee accounts. Try again.' }, { status: 500 });
   }
 }
 
 export async function POST(req) {
-  if (!(await adminOnly())) {
-    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
-  }
+  if (!sameOrigin(req)) return NextResponse.json({ error: 'Bad origin.' }, { status: 403 });
+  if (!(await adminOnly())) return NextResponse.json(ADMIN_ONLY, { status: 403 });
   let body = null;
   try {
     body = await req.json();
@@ -87,17 +75,17 @@ export async function POST(req) {
     }
     const { salt, hash } = hashPassword(password);
     const employee = await createEmployee({ name, email, salt, hash });
+    forgetEmployeeActive(email);
     return NextResponse.json({ employee }, { status: 201 });
   } catch (e) {
-    if (isRulesError(e)) return rulesNeededResponse();
+    if (isAdminConfigError(e)) return notConfigured();
     return NextResponse.json({ error: 'Could not create the login. Try again.' }, { status: 500 });
   }
 }
 
 export async function PATCH(req) {
-  if (!(await adminOnly())) {
-    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
-  }
+  if (!sameOrigin(req)) return NextResponse.json({ error: 'Bad origin.' }, { status: 403 });
+  if (!(await adminOnly())) return NextResponse.json(ADMIN_ONLY, { status: 403 });
   let body = null;
   try {
     body = await req.json();
@@ -111,9 +99,10 @@ export async function PATCH(req) {
   }
   try {
     const employee = await setEmployeeActive(email, active);
+    forgetEmployeeActive(email);
     return NextResponse.json({ employee });
   } catch (e) {
-    if (isRulesError(e)) return rulesNeededResponse();
+    if (isAdminConfigError(e)) return notConfigured();
     return NextResponse.json({ error: 'Could not update the login. Try again.' }, { status: 500 });
   }
 }
@@ -124,9 +113,8 @@ export async function PATCH(req) {
 // in `records` and are not touched. The admin account itself can never
 // be deleted through here.
 export async function DELETE(req) {
-  if (!(await adminOnly())) {
-    return NextResponse.json({ error: 'Only info@gulftechnicalinspection.com can manage employee accounts.' }, { status: 403 });
-  }
+  if (!sameOrigin(req)) return NextResponse.json({ error: 'Bad origin.' }, { status: 403 });
+  if (!(await adminOnly())) return NextResponse.json(ADMIN_ONLY, { status: 403 });
   let email = '';
   try {
     const body = await req.json();
@@ -137,7 +125,7 @@ export async function DELETE(req) {
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
   }
-  if (email === 'info@gulftechnicalinspection.com') {
+  if (email === ADMIN_EMAIL) {
     return NextResponse.json({ error: 'The admin account cannot be deleted.' }, { status: 400 });
   }
   try {
@@ -146,9 +134,10 @@ export async function DELETE(req) {
       return NextResponse.json({ error: 'No employee login with this email.' }, { status: 404 });
     }
     await deleteEmployee(email);
+    forgetEmployeeActive(email);
     return NextResponse.json({ deleted: email });
   } catch (e) {
-    if (isRulesError(e)) return rulesNeededResponse();
+    if (isAdminConfigError(e)) return notConfigured();
     return NextResponse.json({ error: 'Could not delete the login. Try again.' }, { status: 500 });
   }
 }
